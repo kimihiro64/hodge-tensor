@@ -1,6 +1,8 @@
 import LegendreTensor.Assembly.ResearchMode
 import LegendreTensor.Mathlib
 import LegendreTensor.Proof.ExteriorContact
+import LegendreTensor.Proof.FixedBlockRigidity
+import LegendreTensor.Proof.FixedBlockTrace
 
 /-!
 # Legendre tensor research

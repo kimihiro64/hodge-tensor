@@ -1,0 +1,410 @@
+% SPDX-FileCopyrightText: 2026 Jonas Whidden
+% SPDX-License-Identifier: Apache-2.0 OR CC-BY-4.0
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor,hyperref}
+\definecolor{linkblue}{HTML}{174A7E}
+\hypersetup{colorlinks,allcolors=linkblue,pdftitle={The fixed-block precision threshold for diagonal tensors}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OF}{\mathcal O_F}
+\newcommand{\rf}{\operatorname{rank}_{\rm CP}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Fixed-block precision for diagonal tensors]{The fixed-block precision threshold for diagonal tensors}
+\author{Jonas Whidden}
+\date{December 17, 2026. Research draft.}
+\begin{document}
+\begin{abstract}
+Let \(Y_K=\sum_{i=1}^K e_i^{\otimes m}\), with \(m\ge3\), and fix a
+rank bound \(1\le r<K\). For every fixed prime \(p\), we prove that a
+CP-rank-\(\le r\) tensor with denominator dividing \(p^d\) can approximate
+\(Y_K\), up to an unrestricted entrywise multiple of \(p^q\), with
+vanishing Frobenius error along a sequence if and only if
+\(rd-(K-r)q\to+\infty\). The upper bound uses a single trace tensor from
+a totally real field in which \(p\) splits completely. The lower bound
+uses divisibility of maximal minors on one unfolding to force full rank
+on another. We also prove a bounded-height case of the full planar-price
+question for an additional integral summand. The asymptotic necessary direction is checked in Lean, as are the modular trace
+assembly and real basis rounding. Full sufficiency and the planar-price
+proposition remain paper proofs.
+\end{abstract}
+\maketitle
+\begin{center}
+\small Copyright \textcopyright\ 2026 Jonas Whidden.
+Available under \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}
+or \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{center}
+
+\section{Introduction}
+Allowing both a small real error and a highly divisible error changes
+low-rank approximation. For example, the rank-one matrix with entries
+\(p^{q(i-j)}\) approximates the identity after removing its strictly
+lower triangle, whose entries are multiples of \(p^q\). This construction
+has denominator exponent \((K-1)q\). An unfolding of the order-\(m\)
+diagonal tensor is the identity with zero columns appended, so the same
+example works if rank is measured in only one unfolding. It does not
+simultaneously solve the tensor problem.
+
+Pullagurla \cite[Theorem 6]{Pullagurla} proved a dyadic obstruction at
+exact saturation of one cut: under the stated small-error condition the
+other cuts must have full rank. Zhan \cite[Sections 5 and 8]{Zhan}
+constructed a single symmetric power for a block of \(K\) labels and
+analyzed the dyadic growing-block regime. In particular, the fixed-block
+construction in \cite[Remark 5.3]{Zhan} gives vanishing error when
+\(d-(K-1)q\to+\infty\). We determine the fixed-block vanishing-error
+criterion for all ranks, including \(r\) not dividing \(K\). We do not
+determine the optimal error at a given positive excess or claim
+uniformity as \(K\) grows.
+
+The lower bound uses the modular rank--divisibility mechanism of
+arithmetic tensor geometry \cite[Theorem 2.1]{ATG}, then relates two
+unfoldings of the same tensor. A lower bound for rank on a single cut
+does not imply the result. The upper bound uses the same object at
+the real and \(p\)-adic places: its real embeddings control the error,
+while its split \(p\)-adic coordinates control the rank.
+The planar spectral theorem enters only the separate price
+result in Section~\ref{sec:price}.
+
+The related \href{https://github.com/kimihiro64/legendre-tensor}{arithmetic
+tensor geometry repository} contains a formal determinant lemma.
+This is not a statement or solution of the repository's Legendre
+problem; see Section~\ref{sec:trust}.
+
+\section{Statement and necessity}
+Fix \(m\ge3\), \(K\ge2\), a prime \(p\), and \(1\le r<K\).
+In the standard basis of \((\R^K)^{\otimes m}\), let
+\(Y_K=\sum_{i=1}^K e_i^{\otimes m}\).
+For integers \(d\ge0\), \(q\ge1\), consider
+\begin{equation}\label{eq:decomp}
+Y_K=R+G+L,\qquad
+R\in p^{-d}\Z^{K^m},\quad \rf(R)\le r,\quad
+G\in p^q\Z^{K^m}.
+\end{equation}
+Here CP rank is the least number of simple tensors in an ordinary
+sum. Rank over \(\C\) suffices in the lower bound; the upper bound uses
+rational symmetric powers with scalar coefficients. The relative error
+is \(\varepsilon=\norm{L}_F/\sqrt K\). Put \(E=rd-(K-r)q\).
+
+\begin{theorem}[Fixed-block threshold]\label{thm:threshold}
+Along any sequence of pairs \((d,q)\), decompositions
+\eqref{eq:decomp} with relative error tending to zero exist if and
+only if \(E\to+\infty\). Every admissible decomposition satisfies
+\begin{equation}\label{eq:finite-lower}
+\varepsilon\ \ge\
+\min\!\left\{\frac1{2K},\frac{p^{-E}}{4\sqrt K}\right\}.
+\end{equation}
+For \(E\ge0\) there exists a decomposition with \(R\) a sum of at most
+\(r\) rational symmetric powers with scalar coefficients and
+\begin{equation}\label{eq:finite-upper}
+\varepsilon\ \le\ C_{p,K,m}\,p^{-E/(K(m+1))}.
+\end{equation}
+\end{theorem}
+
+\begin{lemma}[Determinant lattice]\label{lem:lattice}
+If \(A=R+G\) as in \eqref{eq:decomp}, each \(s\)-minor of any
+unfolding belongs to \(p^{q(s-r)-dr}\Z\).
+\end{lemma}
+\begin{proof}
+For a selected square submatrix write \(p^dA=C+p^{q+d}N\), with
+\(C=p^dR\) integral of rank at most \(r\) and \(N=p^{-q}G\) integral.
+In the row expansion of the determinant a nonzero term uses at
+most \(r\) rows from \(C\). If \(s\ge r\), it carries at least
+\(s-r\) factors of \(p^{q+d}\); dividing by \(p^{ds}\) proves
+the claim. If \(s<r\), the immediate lattice \(p^{-ds}\Z\) is contained
+in the asserted lattice. This is the determinant divisibility
+in \cite[Theorem 2.1]{ATG}, used here for all minors of a given size.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:finite-lower}]
+Set \(A=Y_K-L=R+G\) and \(\eta=\norm{L}_F\).
+Suppose \(\eta<\min\{1/(2\sqrt K),p^{-E}/4\}\). In the mode-1
+unfolding select the \(K\) columns indexed by \((j,\ldots,j)\);
+they form a block \(B\) with \(\norm{B-I}_F\le\eta\), hence
+\(\norm{B^{-1}}_{\rm op}\le(1-\eta)^{-1}\). Every other column \(w\)
+has norm at most \(\eta\). Hadamard's inequality gives
+\[
+ |\det B|\le\prod_{i=1}^K(1+\norm{(B-I)e_i})
+ \le \exp(\sqrt K\,\eta).
+\]
+Replace any column of \(B\) by \(w\). Cramer's rule bounds the absolute
+value of the new determinant by
+\(\exp(\sqrt K\,\eta)\eta/(1-\eta)<4\eta<p^{-E}\).
+By Lemma~\ref{lem:lattice} with \(s=K\), it is zero. Applying this to
+all replacements gives \(B^{-1}w=0\), so \(w=0\).
+Thus \(A\) is supported where modes \(2,\ldots,m\) have equal labels.
+
+Now unfold \(R\) on mode 2 and choose the columns where all other
+indices equal the same \(j\). In an off-diagonal entry \((i,j)\)
+mode 3 disagrees with mode 2, so the corresponding entry of \(A\)
+is zero. That entry of \(R=-G\) lies in \(p^q\Z\).
+The diagonal entries of \(A\) lie within \(\eta<1/2\) of \(1\)
+and belong to \(\Z[1/p]\). An element of \(\Z[1/p]\) of positive
+\(p\)-adic valuation is an integer multiple of \(p\). Thus these
+entries have valuations at most zero; subtracting \(G\) leaves
+them unchanged \emph{in valuation}. In the determinant of the
+new block of \(R\), the diagonal term has strictly smaller valuation
+than every other nonzero permutation term: every changed row
+replaces a valuation at most zero by a valuation at least \(q\).
+The block is invertible, contradicting the rank bound. This proves
+\eqref{eq:finite-lower}. If \(E\) fails to tend to \(+\infty\), it
+is bounded above on a subsequence, which gives a uniform positive
+lower bound on that subsequence.
+\end{proof}
+
+\section{Sufficiency via a split trace}
+\begin{lemma}\label{lem:field}
+For each prime \(p\) and \(K\ge2\) there exists a totally real
+number field of degree \(K\) in which \(p\) splits completely.
+\end{lemma}
+\begin{proof}
+Start \(p\)-adically with \(\prod_{i=1}^K(X-i)\). Prescribe
+coefficients modulo \(p^s\) for \(s\) large enough to preserve its
+\(K\) distinct roots over \(\Q_p\), by strong Hensel lifting in
+disjoint neighborhoods. At a different prime \(\ell\), prescribe
+Eisenstein congruences modulo \(\ell^2\). Let \(B=p^s\ell^2\).
+For a large integer \(T\), start with \(\prod_{i=1}^K(X-Ti)\) and
+adjust each lower coefficient by an integer of absolute value at
+most \(B\) to impose the two sets of congruences. At \(T(i\pm1/4)\)
+the unperturbed values have opposite sign and absolute value at
+least a positive constant times \(T^K\). The perturbation is
+\(O_{B,K}(T^{K-1})\) there, so the resulting polynomial has one
+real root in each interval. It is irreducible by Eisenstein and
+splits over \(\Q_p\). The factorization of
+\(F\otimes_\Q\Q_p\) gives complete splitting in the maximal order,
+whether or not the polynomial has distinct roots modulo \(p\).
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:finite-upper}]
+Fix a field \(F\) from Lemma~\ref{lem:field}. Write
+\(p\OF=\prod_{j=1}^K\mathfrak p_j\), set \(s=q+d\), and put
+\(\mathfrak a=\prod_{j=r+1}^K\mathfrak p_j^s\).
+The real embedding lattice of this ideal has covolume
+\(\sqrt{|\operatorname{disc}(F)|}\,p^{(K-r)s}\). Minkowski's
+convex body theorem for a cube yields nonzero
+\(\lambda\in\mathfrak a\) with
+\begin{equation}\label{eq:lambda}
+\max_j |p^{-d}\sigma_j(\lambda)|
+ \le C_F p^{(K-r)s/K-d}
+ = C_F p^{-E/K}.
+\end{equation}
+Constants denoted by \(C_F\) may increase by a factor depending
+only on \(F\).
+
+Rounding coordinates in a fixed integral basis gives, for any
+real target vector, an element of \(\OF\) whose embedding vector
+differs from it in sup norm by at most \(C_F\).
+For \(H\ge1\), choose \(x_i\in\OF\) with
+\(|\sigma_j(x_i)-H\delta_{ij}|\le C_F\).
+Choose \(u\in\OF\) whose embedding vector is within \(C_F\) of
+\((p^d H^{-m}/\sigma_j(\lambda))_{j=1}^K\), whose denominators
+are nonzero. Set \(\gamma=\lambda u\) and form the tensor
+\[
+ A_{i_1,\ldots,i_m}=p^{-d}\operatorname{Tr}_{F/\Q}
+        (\gamma x_{i_1}\cdots x_{i_m}).
+\]
+At the real places, put \(U_{ij}=H^{-1}\sigma_j(x_i)\) and
+\(w_j=p^{-d}H^m\sigma_j(\gamma)\). Then
+\[
+ A=U^{\otimes m}\sum_{j=1}^K w_j e_j^{\otimes m},\qquad
+ \norm{U-I}_{\rm op}\le KC_F/H,\quad
+ \max_j|w_j-1|\le C_F^2 H^m p^{-E/K}.
+\]
+With \(H=p^{E/(K(m+1))}\), both error bounds are
+\(O_{F,K}(p^{-E/(K(m+1))})\). Expanding \(U^{\otimes m}\) and using
+\(\norm{\sum_j(w_j-1)e_j^{\otimes m}}_F\le \sqrt K\max_j|w_j-1|\)
+gives the asserted relative error bound for \(Y_K-A\).
+
+For the finite-place reading, complete splitting gives
+\(\OF/p^s\OF\simeq(\Z/p^s\Z)^K\). The field trace modulo \(p^s\)
+is the sum of coordinates: this follows by taking the matrix trace
+of multiplication in the split algebra. Since \(\gamma\in\mathfrak a\),
+its last \(K-r\) coordinates are zero. Let \(a_j\) and \(v_{j,i}\)
+be integer lifts of the \(j\)-th coordinates of \(\gamma\) and \(x_i\),
+for \(1\le j\le r\). Then
+\[
+ R=p^{-d}\sum_{j=1}^r a_j(v_{j,1},\ldots,v_{j,K})^{\otimes m},
+ \qquad A-R\in p^q\Z^{K^m}.
+\]
+Taking \(G=A-R\) and \(L=Y_K-A\) proves \eqref{eq:finite-upper}
+and completes Theorem~\ref{thm:threshold}.
+\end{proof}
+
+For \(K=3\), \(r=2\), the criterion is \(2d-q\to+\infty\), not
+\(d-q\to+\infty\). The \(r\) retained trace coordinates do not require
+a partition of the \(K\) labels into equal blocks. For \(p=2\) in this
+example, a field is given by \(X^3-3X^2-30X+24\); the exact checks
+are in Appendix~\ref{sec:examples}.
+
+\section{The bounded-height planar-price result}\label{sec:price}
+Use logarithmic planar price \(\mathcal P_2\), the supremum over
+the planar systems of \cite{ATG}, in binary logarithms. At fixed
+planar sites \(S\), let \(\Delta(S)\) be half the perimeter of the
+convex hull, with the segment convention. Let \(N=2^n\) tend to
+infinity, and consider
+\[
+ Y_N=Z+R+G+L,\quad Z\ \text{integral},\quad
+ R\in 2^{-d}\Z^{N^m},\quad G\in 2^q\Z^{N^m},\quad
+ \norm{L}_F=o(\sqrt N).
+\]
+Assume \(R\) has rank at most \(r\) in one prescribed single-mode
+unfolding. Put \(\Gamma_n=r(1+d/q)/N\) and
+\(\log_2^+t=\log_2(\max\{1,t\})\).
+
+\begin{proposition}\label{prop:price}
+If \(q/n\to\infty\) and
+\[
+ \limsup_{n\to\infty}
+ \left(\Gamma_n+\frac{\log_2^+\norm{Z}_F}{q}\right)<1,
+\]
+then \(\liminf_n\mathcal P_2(Z)/n\ge\Delta(S)\).
+In particular, if \(\limsup\Gamma_n<1\) and
+\(\log_2^+\norm{Z}_F=o(q)\), the infimum of the normalized price
+in this bounded-height class is \(\Delta(S)\), or \(3/2\) on a
+unit equilateral triangle.
+\end{proposition}
+\begin{proof}
+In the prescribed unfolding let \(A=Y_N-Z-L=R+G\) and
+\(s=\operatorname{rank}(A)\). For \(s>0\) choose a nonzero \(s\)-minor.
+Lemma~\ref{lem:lattice}, which only needs the rank bound on
+this unfolding, and Hadamard give
+\[
+ 2^{q(s-r)-dr}\le |\det(\text{minor})|
+   \le \max(1,\norm{A}_F)^s,\qquad
+ s(q-\log_2^+\norm{A}_F)\le r(q+d).
+\]
+The last inequality also holds for \(s=0\). Since \(q/n\to\infty\),
+\(\norm A_F\le\norm Z_F+(1+o(1))\sqrt N\) implies
+\(\log_2^+\norm A_F/q\le\log_2^+\norm Z_F/q+o(1)\).
+The strict gap gives \(s\le(1-c)N\) for some fixed \(c>0\).
+
+Let \(P\) project orthogonally onto the left kernel of \(A\).
+Its operator norm is 1 and \(\norm{P}_F^2=N-s\).
+Restricted invertibility \cite[Theorem 2]{SS}, with the standard
+basis and parameter \(1/2\), supplies a coordinate set \(J\)
+of size \(k\ge cN/4-1\) for which \(P\iota_J\) has smallest
+singular value at least \(\sqrt c/2\). Here \(\iota_J\) is the
+coordinate inclusion. Apply the local map \((P\iota_J)^\dagger P\)
+at the prescribed site, with \({}^\dagger\) denoting the
+Moore--Penrose inverse, and project to \(J\) at all other sites.
+The first map has norm at most \(2/\sqrt c\), annihilates the
+unfolding of \(A\), and is the identity on the retained coordinates
+after relabeling. Thus the maps send \(Y_N\) to \(Y_k\) and \(Z\)
+to a tensor \(W\) with \(\norm{W-Y_k}_F=o(\sqrt k)\).
+Monotonicity gives \(\mathcal P_2(Z)\ge\mathcal P_2(W)\).
+The planar correlation inequality of \cite[Section 8,
+Correlation and simultaneous tests]{ATG} gives
+\(\mathcal P_2(W)\ge(1-o(1))\Delta(S)\log_2 k\), since the
+normalized cosine with \(Y_k\) tends to \(1\). Now
+\(\log_2 k=n+O(1)\). In the bounded-height class, take \(Z=Y_N\)
+and \(R=G=L=0\) to attain the infimum.
+\end{proof}
+This does not prove the unrestricted hypothesis (H) in
+\cite[Section 7.1]{Zhan}. The height restriction is used to bound
+\(s\), before the recovered set of shared labels is selected.
+
+\section{Formalization and reproducibility}\label{sec:trust}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+\toprule
+Result & Mathematical status & Verification boundary\\
+\midrule
+Lemma~\ref{lem:lattice} &
+Specialization of a sourced rank--divisor argument &
+Related Lean lemma: \texttt{Matrix.pow\_dvd\_det\_add\_smul}; the tensor application is informal.\\
+Lemma~\ref{lem:field} and Theorem~\ref{thm:threshold} &
+Paper proofs; extend \cite{Pullagurla,Zhan} &
+\nolinkurl{excess_eventually_gt_of_cp} checks necessity for entrywise convergence. The explicit finite constant and the full sufficiency theorem are not formalized.\\
+Proposition~\ref{prop:price} &
+Paper proof importing \cite{ATG,SS} &
+Uses the cited planar correlation theorem; no independent Lean replay.\\
+Appendix~\ref{sec:examples} &
+Exact finite illustrations &
+Integer and rational checks; not inputs to the main theorems.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The related Lean theorem is \texttt{Matrix.pow\_dvd\_det\_add\_smul},
+in the pinned
+\href{https://github.com/kimihiro64/legendre-tensor/blob/a82f5438d716732f050aa04b08ca4081636a0a7d/LegendreTensor/Mathlib/LinearAlgebra/Matrix/RankDivisor.lean}{matrix rank--divisor source}.
+It checks the determinant divisibility statement over a domain embedded
+in a field, not the rigidity or split trace in this manuscript.
+The pinned \href{https://github.com/kimihiro64/legendre-tensor/blob/a82f5438d716732f050aa04b08ca4081636a0a7d/Challenge.lean}{Challenge}
+and \href{https://github.com/kimihiro64/legendre-tensor/blob/a82f5438d716732f050aa04b08ca4081636a0a7d/Solution.lean}{Solution}
+are placeholders for a different research target.
+No Comparator replay or release is claimed. An axiom audit of the new advertised declarations reports only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+The finite illustrations can be replayed with the accompanying
+\texttt{verify-fixed-block.py} using standard Python.
+The \LaTeX\ source builds with Tectonic or a current \LaTeX\
+installation. AI assistance was used in deriving and auditing the
+arguments, drafting the manuscript, and preparing the checks.
+This draft has not received independent expert review. The comparison
+with cited work is not an exhaustive priority claim. No external
+figure, code file, or data table is reproduced.
+
+\appendix
+\section{Exact checks}\label{sec:examples}
+Let \(f(X)=X^3-3X^2-30X+24\), Eisenstein at 3. The evaluation record is
+\[
+\begin{array}{c|rrrr}
+x&-6&-3&1&8\\\hline
+f(x)&-120&60&-8&104
+\end{array}
+\qquad
+\begin{array}{c|rrr}
+a&0&1&2\\\hline
+f(a)&24&-8&-40\\
+f'(a)&-30&-33&-30
+\end{array}
+\]
+The real signs give three roots. At each \(a\), \(v_2(f(a))=3\);
+the derivative valuations are \(1,0,1\), respectively. Hensel's
+inequality is strict, and the roots agree with \(a\) modulo \(4\);
+thus they are distinct in \(\Q_2\).
+
+On one matrix unfolding block, set \(R_{ij}=p^{q(i-j)}\) and
+\(G_{ij}=-R_{ij}\) for \(i>j\), with \(G_{ij}=0\) otherwise.
+The denominator is \(p^{(K-1)q}\); \(R\) has matrix rank 1.
+The exact squared error and an upper bound are
+\[
+ \norm{I_K-R-G}_F^2
+ =\sum_{h=1}^{K-1}(K-h)p^{-2qh}
+ \le \frac K{p^{2q}-1}.
+\]
+For \((p,K,q,d)=(2,3,1,2)\), the relative squared error is \(3/16\).
+This is a one-unfolding example, not a CP-rank-one approximation
+in order three. The verifier evaluates the displayed records and
+a small grid for this identity using exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{ATG} OpenAI, \emph{Arithmetic tensor geometry},
+December 11, 2026 edition, preprint.
+\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Pinned source at \texttt{d8a83e9}}.
+
+\bibitem{Pullagurla} A. R. Pullagurla,
+\emph{The minimum flattening rank under a small error and a
+2-adically divisible error: exact values in an error window, the
+limiting law, and simultaneous attainment across cuts},
+December 13, 2026.
+\href{https://doi.org/10.5281/zenodo.25135691}{doi:10.5281/zenodo.25135691}.
+
+\bibitem{SS} D. A. Spielman and N. Srivastava,
+An elementary proof of the restricted invertibility theorem,
+\emph{Israel Journal of Mathematics} \textbf{190} (2012), 83--91.
+\href{https://arxiv.org/abs/0911.1114v4}{arXiv:0911.1114v4}.
+
+\bibitem{Zhan} Z. Zhan,
+\emph{Low-rank approximation of diagonal tensors modulo powers
+of two}, December 15, 2026.
+\href{https://hexagonmath.org/2612.02380v1}{Hexagon 2612.02380v1}.
+\end{thebibliography}
+\end{document}
