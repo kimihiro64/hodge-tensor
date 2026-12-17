@@ -1,11 +1,10 @@
 import LegendreTensor.Mathlib.Algebra.Order.PrefixWeights
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory.FiberCode
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders
+import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankDivisor
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.FiniteConstructions
-import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Homogenization
-import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.LabelHull
+import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.GaussianChart
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.StarGridEndpoints
-import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WeightFace
 
 /-!
 # Reusable mathematics
