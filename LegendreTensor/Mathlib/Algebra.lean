@@ -9,8 +9,8 @@ import LegendreTensor.Mathlib.Algebra.Group.PeriodicDifference
 import LegendreTensor.Mathlib.Algebra.Homology.ExtensionLifting
 import LegendreTensor.Mathlib.Algebra.Homology.FrameLifting
 import LegendreTensor.Mathlib.Algebra.Homology.LiftRelation
-import LegendreTensor.Mathlib.Algebra.Homology.PresentationExt
 import LegendreTensor.Mathlib.Algebra.Homology.QuotientLifting
+import LegendreTensor.Mathlib.Algebra.Homology.RegularPairExt
 import LegendreTensor.Mathlib.Algebra.Homology.TwoTerm
 import LegendreTensor.Mathlib.Algebra.Order.PrefixWeights
 import LegendreTensor.Mathlib.Algebra.Polynomial
