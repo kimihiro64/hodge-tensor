@@ -1499,6 +1499,32 @@ closed set makes both projection periods vanish. The proof of
 `hodge_iff_difference` uses the pinned [rational Hodge subspace](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L917).
 To apply the equivalence, it remains to construct the support from Hodge type.
 
+## Exact rank of the two projected period families
+
+[ProductDifference](HodgeBridge/ProductDifference.lean) uses the symmetry
+of the scheme pullback (`pullbackSymmetry` in the pinned Mathlib) to
+interchange the two projections. For positive codimension we first pull
+the chosen exclusion back by this symmetry. We then push the second
+representative through the symmetry and add it to the first representative
+in the original complement. This realizes all pairs of observers from
+[SupportDescent](HodgeBridge/SupportDescent.lean). Applying
+`least_outside_image` from [UniformSupport](HodgeBridge/UniformSupport.lean)
+on each factor supplies a single exclusion with exactly that image.
+
+[JointPeriods](HodgeBridge/JointPeriods.lean) evaluates two independent
+cohomology inputs on the projections of the same homology class and
+adds the two rational values. At the chosen exclusion its kernel on
+$S \times S$ is the product of two copies of the algebraic part of $S$.
+For every other admissible exclusion the kernel is contained in this
+product. The Lean proof uses Mathlib's `Submodule.prodEquiv` and
+`LinearMap.finrank_range_add_finrank_ker`. A minimum rank of at most
+one therefore forces all of $S$ to be algebraic. Applied to the pinned
+Hodge subspace this gives an equivalence with a rational factorization
+through one scalar. Degree zero follows by taking the whole product as
+support in the difference criterion. This calculation concerns exact
+linear maps. It supplies neither an approximation bound nor a construction
+of the required factorization from Hodge type.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

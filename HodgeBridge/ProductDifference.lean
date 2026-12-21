@@ -245,6 +245,95 @@ private theorem projection_test (p : Nat) (A : Closeds X.left)
   exact Exists.intro h (Exists.intro (homologyMap Rat (2*p) i b)
     (DFunLike.congr_fun m b).symm)
 
+private def exchange : Quiver.Hom (productSpace X X) (productSpace X X) :=
+  Over.homMk (pullbackSymmetry X.hom X.hom).hom (by
+    change CategoryStruct.comp _ (CategoryStruct.comp (pullback.fst X.hom X.hom) X.hom) = _
+    rw [<- Category.assoc, pullbackSymmetry_hom_comp_fst]
+    exact pullback.condition.symm)
+
+set_option maxRecDepth 3800 in
+set_option maxHeartbeats 1900000 in
+/-- Both coordinates of the observer can be prescribed at once, even
+when the excluded algebraic set does not respect the product structure. -/
+theorem joint_observer (p : Nat) (hp : 0 < p) (a b : PeriodDomain X p)
+    (ha : liftsEverywhere X p a) (hb : liftsEverywhere X p b)
+    (Z : Closeds (productSpace X X).left) (hz : codimAtLeast (productSpace X X) p Z) :
+    Exists fun c : Homology Rat (productComplement X X Z) (2*p) =>
+      homologyMap Rat (2*p) (complementProjection X X Z X (firstProjection X X)) c = a /\
+      homologyMap Rat (2*p) (complementProjection X X Z X (secondProjection X X)) c = b := by
+  let q := firstProjection X X
+  let r := secondProjection X X
+  let t := exchange X
+  let W := inverseSupport t Z
+  let : Flat t.left := inferInstanceAs (Flat (pullbackSymmetry X.hom X.hom).hom)
+  have hw := inverseSupport_codim t p Z hz
+  refine Exists.elim (product_observer X X p hp a ha Z hz) (fun u hu => ?_)
+  refine Exists.elim (product_observer X X p hp b hb W hw) (fun v hv => ?_)
+  have sub (x : productComplement X X W) :
+      Not (Membership.mem (Z : Set (productSpace X X).left) (Point.map t x.val).underlying) := by
+    rw [Point.underlying_map]
+    exact x.property
+  let i : Quiver.Hom (productComplement X X W) (productComplement X X Z) :=
+    TopCat.ofHom (ContinuousMap.mk
+      (fun x : productComplement X X W => Subtype.mk (Point.map t x.val) (sub x))
+      (((Point.continuous_map t).comp continuous_subtype_val).subtype_mk sub))
+  have transport (f g : Quiver.Hom (productSpace X X) X)
+      (eq : CategoryStruct.comp t f = g) :
+      homologyMap Rat (2*p) (complementProjection X X Z X f) (homologyMap Rat (2*p) i v) =
+        homologyMap Rat (2*p) (complementProjection X X W X g) v := by
+    have comp : CategoryStruct.comp i (complementProjection X X Z X f) =
+        complementProjection X X W X g := by
+      apply TopCat.ext
+      intro x
+      apply Subtype.ext
+      change Point.map f (Point.map t x.val) = Point.map g x.val
+      rw [<- Point.map_comp_apply, eq]
+    rw [<- LinearMap.comp_apply, <- homologyMap_comp, comp]
+  have left : CategoryStruct.comp t q = r :=
+    Over.OverMorphism.ext (pullbackSymmetry_hom_comp_fst X.hom X.hom)
+  have right : CategoryStruct.comp t r = q :=
+    Over.OverMorphism.ext (pullbackSymmetry_hom_comp_snd X.hom X.hom)
+  refine Exists.intro (u + homologyMap Rat (2*p) i v) (And.intro ?_ ?_)
+  next => rw [map_add, hu.1, transport q r left, hv.2, add_zero]
+  next => rw [map_add, hu.2, transport r q right, hv.1, zero_add]
+
+set_option maxRecDepth 3800 in
+set_option maxHeartbeats 1800000 in
+/-- A single admissible exclusion realizes the least simultaneous image
+of the two projections. Its two factors are independent. -/
+theorem least_joint_image (p : Nat) (hp : 0 < p) :
+    Exists fun Z : Closeds (productSpace X X).left =>
+      codimAtLeast (productSpace X X) p Z /\
+      forall a b : PeriodDomain X p,
+        (Exists fun c : Homology Rat (productComplement X X Z) (2*p) =>
+          homologyMap Rat (2*p) (complementProjection X X Z X (firstProjection X X)) c = a /\
+          homologyMap Rat (2*p) (complementProjection X X Z X (secondProjection X X)) c = b) <->
+        liftsEverywhere X p a /\ liftsEverywhere X p b := by
+  refine Exists.elim (least_outside_image X p) (fun A ha => ?_)
+  let q := firstProjection X X
+  let r := secondProjection X X
+  let : Flat q.left := inferInstanceAs (Flat (pullback.fst X.hom X.hom))
+  let : Flat r.left := inferInstanceAs (Flat (pullback.snd X.hom X.hom))
+  let Z := Max.max (inverseSupport q A) (inverseSupport r A)
+  have hz : codimAtLeast (productSpace X X) p Z := fun x hx =>
+    Or.elim hx (inverseSupport_codim q p A ha.1 x) (inverseSupport_codim r p A ha.1 x)
+  refine Exists.intro Z (And.intro hz ?_)
+  intro a b
+  refine Iff.intro ?_ (fun h => joint_observer X p hp a b h.1 h.2 Z hz)
+  intro h
+  refine Exists.elim h (fun c hc => ?_)
+  have lift (f : Quiver.Hom (productSpace X X) X) (le : inverseSupport f A <= Z) :
+      liftsEverywhere X p (homologyMap Rat (2*p) (complementProjection X X Z X f) c) := by
+    intro x hx
+    let T : Closeds X.left := Closeds.mk (closure ({x} : Set X.left)) isClosed_closure
+    have ht : codimAtLeast X p T := by
+      intro y hy
+      have lt : y <= x := Scheme.le_iff_specializes.mpr (specializes_iff_mem_closure.mpr hy)
+      exact hx.ge.trans (Order.coheight_anti lt)
+    exact ha.2 T ht (projection_test X p A Z f le c).choose_spec
+  rw [<- hc.1, <- hc.2]
+  exact And.intro (lift q le_sup_left) (lift r le_sup_right)
+
 private theorem algebraic_at_zero (v : AmbientClass X (2*0)) :
     Membership.mem (algebraicCycleClassSpan X 0) v := by
   apply algebraic_of_closed_support

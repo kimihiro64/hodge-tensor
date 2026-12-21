@@ -305,6 +305,19 @@ lake -d HodgeBridge build
   zero. The support may couple both factors. Degree zero uses cohomology
   with full support. Constructing a suitable subset from Hodge type is
   open.
+  The stronger `least_joint_image` identifies the smallest image of
+  both projections for $p>0$. It consists of **all pairs** of homology
+  classes annihilating the cycle span. A single exclusion realizes it.
+- [JointPeriods](JointPeriods.lean) tests two independently varying
+  classes on that same complement. For a rational subspace $S$ of
+  degree $2p$ classes, let $d$ be its dimension minus the dimension
+  of its intersection with the cycle span. As the exclusion varies,
+  the minimum rank of the sum of the two projected periods is $2d$.
+  One exclusion attains the minimum for every $S$ at once.
+  In particular, `hodge_iff_one_scalar` asks for a single rational
+  linear functional of the two Hodge inputs times a fixed functional
+  of the homology input. Constructing that factorization for some
+  admissible exclusion in each positive codimension remains open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
