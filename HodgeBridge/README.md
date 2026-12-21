@@ -233,7 +233,6 @@ lake -d HodgeBridge build
   Rational Hodge is equivalent to every such class pairing to zero
   with all rational Hodge classes, on every variety and in every
   degree in the statement. Representatives may depend on the component.
-  No simultaneous lift to the complement of a union is claimed.
 
   `algebraic_iff_lift_tests` gives the same test for an individual
   cohomology class. A lifted observer with period one rules out a
@@ -242,6 +241,18 @@ lake -d HodgeBridge build
   the kernel of restriction after extending scalars to the 2-adic
   numbers. Constructing the comparison on open complements and
   excluding such observers in general remain open.
+- [CommonLifts](CommonLifts.lean) combines two representatives that
+  agree in the homology of the union. The same proof controls
+  injectivity one degree lower. A Noetherian induction passes the
+  resulting homology ranges through unions of closed supports.
+- [ClosedSupports](ClosedSupports.lean) proves that a class admitting
+  all the separate lifts above has a representative off any chosen
+  algebraic closed subset of codimension at least `p`. A different
+  representative can be used for a different closed subset.
+  `algebraic_iff_closed_support` identifies the rational cycle span
+  with the classes in degree `2*p` coming from cohomology with one
+  such support. The full equivalence `hodge_iff_closed_support`
+  leaves the existence of that support for each Hodge class open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

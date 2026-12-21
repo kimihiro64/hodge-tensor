@@ -1382,6 +1382,41 @@ The period map is tested on homology of each open complement. The
 restriction and evaluation maps use the same scalar extension. The
 proof supplies no comparison between two different complex structures.
 
+## Common representatives and closed supports
+
+[CommonLifts](HodgeBridge/CommonLifts.lean) uses the short exact sequence
+and subdivision comparison in [OpenChains](HodgeBridge/OpenChains.lean).
+The proof applies exactness to the difference of the two classes on
+the pieces. It uses the connecting map one degree higher to propagate
+injectivity. The closed-set induction uses Mathlib's
+[finite irreducible decomposition](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/NoetherianSpace.lean),
+[generic points](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Sober.lean),
+[coheight inequality](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Order/KrullDimension.lean)
+and [homology sequence](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/HomologySequence.lean).
+
+[ClosedSupports](HodgeBridge/ClosedSupports.lean) uses the following
+declarations from the pinned statement repository.
+
+- [Smooth support purity](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SmoothSupportPurity.lean)
+  gives local vanishing off the purity degree. The
+  [open restriction theorem](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/OpenRestrictedVanishing.lean)
+  yields vanishing on the smooth ambient open in lower degrees.
+- [Singular boundary vanishing](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SupportExtensionVanishing.lean)
+  and [nested localization](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Support/FiniteFiltrationVanishing.lean)
+  combine the two parts of the support. The
+  [injective model](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cohomology/SupportedInjectiveModel.lean)
+  compares those sections to cohomology with support.
+- [Closed supports of complex points](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Support.lean)
+  and the [dimension bound](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/DimensionFormula.lean)
+  relate algebraic closed sets to the opens used in the induction.
+
+The new argument takes one fixed rational homology class through
+the induction. The resulting simultaneous lift and the existing
+[period comparison](HodgeBridge/PeriodRecovery.lean) identify the
+cycle span with the classes coming from supports of the required
+codimension. No existence assertion for arbitrary Hodge classes
+is used or proved here.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
