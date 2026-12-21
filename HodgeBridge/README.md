@@ -29,6 +29,20 @@ lake -d HodgeBridge build
   The two operations square to zero and anticommute with the sign.
   This is a single slot. Identifying the dual with geometric classes
   and proving the cycle and pairing identities on powers remain open.
+- [SignedPowers](SignedPowers.lean) applies the one-slot result to
+  the tensor maps in [SignedTensor](../LegendreTensor/Mathlib/LinearAlgebra/SignedTensor.lean).
+  If the conjecture fails, a single variety and degree work for every
+  test subspace. For each test subspace the same normalized pair gives
+  the signed identities for every tensor length and every complementary
+  space. On a finite-dimensional space of dimension $h$ embedded in
+  this tensor power, assume the operations restrict to the space,
+  the ambient pairing separates points and the algebraic subspace
+  satisfies the pairing and stability alternatives in `powerTest`.
+  The restricted pairing rank $r$ then satisfies $2r \le h+w$, where
+  $w$ is the rank of the embedding followed by the projection away
+  from both marked directions in every factor. The proof constructs
+  the coordinate tests. It leaves open the geometric embedding,
+  compatibility with cycles and the lower bound on $r$.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic

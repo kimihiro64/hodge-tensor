@@ -7,8 +7,8 @@ import LegendreTensor.Mathlib.LinearAlgebra.AlternatingInterpolation
 import LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector
 import LegendreTensor.Mathlib.LinearAlgebra.ResiduePresentation
+import LegendreTensor.Mathlib.LinearAlgebra.SignedTensor
 import LegendreTensor.Mathlib.LinearAlgebra.SkewObservation
-import LegendreTensor.Mathlib.LinearAlgebra.TensorPlacements
 import LegendreTensor.Mathlib.MeasureTheory.Integral.PrefixCount
 
 /-!
