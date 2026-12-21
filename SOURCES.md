@@ -1476,6 +1476,29 @@ independent of the individual class. The retraction identity follows
 from composition on complex points and singular homology. A source of
 algebraic pullbacks for arbitrary Hodge classes remains open.
 
+## The difference of the two projection periods
+
+[ProductDifference](HodgeBridge/ProductDifference.lean) uses the
+scheme pullback over the complex base. Local finite type and compactness
+give [Noetherianity](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/Noetherian.lean#L236).
+[Composition of smooth morphisms](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean#L201)
+gives the sum of the relative dimensions. These are the two properties
+of the total space used by [FiberSelection](HodgeBridge/FiberSelection.lean).
+The argument requires no choice of a projective embedding of the product.
+
+A [closed point over an algebraically closed field](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/AlgClosed/Basic.lean#L52)
+gives a section of the first projection. After choosing the fiber for
+the proposed support, a homology class on the complement of its inverse
+image maps to a class on the product complement. The second projection
+is constant along this section. It factors through a point, whose
+[positive-degree singular homology vanishes](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Contractible.lean#L93).
+The first projection recovers the original observer. Conversely, for
+an algebraic class the union of the two inverse images of a supporting
+closed set makes both projection periods vanish. The proof of
+`algebraic_iff_difference` handles degree zero separately, and
+`hodge_iff_difference` uses the pinned [rational Hodge subspace](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L917).
+To apply the equivalence, it remains to construct the support from Hodge type.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

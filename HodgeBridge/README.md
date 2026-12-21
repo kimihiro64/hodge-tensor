@@ -276,6 +276,13 @@ lake -d HodgeBridge build
   the distinguished class on that open, the actual pushed homology
   class pairs to one and obstructs a strict contraction gain. It remains
   open to construct a geometric comparison forcing such a gain.
+- [FiberSelection](FiberSelection.lean) selects a closed point of the
+  base inside any prescribed nonempty Zariski open. With base dimension
+  $d$ and an algebraic closed subset of codimension at least $p$ in
+  the total space, every point of the subset above the selected base
+  point has ambient codimension at least $p+d$. This first step needs
+  only a Noetherian total space. The section bound uses its expected
+  smooth dimension.
 - [FiberSection](FiberSection.lean) considers a morphism from a variety
   of dimension $e+d$ to one of dimension $d$. For each codimension
   $p$, every nonempty Zariski open of the base contains a closed point
@@ -286,6 +293,18 @@ lake -d HodgeBridge build
   algebraicity of a class from algebraicity of its pullback along the
   retraction. The theorem does not assert the existence of such an
   immersion or retraction.
+- [ProductDifference](ProductDifference.lean) proves
+  `hodge_iff_difference` on the actual scheme product. For each rational
+  Hodge class $v$ on $X$ of degree $2p$, seek an algebraic closed
+  subset of $X \times X$ of codimension at least $p$ such that
+  $v$ takes equal values on both projections of every rational
+  homology class of degree $2p$ on its complement.
+  For $p>0$, `product_observer` shows why this suffices. Any observer
+  annihilating the cycle span lifts off each proposed product support
+  with first projection equal to the observer and second projection
+  zero. The support may couple both factors. Degree zero uses cohomology
+  with full support. Constructing a suitable subset from Hodge type is
+  open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
