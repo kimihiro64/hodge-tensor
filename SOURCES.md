@@ -470,6 +470,49 @@ by $\dot q$ and Serre duality. The identification of these outputs
 with the marked classes is a geometric argument still to be checked.
 The rank test alone cannot supply a quotient.
 
+### Interpolating the outputs and testing the lift
+
+[AlternatingInterpolation](LegendreTensor/Mathlib/LinearAlgebra/AlternatingInterpolation.lean)
+shows how much freedom the preceding rank test leaves. Suppose each
+output label has a block of samples spanning the target vector space.
+Choose two distinct labels $p,q$. In block $j$ put $w_l=1$ for
+$l\in\{p,j\}$ and $w_l=0$ otherwise. Assign column $l$ the vector
+$(\delta_{lq},w_l)$. The minor on $(q,p)$ equals one. For a third
+label $r$, column $r$ equals $w_r$ times column $p$.
+
+At each sample use the residual $c(e_q-w_qe_p)$ where the $e_l$
+are coordinate vectors. Contraction with the minors gives $cw_l$.
+Thus each block contributes its vector to its own output and to $p$,
+counting $p$ just once. Adjust the input to block $p$ to compensate.
+The Lean theorem `realize` proves this gives every target, with the
+same planes for all targets, over any field.
+
+A stronger test concerns the space in which these residuals originate.
+If a single linear functional at each sample reads them from vectors
+whose contractions with every column vanish, `zero_of_lift` forces
+every output to vanish. For the displayed planes, `coefficient_zero`
+needs just the column $p$ at that sample to force $c=0$.
+
+In the proposed K3 calculation the samples are points on the smooth
+branch of the double cover. Take three sections on the surface with
+simple common zeros at those points. On a smooth curve through the
+points, remove that base divisor. The three values on the curve are
+then the tangential derivatives, while normal derivatives give the
+lifting errors as principal parts. The candidate assigns the column
+relation to the former and the residual to the latter.
+
+For a sufficiently ample curve, one can try two general line bundles
+with prescribed product as the two summands of $F$. This uses the
+[dimension of the Picard variety](https://stacks.math.columbia.edu/tag/0B9R)
+and [Serre duality](https://stacks.math.columbia.edu/tag/0FVU) to test
+evaluation. The difficulty is that the same generic choice can leave
+no sections of $F(-N|_C+D)$, where $D$ is the divisor of sample points.
+In the proposed lift the normal derivatives of the mixed coefficients
+must then satisfy the column relations before readout. This is the
+geometric hypothesis of the vanishing test. These geometric deductions
+require independent review. The finite interpolation theorem alone
+does not establish a global pairing.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?

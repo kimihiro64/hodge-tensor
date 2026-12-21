@@ -82,6 +82,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders` | `Mathlib/Combinatorics/InformationTheory/TwoReaders.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.GroupTheory.GroupAction.TranslationIndex` | `Mathlib/GroupTheory/GroupAction/TranslationIndex.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra` | `Mathlib/LinearAlgebra.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.AlternatingInterpolation` | `Mathlib/LinearAlgebra/AlternatingInterpolation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.AlternatingPivot` | `Mathlib/LinearAlgebra/AlternatingPivot.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicClosure` | `Mathlib/LinearAlgebra/DyadicClosure.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ContactMinors` | `Mathlib/LinearAlgebra/ContactMinors.lean` | project-verified | None |
