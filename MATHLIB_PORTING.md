@@ -87,6 +87,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicClosure` | `Mathlib/LinearAlgebra/DyadicClosure.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ContactMinors` | `Mathlib/LinearAlgebra/ContactMinors.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ContactRelations` | `Mathlib/LinearAlgebra/ContactRelations.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.DeterminantDescent` | `Mathlib/LinearAlgebra/DeterminantDescent.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples` | `Mathlib/LinearAlgebra/DistinctSamples.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicLabels` | `Mathlib/LinearAlgebra/DyadicLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.JointLift` | `Mathlib/LinearAlgebra/JointLift.lean` | project-verified | None |

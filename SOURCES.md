@@ -590,6 +590,55 @@ choice of two directions for any nonzero weight vector. Constructing
 the bundles and finding a compatible alternating form on the product
 are separate geometric steps.
 
+### A degree test for the rank-two construction
+
+[DeterminantDescent](LegendreTensor/Mathlib/LinearAlgebra/DeterminantDescent.lean)
+proves the algebraic and numerical steps of the following proposed test.
+Use the mixed row and every column of the ordinary minors as measurements.
+If one mixed entry is nonzero at the generic point, those measurements
+detect the kernel on the original generators. The theorem `descend`
+shows that removing this kernel preserves the quotient. Its proof also
+uses only injectivity of multiplication by the chosen entry, even
+when that entry has no inverse.
+
+Let $H$ be very ample on the K3 surface $S$. Suppose $n\ge16$ and
+$C-nH$ is nef, with $C$ a smooth connected ample curve. For the
+rank-two quotient on $C\times S$ write its determinant as $L\boxtimes N$.
+Set $q=H^2$, $s=H\cdot N>0$ and $d=\deg L$. The proposed necessary
+condition for nonzero marked projection is
+
+$$
+2d\ge 4+\lfloor n/16\rfloor^2 q \qquad\text{or}\qquad 256d^2\ge n^3 s q.
+$$
+
+Here is the geometric argument for review.
+
+1. Put $m=\lfloor n/16\rfloor$. Below the first threshold, choose a
+   divisor of a nonzero coefficient in $L$. There is a section of
+   $mH$ vanishing on that divisor by Riemann–Roch and dimension.
+   It induces an inclusion of $L$ into $mH|_C$. Duality and vanishing
+   for $C-mH$ now lift all the coefficients to the surface.
+2. Keep $r$ independent measurement rows over the function field of
+   $C$. The two relations supplied by the inclusion into the ten
+   generators give $r\le8$. Remove the common divisor of the maximal
+   minors of the lifted rows. Let $P$ be their remaining line, $u=H\cdot P$
+   and $e$ the length of their common zeros on $C$, with multiplicity.
+   The quotient has a nonzero determinant on the graph. Appending
+   its two rows to the measurements preserves the removed factor by
+   `dvd_det` and recovers a maximal minor on the graph by `det_at_frame`.
+   The resulting section needs $e\ge N\cdot C$.
+3. The moving minors give $nu\le rd+e$. Two members without a common
+   curve bound $e$ by $P^2$ using
+   [intersection lengths](https://stacks.math.columbia.edu/tag/0B01).
+   The Hodge index bound gives $eq\le u^2$ and effectivity gives
+   $u\le rmq$. The theorem `eight_rows` proves the displayed disjunction
+   from these numerical inputs.
+
+For fixed $H,N$ and positive $s$, neither alternative permits $d$
+to grow only linearly in $n$ along an unbounded family. The geometric
+passage to the inequalities still needs independent verification.
+The test leaves higher degree families and other constructions open.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?
