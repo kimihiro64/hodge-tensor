@@ -3,6 +3,7 @@ import LegendreTensor.Mathlib.Analysis.MatrixEstimates
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory.FiberCode
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders
 import LegendreTensor.Mathlib.LinearAlgebra
+import LegendreTensor.Mathlib.LinearAlgebra.AlternatingPivot
 import LegendreTensor.Mathlib.MeasureTheory.Integral.PrefixCount
 import LegendreTensor.Mathlib.NumberTheory.NumberField.RankHeight
 

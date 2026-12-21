@@ -380,6 +380,52 @@ Lean checks the linear estimates. The geometric deductions above
 remain proposals for review. Passing either dimension test still
 leaves the construction of the actual quotient and marked classes.
 
+### Reconstructing a quotient from a mixed pairing
+
+[AlternatingPivot](LegendreTensor/Mathlib/LinearAlgebra/AlternatingPivot.lean)
+gives an inverse construction over a commutative ring. Write $E_0$
+for the pullback of $E|_C$ to $Z=C\times S$ and $D=L\boxtimes N$.
+Choose an identification of $D$ on the graph with $\det F$. Seek
+two global tensors on $Z$,
+
+- an alternating form $w$ on $E_0$ with values in $D$,
+- a bilinear pairing $\lambda$ of $U|_Z$ and $E_0$ with values in $D$.
+
+The intended values are the determinants of $(b(x),b(y))$ and
+$(u(t),b(x))$. Impose $w|_\Gamma=\det p$ and require $w$ nonzero
+in every fibre. On a chart where $w(p_0,q_0)=1$, the quotient
+coordinates of $x$ are $(w(x,q_0),w(p_0,x))$. The auxiliary
+coordinates of $t$ are $(\lambda(t,q_0),-\lambda(t,p_0))$.
+The theorem `realize_iff` checks the necessary and sufficient
+relations. The quotient is a split surjection on this chart.
+
+One can fix a nonzero $\lambda$ first. On an integral chart,
+the quadratic Plücker relations for $w$ follow from the linear
+equations $\lambda(t,-)\wedge w=0$ by `realize_of_mixed`.
+Use a nonzero coefficient as a ring element. It need not be
+invertible. On the graph, $\lambda$ must factor through $p$ in
+the second input. This fixes $u|_\Gamma$ by the determinant
+pairing on $F$ before the search for $w$. The graph condition,
+the linear equations and the requirement of nonvanishing at
+every point must hold for the same $w$.
+
+If the auxiliary map has generic rank two on $Z$, there is
+a further test. Its determinant is a nonzero section $d$ of
+$D\otimes(\det U)^{-1}$. In a local frame the two-row minors
+of $\lambda$ must equal $d w$. Conversely, after removing this
+factor, `realize_of_minors` reconstructs the maps as long as the
+remaining entries generate the unit ideal locally. A common
+zero left in codimension two still fails this requirement.
+The factor $d$ may vanish along the graph. Generic rank on $Z$
+and generic rank on the graph are distinct tests.
+
+The theorems `chart_equiv`, `change_aux` and `change_unique` compare
+two pivot frames, allowing a unit change of determinant coordinates.
+Uniqueness gives agreement of the direct and composite changes on
+a triple overlap. The global application uses ordinary gluing of
+bundles. No global pair realizing the ten marked classes has been
+constructed.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?
