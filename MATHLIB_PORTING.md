@@ -110,6 +110,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.PolynomialTest.Exchange` | `Mathlib/LinearAlgebra/PolynomialTest/Exchange.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PolynomialTest.Rank` | `Mathlib/LinearAlgebra/PolynomialTest/Rank.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.SignedRelations` | `Mathlib/LinearAlgebra/SignedRelations.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorInsertion` | `Mathlib/LinearAlgebra/TensorInsertion.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ActiveCut` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ActiveCut.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ChargeDuality` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ChargeDuality.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ChargeSaddle` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ChargeSaddle.lean` | project-verified | None |

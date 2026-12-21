@@ -685,6 +685,103 @@ ten marked directions?
 The Lean results cover the algebraic tests. The geometric applications
 and existence of a detecting family remain open.
 
+## A uniform test on one power of each variety
+
+[TensorInsertion](LegendreTensor/Mathlib/LinearAlgebra/TensorInsertion.lean)
+proves the linear algebra of the following proposed reduction. It
+applies to the dual formulation in [CycleObserver](HodgeBridge/CycleObserver.lean).
+The geometric identifications below are arguments for review.
+
+Let $X$ be smooth, projective and integral over the complex numbers.
+Write $b$ for the dimension of its **total** rational Betti cohomology
+$V$, including odd degrees. For $X^n$ write $h_n$ for the sum of the
+dimensions of its rational Hodge classes over all codimensions and
+$a_n$ for the corresponding dimension of the cycle span.
+
+**Sufficient condition.** It suffices to produce one subspace of
+algebraic classes on $X^{2b}$ of dimension at least $3h_{2b}/4$.
+There is no requirement that it contain any prescribed class.
+The condition for every $X$ would also follow from rational Hodge.
+Proving this lower bound uniformly remains open.
+
+### Recovering the classes on the original variety
+
+Use the point and unit classes on $X$. For two classes $A,B$ in the
+proposed subspace, let $e_i$ set slot $i$ to a fixed complex point,
+leaving the other slots unchanged. Let $p_i$ project to slot $i$.
+Keep the codimension-$p$ part of
+
+$$
+\sum_{i=1}^{n} (p_i)_*(e_i^* A \smile B).
+$$
+
+These operations preserve algebraicity by
+[compatibility of cycle classes](https://stacks.math.columbia.edu/download/weil.pdf#page=16).
+If the resulting classes and the point and unit miss a Hodge class
+on $X$, take a separating functional on the codimension-$p$ Hodge
+space. Duality and [semisimplicity](https://www.cmls.polytechnique.fr/perso/voisin/Articlesweb/weyllecturesformat.pdf#page=33)
+represent it by a nonzero complementary rational Hodge class $\lambda$
+of positive degree. This uses a splitting of Hodge structures only.
+No algebraicity of the splitting or of $\lambda$ is required.
+
+By the projection formula the operator
+$D(A)=\sum_i p_i^*\lambda\smile e_i^*A$ has zero pairing with every
+$B$ in the subspace whenever $A$ belongs to it. The full Hodge pairing
+is perfect. Thus twice the dimension of the subspace is at most
+$h_n+\dim\ker D$, by `isotropic_bound`.
+
+### Counting the kernel
+
+Split $V$ into the unit, the line of $\lambda$ and a graded Hodge
+complement $W$ in positive degrees. Let $w_j$ count all rational
+Hodge dimensions of the tensor power of $W$ of length $j$.
+On a summand with $j$ slots from the first two lines, $D$ changes one
+unit at a time to $\lambda$. These lines have even degree. The
+remaining slots can include arbitrary odd cohomology. Compare
+[Srinivasan, Theorems 1.1 and 1.2](https://emis.de/ft/43935#page=3)
+for the Boolean lattice. The Lean proof splits the last slot and
+injects a kernel of order $k+1$ into kernels of orders $k$ and $k+2$
+on one fewer slot. This gives
+
+$$
+h_n=\sum_{j=0}^n\binom{n}{j} 2^j w_{n-j},
+\qquad
+\dim\ker D\le\sum_{j=0}^n\binom{n}{j}\binom{j}{\lfloor j/2\rfloor} w_{n-j}.
+$$
+
+The central coefficient squared times $j+1$ is at most $4^j$.
+Cauchy–Schwarz across the same residual summands at lengths $n$ and
+$n+1$ gives the following consequence of a missing class on $X$,
+taking the entire cycle span upstairs.
+
+$$
+2(n+1)\max(2a_n-h_n,0)^2\le h_n(h_{n+1}-w_{n+1}).
+$$
+
+### Why twice the Betti dimension suffices
+
+For $n=2m$ put $M=V^{\otimes m}$. Work up to Tate twist and sum
+morphism dimensions over all twists. Then $h_{2m}$ counts endomorphisms
+of $M$ and $h_{2m+1}$ counts maps from $M$ to $V\otimes M$ by
+duality. Decompose $M$ into simple rational Hodge structures up to
+twist using [semisimplicity](https://www.jmilne.org/math/xnotes/svh100.pdf#page=21).
+For a simple type $S_i$ let $q_i$ be its endomorphism dimension,
+$t_i=\dim(S_i)/q_i$, and $m_i$ its multiplicity. Let $B_{ij}$ count
+maps from $S_j$ to $V\otimes S_i$ over all twists. Duality of $V$
+up to twist makes $B$ symmetric. Counting summands gives
+$\sum_j B_{ij}t_j\le b q_i t_i$. Hence
+
+$$
+h_{2m+1}=\sum_{i,j} B_{ij}m_i m_j\le b\sum_i q_i m_i^2=b h_{2m}.
+$$
+
+This is `symmetric_growth` with $y_i=m_i/t_i$. At $n=2b$, the
+three-quarter supply would force $(b+1/2)h_n^2\le b h_n^2$ under
+non-recovery, impossible since $h_n\ge1$. The abstract theorem
+`pair_span` accepts the slot maps, pairing identity, dimension
+growth and supply as inputs. The application to actual products,
+including the cycle operations, still needs formalization.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
