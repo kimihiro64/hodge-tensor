@@ -55,6 +55,14 @@ lake -d HodgeBridge build
   of a common answer, the pairing contains unit triangular matrices
   of every size. The proof does not establish finite Betti numbers for
   these varieties or represent the functional by an algebraic cycle.
+- [CompactImage](CompactImage.lean) proves the compact induction
+  needed to pass from the finite tests to one common answer.
+  It uses the projective compactness and contractible neighborhoods
+  of the actual complex points. The remaining topological hypothesis
+  `unionImage` asks for finite image from a smaller union of two opens
+  once the two larger pieces and the preceding degree on the
+  intersection have finite image under the stated inclusions.
+  The proof includes degree zero and the empty open.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic
