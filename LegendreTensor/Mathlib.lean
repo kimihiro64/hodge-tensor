@@ -5,8 +5,8 @@ import LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders
 import LegendreTensor.Mathlib.LinearAlgebra
 import LegendreTensor.Mathlib.LinearAlgebra.AlternatingInterpolation
 import LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples
-import LegendreTensor.Mathlib.LinearAlgebra.Matrix.FormalArc
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector
+import LegendreTensor.Mathlib.LinearAlgebra.Matrix.TraceQuotient
 import LegendreTensor.Mathlib.LinearAlgebra.ResiduePresentation
 import LegendreTensor.Mathlib.LinearAlgebra.SignedTensor
 import LegendreTensor.Mathlib.MeasureTheory.Integral.PrefixCount
