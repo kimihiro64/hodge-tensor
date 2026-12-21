@@ -108,6 +108,18 @@ lake -d HodgeBridge build
   the cycle span and a space of homology classes pairing perfectly
   with that span. Producing a comparison without assuming the
   inclusion of all Hodge classes in the cycle span remains open.
+- [ContractionSpecialization](ContractionSpecialization.lean) proves that a single
+  neighborhood suffices for all marked period tests on a fixed
+  cycle family with closed parameter map. Every homology class
+  invisible on the central fiber must stay invisible locally at
+  each point of that fiber. The neighborhood then has exactly
+  the period span of the central fiber. This holds simultaneously
+  for the adelic comparisons over all number fields and moduli.
+  The compact case requires a continuous projection to a Hausdorff
+  base and continuous real evaluations of the rational periods
+  on a locally connected parameter space. The full Hodge implication
+  requires families whose tensor comparisons achieve the savings
+  in every neighborhood. Constructing those families remains open.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic
