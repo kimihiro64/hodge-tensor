@@ -67,6 +67,20 @@ lake -d HodgeBridge build
   pair from `not_hodge_forces_global_periods`. It vanishes on every
   algebraic cycle class in the given degree and takes value one on
   the distinguished Hodge class. Ruling out this separation is open.
+- [BettiSlot](BettiSlot.lean) proves `hodge_iff_component_periods`.
+  The equivalent condition asks whether every rational homology
+  class that pairs to zero with all codimension-p components also
+  pairs to zero with every rational Hodge class of degree 2p.
+  Under failure, `not_hodge_forces_betti` uses the same homology
+  class and Hodge class for insertion and evaluation on the direct
+  sum of a scalar line, singular homology and cohomology. The
+  period pairing separates points. Consider the subspace formed by
+  the scalar line, the annihilator of a chosen Hodge subspace and
+  the cycle span. Insertion pairs to zero with that subspace.
+  Either insertion lands there or evaluation vanishes there.
+  The one-factor rank bound follows. Applying the bound on powers
+  still requires compatible embeddings, cycle identities and a
+  sufficiently large restricted pairing rank.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic
