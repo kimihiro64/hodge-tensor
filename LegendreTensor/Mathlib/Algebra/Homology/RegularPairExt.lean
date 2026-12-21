@@ -123,6 +123,7 @@ private theorem row_zero (v : Prod F F) : p (pairRow F x y v) = 0 :=
 include reg dvd row in
 private theorem first_short :
     Exists fun g : LinearMap (RingHom.id R) (Prod F F) (LinearMap.ker p) =>
+    (forall v, (g v).val = pairRow F x y v) /\
     Exists fun h : g.comp (pairColumn F x y) = 0 =>
       (shortComplexOfCompEqZero (pairColumn F x y) g h).ShortExact := by
   let g := (pairRow F x y).codRestrict (LinearMap.ker p) (row_zero x y p row)
@@ -131,7 +132,7 @@ private theorem first_short :
     change HSMul.hSMul x (- HSMul.hSMul y v) + HSMul.hSMul y (HSMul.hSMul x v) = 0
     rw [smul_neg, smul_comm x y, neg_add_cancel]
   have h : g.comp (pairColumn F x y) = 0 := LinearMap.ext cycle
-  refine Exists.intro g (Exists.intro h ?_)
+  refine Exists.intro g (And.intro (fun _ => rfl) (Exists.intro h ?_))
   apply shortComplex_shortExact
   next =>
     change Function.Exact (pairColumn F x y) g
@@ -212,20 +213,82 @@ private theorem column_pull_zero (x y : R)
   rw [h]
   simp
 
+private theorem koszul_central [Module.Projective R F]
+    (x y : R) (p : LinearMap (RingHom.id R) F M) (onto : Function.Surjective p)
+    (g : LinearMap (RingHom.id R) (Prod F F) (LinearMap.ker p))
+    (hg : forall v, (g v).val = pairRow F x y v)
+    (z : g.comp (pairColumn F x y) = 0)
+    (hs : (shortComplexOfCompEqZero (pairColumn F x y) g z).ShortExact)
+    (f : Module.End R M) :
+    let u := (LinearMap.shortExact_shortComplexKer onto).extClass
+    let e := (u.comp hs.extClass (show 1 + 1 = 2 from rfl)).comp (extOf (ofHom p)) (add_zero 2)
+    (extOf (ofHom f)).comp e (zero_add 2) = extTwoAction e f := by
+  intro u e
+  refine Exists.elim (Module.projective_lifting_property p (f.comp p) onto) (fun a ha => ?_)
+  have preserves : forall v, Membership.mem (LinearMap.ker p) v ->
+      Membership.mem (LinearMap.ker p) (a v) := by
+    intro v hv
+    change p v = 0 at hv
+    change p (a v) = 0
+    rw [<- LinearMap.comp_apply, ha, LinearMap.comp_apply, hv, map_zero]
+  let b : Module.End R (LinearMap.ker p) := a.restrict preserves
+  have sq : CategoryStruct.comp (ofHom a) (ofHom p) =
+      CategoryStruct.comp (ofHom p) (ofHom f) := by
+    rw [<- ofHom_comp, <- ofHom_comp, ha]
+  have up : u.comp (extOf (ofHom b)) (add_zero 1) =
+      (extOf (ofHom f)).comp u (zero_add 1) := by
+    let t : Quiver.Hom p.shortComplexKer p.shortComplexKer :=
+      ShortComplex.homMk (ofHom b) (ofHom a) (ofHom f) rfl sq
+    exact ShortComplex.ShortExact.extClass_naturality
+      (LinearMap.shortExact_shortComplexKer onto) (LinearMap.shortExact_shortComplexKer onto) t
+  let d := a.prodMap a
+  have left : CategoryStruct.comp (ofHom a) (ofHom (pairColumn F x y)) =
+      CategoryStruct.comp (ofHom (pairColumn F x y)) (ofHom d) := by
+    apply hom_ext
+    apply LinearMap.ext
+    intro v
+    change (-HSMul.hSMul y (a v), HSMul.hSMul x (a v)) =
+      (a (-HSMul.hSMul y v), a (HSMul.hSMul x v))
+    rw [map_neg, map_smul, map_smul]
+  have right : CategoryStruct.comp (ofHom d) (ofHom g) =
+      CategoryStruct.comp (ofHom g) (ofHom b) := by
+    apply hom_ext
+    apply LinearMap.ext
+    intro v
+    apply Subtype.ext
+    change (g (d v)).val = a (g v).val
+    rw [hg, hg]
+    change HSMul.hSMul x (a v.1) + HSMul.hSMul y (a v.2) =
+      a (HSMul.hSMul x v.1 + HSMul.hSMul y v.2)
+    rw [map_add, map_smul, map_smul]
+  have down : hs.extClass.comp (extOf (ofHom a)) (add_zero 1) =
+      (extOf (ofHom b)).comp hs.extClass (zero_add 1) := by
+    let T := shortComplexOfCompEqZero (pairColumn F x y) g z
+    let t : Quiver.Hom T T := ShortComplex.homMk (ofHom a) (ofHom d) (ofHom b) left right
+    exact ShortComplex.ShortExact.extClass_naturality hs hs t
+  rw [extTwoAction_apply]
+  unfold e
+  rw [<- Ext.comp_assoc_of_third_deg_zero, <- Ext.comp_assoc (extOf (ofHom f)) u hs.extClass
+    (zero_add 1) rfl (show 0 + 1 + 1 = 2 from rfl), <- up,
+    Ext.comp_assoc_of_second_deg_zero, <- down, <- Ext.comp_assoc_of_third_deg_zero,
+    Ext.comp_assoc_of_third_deg_zero, ofComp, sq, <- ofComp,
+    <- Ext.comp_assoc_of_third_deg_zero]
+
 include reg dvd row in
 /-- The Koszul class generates actual degree-two extensions by
 postcomposition, for every target annihilated by the pair. -/
-theorem regularPairGenerator [Module.Projective R F] (onto : Function.Surjective p) :
+theorem regularPairGenerator_natural [Module.Projective R F] (onto : Function.Surjective p) :
     Exists fun e : Ext.{u} (of R M) (of R M) 2 =>
+      (forall f : Module.End R M, (extOf (ofHom f)).comp e (zero_add 2) = extTwoAction e f) /\
       forall (N : Type u) [AddCommGroup N] [Module R N],
       (forall v : N, HSMul.hSMul x v = 0) -> (forall v : N, HSMul.hSMul y v = 0) ->
       Function.Bijective (extTwoAction (N := N) e) := by
   refine Exists.elim (first_short x y p reg dvd row) (fun g h =>
-    Exists.elim h (fun z hs => ?_))
+    Exists.elim h.2 (fun z hs => ?_))
   let u := (LinearMap.shortExact_shortComplexKer onto).extClass
   let v := hs.extClass
   let e := (u.comp v (show 1 + 1 = 2 from rfl)).comp (extOf (ofHom p)) (add_zero 2)
-  refine Exists.intro e ?_
+  refine Exists.intro e (And.intro (koszul_central x y p onto g h.1 z hs) ?_)
   intro N addN modN nx ny
   have kill (f : LinearMap (RingHom.id R) F N) : LinearMap.ker p <= LinearMap.ker f := by
     intro t ht
@@ -253,14 +316,28 @@ theorem regularPairGenerator [Module.Projective R F] (onto : Function.Surjective
   rw [show (extTwoAction (N := N) e : _ -> _) = _ from eq]
   exact composed
 
+include reg dvd row in
+/-- The Koszul class generates actual degree-two extensions by
+postcomposition, for every target annihilated by the pair. -/
+theorem regularPairGenerator [Module.Projective R F] (onto : Function.Surjective p) :
+    Exists fun e : Ext.{u} (of R M) (of R M) 2 =>
+      forall (N : Type u) [AddCommGroup N] [Module R N],
+      (forall v : N, HSMul.hSMul x v = 0) -> (forall v : N, HSMul.hSMul y v = 0) ->
+      Function.Bijective (extTwoAction (N := N) e) := by
+  refine Exists.elim (regularPairGenerator_natural x y p reg dvd row onto) (fun e he => ?_)
+  exact Exists.intro e he.2
+
 variable {S : Type u} [CommRing S] [Algebra R S] (I : Type)
 
-private theorem copies_generator [Finite I]
+/-- A common central generator for any finite number of copies. -/
+theorem regularPairCopies [Finite I]
     (inj : Function.Injective (fun v : R => x * v))
     (divide : forall v w : R, y * v = x * w -> Dvd.dvd x v)
     (h : Function.Exact (pairRow R x y) (Algebra.linearMap R S))
     (onto : Function.Surjective (algebraMap R S)) :
     Exists fun e : Ext.{u} (of R (I -> S)) (of R (I -> S)) 2 =>
+      (forall f : Module.End R (I -> S),
+        (extOf (ofHom f)).comp e (zero_add 2) = extTwoAction e f) /\
       Function.Bijective (extTwoAction (N := I -> S) e) := by
   classical
   let f : LinearMap (RingHom.id R) (I -> R) (I -> S) :=
@@ -287,11 +364,11 @@ private theorem copies_generator [Finite I]
       Exists fun z : I -> R => v = HSMul.hSMul x z := by
     choose t ht using fun i => divide (v i) (w i) (congrFun a i)
     exact Exists.intro t (funext ht)
-  refine Exists.elim (regularPairGenerator x y f regular divides link surj) (fun e he => ?_)
+  refine Exists.elim (regularPairGenerator_natural x y f regular divides link surj) (fun e he => ?_)
   have kill (a : R) (ha : algebraMap R S a = 0) (v : I -> S) : HSMul.hSMul a v = 0 := by
     funext i
     rw [Pi.smul_apply, Algebra.smul_def, ha, zero_mul, Pi.zero_apply]
-  refine Exists.intro e (he (I -> S) (kill x ?_) (kill y ?_))
+  refine Exists.intro e (And.intro he.1 (he.2 (I -> S) (kill x ?_) (kill y ?_)))
   next =>
     apply (h x).mpr
     refine Exists.intro (1, 0) ?_
@@ -331,7 +408,7 @@ theorem regularPairMatrices [Finite I]
       (RestrictScalars K R (Ext.{u} (of R (I -> S)) (of R (I -> S)) 2))) := by
   classical
   let := Fintype.ofFinite I
-  refine Exists.elim (copies_generator x y I inj divide h onto) (fun e he => ?_)
+  refine Exists.elim (regularPairCopies x y I inj divide h onto) (fun e he => ?_)
   let f : LinearMap (RingHom.id R) (Module.End S (I -> S)) (Module.End R (I -> S)) :=
     { toFun := LinearMap.restrictScalars R
       map_add' := fun _ _ => rfl
@@ -339,7 +416,7 @@ theorem regularPairMatrices [Finite I]
   let a : LinearEquiv (RingHom.id R) (Matrix I I S) (Module.End S (I -> S)) :=
     Matrix.toLin'.restrictScalars R
   let b := (a.trans (LinearEquiv.ofBijective f (scalar_bijective I onto))).trans
-    (LinearEquiv.ofBijective (extTwoAction e) he)
+    (LinearEquiv.ofBijective (extTwoAction e) he.2)
   let g := RestrictScalars.addEquiv K R (Ext.{u} (of R (I -> S)) (of R (I -> S)) 2)
   refine Nonempty.intro
     { toAddEquiv := b.toAddEquiv.trans g.symm

@@ -281,6 +281,58 @@ theorem copyTrace_zero_iff (K : Type u) [Field K] [Algebra K R] (hm : 0 < m)
     Fintype.card_fin]
   exact scalar_torsion R _ m K a
 
+private theorem scalar_id_zero {S : Type u} [CommRing S] [Algebra R S]
+    (hm : 0 < m) (r : R) :
+    HSMul.hSMul r (LinearMap.id : Module.End R (Fin m -> S)) = 0 <->
+      algebraMap R S r = 0 := by
+  constructor
+  next =>
+    intro h
+    have e := congrFun (DFunLike.congr_fun h (fun _ => (1 : S))) (Fin.mk 0 hm)
+    change HSMul.hSMul r (1 : S) = 0 at e
+    rwa [Algebra.smul_def, mul_one] at e
+  next =>
+    intro h
+    apply LinearMap.ext
+    intro v
+    funext j
+    change HSMul.hSMul r (v j) = 0
+    rw [Algebra.smul_def, h, zero_mul]
+
+/-- For the regular-pair generator, the diagonal sum on scalar multiples
+has precisely the quotient kernel unless the multiplicity vanishes. -/
+theorem regularPair_copy_trace {S : Type u} [CommRing S] [Algebra R S]
+    (K : Type u) [Field K] [Algebra K R] (hm : 0 < m)
+    (x y : R) (inj : Function.Injective (fun v : R => x * v))
+    (divide : forall v w : R, y * v = x * w -> Dvd.dvd x v)
+    (h : Function.Exact (pairRow R x y) (Algebra.linearMap R S))
+    (onto : Function.Surjective (algebraMap R S)) :
+    Exists fun e : Ext.{u} (of R (Fin m -> S)) (of R (Fin m -> S)) 2 =>
+      Function.Bijective (extTwoAction (N := Fin m -> S) e) /\
+      forall r : R, Ext.CommutesWithCopies (copyIn R S m) (copyOut R S m) (HSMul.hSMul r e) /\
+        (Finset.sum Finset.univ
+          (fun j => Ext.corner (copyIn R S m) (copyOut R S m) j (HSMul.hSMul r e)) = 0 <->
+          (m : K) = 0 \/ algebraMap R S r = 0) := by
+  refine Exists.elim (regularPairCopies x y (Fin m) inj divide h onto) (fun e he => ?_)
+  have central : Ext.CommutesWithCopies (copyIn R S m) (copyOut R S m) e := by
+    intro j k
+    let f := CategoryStruct.comp (copyOut R S m j) (copyIn R S m k)
+    have c := he.1 f.hom
+    rw [extTwoAction_apply] at c
+    exact c
+  have unital : extTwoAction e (LinearMap.id : Module.End R (Fin m -> S)) = e := by
+    rw [extTwoAction_apply]
+    simp
+  refine Exists.intro e (And.intro he.2 ?_)
+  intro r
+  have comm : Ext.CommutesWithCopies (copyIn R S m) (copyOut R S m) (HSMul.hSMul r e) :=
+    (Ext.copyClasses (copyIn R S m) (copyOut R S m) R 2).smul_mem r central
+  refine And.intro comm ?_
+  have zero : HSMul.hSMul r e = 0 <-> algebraMap R S r = 0 := by
+    rw [<- scalar_id_zero R m hm r, <- map_eq_zero_iff (extTwoAction e) he.2.1,
+      map_smul, unital]
+  rw [copyTrace_zero_iff R S m K hm _ comm, zero]
+
 private theorem restrict_rank {A B : Type u} [AddCommGroup A] [AddCommGroup B]
     [Module R A] [Module R B] (K : Type u) [Field K] [Algebra K R]
     (f : LinearMap (RingHom.id R) A B) (hf : Function.Bijective f) :
