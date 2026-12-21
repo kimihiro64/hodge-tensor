@@ -152,6 +152,20 @@ lake -d HodgeBridge build
   components. The open task is to construct the comparisons. This is an
   existence criterion. An algorithm would also need an effective encoding
   and a verifier for the geometric data.
+- [ConjugateCycles](ConjugateCycles.lean) transports projectivity and
+  finite cycle presentations to a conjugate variety. The support points,
+  their codimensions and all rational weights stay fixed. A rational
+  linear splitting of extension to the 2-adic numbers gives a homology
+  map that respects each pair of rational classes whose 2-adic images
+  correspond. This splitting need not be continuous.
+
+  Suppose the same 2-adic comparison respects the actual component
+  classes. Then an algebraic representative of a matching class on
+  one conjugate suffices for algebraicity on the original variety.
+  The finite test uses the same set of support points on both sides.
+  The global implication still needs the geometric input for Goel’s
+  theorem and a suitable conjugate with these properties for each
+  absolute class.
 - [GeometricReduction](GeometricReduction.lean) applies Goel's Theorem 1.1
   through a presentation of generators modulo the cycle span. A common
   rational class has to account for both comparisons on a conjugate variety.

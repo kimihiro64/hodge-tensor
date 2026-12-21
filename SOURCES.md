@@ -1313,6 +1313,26 @@ The coefficient field can have different embeddings at different
 points. One ideal must describe the image on the chosen dense subset.
 No external proof of that geometric input is assumed.
 
+## Conjugation and finite cycle presentations
+
+[ConjugateCycles](HodgeBridge/ConjugateCycles.lean) uses the
+[upstream projective presentation](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ProjectiveSpace.lean)
+from Paul-Lez/HodgeConjecture. The map on the base of the pullback is
+an isomorphism. Mathlib’s `pullback.map_isIso` transports the closed
+immersion. The coefficient splitting uses the rational vector space
+structure of the 2-adic field and `LinearMap.exists_leftInverse_of_injective`.
+
+At [the base revision](https://github.com/kimihiro64/hodge-tensor/tree/545ce6165a4553cc12c22206f719cecab1e358ce),
+[PeriodSpecialization](HodgeBridge/PeriodSpecialization.lean) defines
+the finite cycle presentations. [OpenChains](HodgeBridge/OpenChains.lean)
+gives finite Betti dimension. [PeriodRecovery](HodgeBridge/PeriodRecovery.lean)
+identifies the actual component periods and supplies the finite test.
+[GeometricReduction](HodgeBridge/GeometricReduction.lean) defines
+`conjX`, the two comparison actions and `full_reduction`, the conditional
+application of Goel’s theorem. A comparison on cohomology still needs
+a proof of compatibility with the geometric component classes. The
+transport theorem constructs no algebraic cycle on the chosen conjugate.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
