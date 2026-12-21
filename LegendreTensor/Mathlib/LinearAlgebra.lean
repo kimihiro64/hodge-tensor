@@ -12,6 +12,7 @@ import LegendreTensor.Mathlib.LinearAlgebra.PairedRecovery
 import LegendreTensor.Mathlib.LinearAlgebra.ParabolicOrbit
 import LegendreTensor.Mathlib.LinearAlgebra.QuadraticJet
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry
+import LegendreTensor.Mathlib.LinearAlgebra.TraceDescent
 
 /-!
 # Linear algebra

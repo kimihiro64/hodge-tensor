@@ -115,6 +115,74 @@ generation on each surface fibre still require geometric review.
 Even fibrewise generation would leave the problem of choosing maps
 that vary algebraically along the curve.
 
+### A trace obstruction for a common quotient
+
+[TraceDescent](LegendreTensor/Mathlib/LinearAlgebra/TraceDescent.lean)
+proves a linear obstruction to lifting every entry of an array at once.
+The following proposed application still needs geometric review. It
+concerns the curve modification with a twist of the diagonal bundle.
+
+Let $S$ be a complex K3 surface with a volume form. Let $U$ be the
+rank-two bundle above, with determinant $(-D,D)$ and section cutting
+out the diagonal. For a line bundle $H$ write $N=D+H$. Suppose $N$ is
+ample and generated, and $H^1(S,\Omega^1_S(-N))=0$. One sufficient
+test for this vanishing, by duality and Burt Totaro,
+[*Bott vanishing for algebraic surfaces*, Theorem 5.1](https://www.math.ucla.edu/~totaro/papers/public_html/bott.pdf#page=11),
+is $N^2\ge 74$ with no square-zero curve of $N$-degree one through
+four. This test applies to the proposed large twists when their
+intersection bounds hold. For a fibre class $f$ with $d=N\cdot f>4$
+and $N^2>8d$, a horizontal square-zero curve has $N$-degree at least
+$N^2/(2d)$ by the Hodge index theorem. A vertical square-zero divisor
+is numerically proportional to the fibre, which is primitive in a
+pencil with a section.
+
+Fix a smooth curve $C$ and any line $M$ on it. Write $L=M(-D)$,
+$T=\Omega^1_S(N)$ and $F=T|_C\otimes L$. Put $E$ equal to the
+inverse modification of $n$ trivial lines along a subbundle
+$j:F(-C)\to O_C^n$ with $n>0$. Thus $E$ consists of vectors with
+at most a simple pole on $C$ and polar part in the image of $j(C)$.
+Write $d_0:O_C^n\to E|_C$ and $p:E|_C\to F$ for the restricted
+inclusion map and the polar part map. Let $P$ be the kernel of
+evaluation of $N$ and $q:P\to T$ its first derivative.
+
+1. A quotient on $C\times S$ from the pullback of $E|_C$ to
+   $U(0,H)$ twisted by $M$, equal to $p$ on the graph, gives a map
+   $b:E|_C\to P|_C\otimes L$ with $qb=p$. Use the Koszul map of
+   the diagonal section and take the derivative in the second slot.
+   Identify $U$ on the diagonal by this derivative. Write $a_i$ for
+   the columns of $bd_0$ and $j_l$ for the rows of $j(C)$.
+2. Each $a_i j_l$ lifts uniquely to $B_{il}:T\to P(C)$.
+   First lift in the constant space of sections of $N$ using the
+   vanishing above and $H^0(T^*)=0$. Evaluation vanishes since the
+   residual section lies in $H^0(\Omega^1_S)=0$. The diagonal sum
+   of the lifts vanishes by uniqueness and $d_0 j=0$. As $qa_i=0$,
+   $qB_{il}$ is the equation of $C$ times an endomorphism of $T$.
+   This is scalar by the K3 holonomy argument above. Call the
+   coefficients $c_{il}$. Their trace is zero.
+3. For fixed $l$, the column of lifts extends to $E$ because its
+   restriction kills $j$. Subtract this extension on $C$ from
+   $b\otimes j_l$. The difference factors through $p$. After
+   applying $q$ its bilinear expression in local frames is
+   $x j_l(y)-y\sum_i c_{il}j_i(x)$. Alternation therefore lifts
+   $j_l+\sum_i c_{il}j_i$ through $q$, with the determinant twist
+   from the identification of alternating maps with covectors in
+   rank two.
+4. For any section $s$ of $M(H)$ on $C$, multiply by $s$ and take
+   the boundary of $\Omega^1_S(C)$ along $C$. The alternating lift
+   places this boundary in the image of $H^1(P(-N))$, a line mapping
+   to the span of the first Chern class of $N$ by the evaluation
+   sequence. Modulo divisor classes the observations $x_l$ of
+   $s j_l$ satisfy $x_l=-\sum_i c_{il}x_i$. Independence forces
+   the negative identity, contradicting trace zero in characteristic
+   zero. This is the exchange of inputs in `negative_identity`.
+   The theorem `exists_nonliftable_entry` also allows the coefficient
+   map to vanish on a nontrivial restriction kernel.
+
+Thus the scalar construction would give rank at most nine when ten is
+required, even for variable $M$. The proposed extension to arbitrary
+maps from $U$ also uses the trace-free calculation in QuadraticJet.
+Both applications remain separate from the Lean proof.
+
 **Open question for contributors.** At which twists does the quotient
 extend off the curve’s graph and still detect all ten marked directions?
 The Lean results cover the algebraic tests. The geometric applications
