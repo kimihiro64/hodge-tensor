@@ -92,29 +92,16 @@ jobs:
           ' "$RUNNER_TEMP/license.json"
 
   release-licensing:
-    name: Check release licensing bundles
+    name: Check release licensing
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          build: false
-          lint: false
-      - name: Fetch the pinned project dependencies
-        env:
-          MATHLIB_NO_CACHE_ON_UPDATE: "1"
-        run: lake update
-      - name: Fetch the pinned documentation dependencies
-        working-directory: docbuild
-        env:
-          MATHLIB_NO_CACHE_ON_UPDATE: "1"
-        run: lake update
-      - name: Exercise producer and release-consumer packaging
+      - name: Check the Lean archive licensing bundle
         shell: pwsh
-        run: ./test/release_licensing_test.ps1
+        run: ./test/release_licensing_test.ps1 -BuildOnly
 
   python:
     name: Python format, lint, types, and tests
@@ -173,46 +160,6 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
-
-  docs:
-    name: Build API documentation
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
-        with:
-          build: false
-          lint: false
-      - name: Fetch dependencies
-        run: lake update
-      - name: Restore the completed Lean build
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
-        with:
-          name: linux-lean-build
-          path: .lake/build
-      - name: Check the restored proof artifacts
-        run: |
-          test -s .lake/build/lib/lean/Challenge.olean
-          test -s .lake/build/lib/lean/Solution.olean
-      - name: Build doc-gen4 output
-        working-directory: docbuild
-        env:
-          MATHLIB_NO_CACHE_ON_UPDATE: "1"
-          DISABLE_EQUATIONS: "1"
-          DOCGEN_SRC: github
-        run: lake build LegendreTensor:docs
-      - name: Prepare the offline documentation and licensing bundle
-        shell: pwsh
-        run: ./scripts/prepare-api-docs.ps1 -DocumentationRoot docbuild/.lake/build/doc
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
-        with:
-          name: api-documentation
-          path: docbuild/.lake/build/doc
-          if-no-files-found: error
 
   comparator:
     name: Check statement against solution
@@ -341,7 +288,6 @@ jobs:
       - python
       - sandbox
       - build
-      - docs
       - comparator
       - paper
       - submission-link
@@ -384,7 +330,6 @@ jobs:
           fi
 
           expected=$(printf '%s\n' \
-            "hodge-tensor-api-documentation-$RELEASE_TAG.zip" \
             'hodge-tensor-research-paper.pdf' \
             "hodge-tensor-linux-lean-$RELEASE_TAG.tar.zst" | sort)
           actual=$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" \
@@ -412,39 +357,23 @@ jobs:
         with:
           name: linux-lean-build
           path: release-inputs/linux-build
-      - name: Download the API documentation
-        if: steps.release_state.outputs.complete != 'true'
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
-        with:
-          name: api-documentation
-          path: release-inputs/api-documentation
-      - name: Validate and package the three release assets
+      - name: Validate and package the release assets
         if: steps.release_state.outputs.complete != 'true'
         shell: bash
         run: |
           set -euo pipefail
-          for command in gh jq sha256sum stat tar zip zstd; do
+          for command in gh jq sha256sum stat tar zstd; do
             command -v "$command" >/dev/null
           done
           test -s release-inputs/paper/research-paper.pdf
           test -s release-inputs/linux-build/lib/lean/Challenge.olean
           test -s release-inputs/linux-build/lib/lean/Solution.olean
-          test -s release-inputs/api-documentation/licensing/index.html
-          test -s release-inputs/api-documentation/licensing/LegendreTensor-Apache-2.0.txt
-          pwsh -File scripts/prepare-api-docs.ps1 \
-            -DocumentationRoot release-inputs/api-documentation \
-            -UsePreparedLicensing
           pwsh -File scripts/prepare-release-licensing.ps1 \
             -DestinationRoot release-inputs/linux-build
 
           mkdir release-assets
           cp release-inputs/paper/research-paper.pdf \
             release-assets/hodge-tensor-research-paper.pdf
-          (
-            cd release-inputs/api-documentation
-            zip -q -r -6 \
-              "$GITHUB_WORKSPACE/release-assets/hodge-tensor-api-documentation-$RELEASE_TAG.zip" .
-          )
           tar -C release-inputs/linux-build -cf - . |
             zstd -T0 -10 -q \
               -o "release-assets/hodge-tensor-linux-lean-$RELEASE_TAG.tar.zst"
@@ -480,18 +409,17 @@ jobs:
             fi
           done
 
-          test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 3
+          test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 2
           sha256sum release-assets/* > release-assets.sha256
           {
             echo "Automated release for commit \`$GITHUB_SHA\`."
             echo
-            echo "Every required CI gate passed, including the full Lean build, metadata and public-boundary checks, paper and documentation builds, Comparator statement matching, NanoDa replay, and Lean default-kernel replay."
+            echo "Every required CI gate passed, including the full Lean build, metadata and public-boundary checks, the paper build, Comparator statement matching, NanoDa replay, and Lean default-kernel replay."
             echo
             echo "## Assets"
             echo
             echo "- \`hodge-tensor-research-paper.pdf\`: research paper."
             echo "- \`hodge-tensor-linux-lean-$RELEASE_TAG.tar.zst\`: completed Ubuntu \`.lake/build\` contents with project licensing information."
-            echo "- \`hodge-tensor-api-documentation-$RELEASE_TAG.zip\`: offline API documentation with applicable third-party notices."
             echo
             echo "## SHA-256"
             echo
@@ -525,7 +453,7 @@ jobs:
             --jq ".[] | select(.tag_name == \"$RELEASE_TAG\" and .draft == true) | .id")
           test -n "$release_id"
           test "$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" \
-            --jq '.assets | length')" -eq 3
+            --jq '.assets | length')" -eq 2
           for asset in release-assets/*; do
             name=$(basename "$asset")
             local_size=$(stat -c '%s' "$asset")
@@ -543,17 +471,16 @@ jobs:
           test "$(jq -r .draft <<< "$release")" = false
           test "$(jq -r .prerelease <<< "$release")" = false
           test "$(jq -r .target_commitish <<< "$release")" = "$GITHUB_SHA"
-          test "$(jq '.assets | length' <<< "$release")" -eq 3
+          test "$(jq '.assets | length' <<< "$release")" -eq 2
           test "$(jq '[.assets[] | select(.state != "uploaded" or .size <= 0)] | length' \
             <<< "$release")" -eq 0
           mkdir verified-release-assets
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --dir verified-release-assets
           expected=$(printf '%s\n' \
-            "hodge-tensor-api-documentation-$RELEASE_TAG.zip" \
             'hodge-tensor-research-paper.pdf' \
             "hodge-tensor-linux-lean-$RELEASE_TAG.tar.zst" | sort)
           actual=$(find verified-release-assets -maxdepth 1 -type f \
             -printf '%f\n' | sort)
           test "$actual" = "$expected"
-          test "$(find verified-release-assets -maxdepth 1 -type f -size +0c | wc -l)" -eq 3
+          test "$(find verified-release-assets -maxdepth 1 -type f -size +0c | wc -l)" -eq 2

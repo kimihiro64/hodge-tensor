@@ -42,12 +42,10 @@ The Linux Lean-build release archive contains compiled project build outputs
 and a copy of this licensing information. It does not include checked-out
 dependency source trees under `.lake/packages`.
 
-The API-documentation archive is an aggregate: doc-gen4 emits pages for
-the project and its transitive imports so declaration links work offline. CI
-therefore adds a `licensing/` directory containing this project notice, the
-root Apache-2.0 text, Lean toolchain notices, and top-level licence or notice
-files from every pinned package represented in the documentation. Nothing in
-that archive changes the terms applying to third-party material.
+API documentation can be generated locally with doc-gen4. If you prepare
+an offline copy, use `scripts/prepare-api-docs.ps1` to include the project
+notice, Apache-2.0 text, Lean toolchain notices and the licence or notice
+files of the pinned packages. Third-party material retains its own terms.
 
 ## Contributions
 

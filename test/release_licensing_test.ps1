@@ -1,3 +1,5 @@
+param([switch]$BuildOnly)
+
 $ErrorActionPreference = 'Stop'
 
 $repositoryRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
@@ -7,10 +9,10 @@ $testRoot = Join-Path $systemTempRoot (
 )
 $documentationRoot = Join-Path $testRoot 'documentation'
 $buildRoot = Join-Path $testRoot 'build'
-New-Item -ItemType Directory -Path $documentationRoot -Force | Out-Null
 New-Item -ItemType Directory -Path $buildRoot -Force | Out-Null
 
-try {
+function Test-DocumentationLicensing {
+  New-Item -ItemType Directory -Path $documentationRoot -Force | Out-Null
   $documentationTargets = @(
     'index.html',
     'favicon.svg',
@@ -79,6 +81,13 @@ try {
     throw 'Release-consumer validation rewrote the prepared licensing bundle.'
   }
 
+  Write-Host "Documentation licensing passed for $($manifestPackages.Count) manifest package entries."
+}
+
+try {
+  if (-not $BuildOnly) {
+    Test-DocumentationLicensing
+  }
   & (Join-Path $repositoryRoot 'scripts/prepare-release-licensing.ps1') `
     -DestinationRoot $buildRoot
   foreach ($required in @(
@@ -93,10 +102,7 @@ try {
     }
   }
 
-  Write-Host (
-    "Release licensing smoke test passed for $($manifestPackages.Count) " +
-      'manifest package entries.'
-  )
+  Write-Host 'Lean archive licensing smoke test passed.'
 } finally {
   if (Test-Path -LiteralPath $testRoot) {
     $resolvedTestRoot = (Resolve-Path -LiteralPath $testRoot).Path
