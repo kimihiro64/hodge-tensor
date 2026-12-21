@@ -96,6 +96,18 @@ lake -d HodgeBridge build
   A known cycle gives a one-factor comparison with $r=d=2$ and
   $w$ at most one. Constructing comparisons without already
   knowing the cycle is the open problem.
+- [UniformContraction](UniformContraction.lean) uses one comparison
+  per variety and codimension. It fixes the embedding, pairing,
+  subspace and operators before any class or observer is chosen.
+  A space of homology directions must separate the sum of the
+  Hodge and cycle spaces. A smaller space controls which insertions
+  must preserve the tested subspace. The comparison has a single
+  rank and cost as in `BettiContraction`.
+  The theorem `hodge_iff_uniformRecovery` proves both directions.
+  The construction from known algebraicity uses the scalar line,
+  the cycle span and a space of homology classes pairing perfectly
+  with that span. Producing a comparison without assuming the
+  inclusion of all Hodge classes in the cycle span remains open.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic
