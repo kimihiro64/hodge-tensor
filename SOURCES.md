@@ -1435,6 +1435,47 @@ The obstruction uses the same unit pairing in the open restriction and
 the [tensor contraction test](HodgeBridge/BettiContraction.lean).
 These arguments leave open the vanishing of the minimum on Hodge classes.
 
+## Flat pullback and restriction ranks
+
+[FlatMaps](HodgeBridge/FlatMaps.lean) uses the pinned
+[specialization order](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/Scheme.lean#L158),
+[lifting of generalizations](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/Morphisms/UniversallyOpen.lean#L129)
+and [coheight recursion](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Order/KrullDimension.lean#L434)
+to keep the inverse image of an admissible support in the same
+codimension range for a flat morphism.
+
+The pinned definitions of [underlying points](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean#L202)
+and [continuity](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean#L368)
+give the map of complements. [Functoriality of singular homology](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean#L170)
+carries representatives through this square. The argument here defines
+the cohomology map by duality in the project's rational period model.
+It proves preservation of the cycle span without computing component
+multiplicities. It does not identify a specific cycle representative or
+prove that arbitrary Hodge classes are algebraic. The [rank comparison](HodgeBridge/FlatPullback.lean) uses
+rank-nullity on the image of the chosen rational subspace. The Hodge
+obstruction then uses equality after restriction to a single open.
+
+## Choosing a fiber for restriction
+
+[FiberSection](HodgeBridge/FiberSection.lean) uses the
+[closed point dimension formula in the reduced closure](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/ClosedPointDimension.lean#L142)
+and the [ambient dimension bound](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Smooth/DimensionFormula.lean#L123).
+[Mathlib's Jacobson space result](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/JacobsonSpace.lean)
+supplies closed points in the prescribed open. The
+[separated morphism lemma](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/Morphisms/Separated.lean#L238)
+makes the section a closed immersion.
+
+The argument uses the closed-set induction in
+[CommonLifts](HodgeBridge/CommonLifts.lean). At each point of a flag it
+removes the images of components with generic point over a proper
+specialization. Moving one step down the flag increases the required
+ambient codimension by one. The dimension formula supplies a step
+inside the shrinking open. Starting with the common support from
+[UniformSupport](HodgeBridge/UniformSupport.lean) makes the choice
+independent of the individual class. The retraction identity follows
+from composition on complex points and singular homology. A source of
+algebraic pullbacks for arbitrary Hodge classes remains open.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

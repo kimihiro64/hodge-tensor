@@ -263,6 +263,29 @@ lake -d HodgeBridge build
   on every admissible complement, for each choice of test subspace.
   The same pair rules out a strict gain in the contraction test for
   every allowed reinsertion subspace.
+- [FlatMaps](FlatMaps.lean) constructs the map on rational
+  cohomology from the singular pushforward on complex points. For any
+  morphism, a supported class pulls back to one supported on the inverse
+  image. For a flat map, this preserves the lower bound on codimension
+  and hence the cycle span.
+- [FlatPullback](FlatPullback.lean) proves that the minimum restriction
+  rank on the image of a subspace under flat pullback is at most the
+  original minimum.
+  Under failure of Hodge, `not_hodge_flat` gives one open on the source
+  for testing all flat maps out of it. When a target class pulls back to
+  the distinguished class on that open, the actual pushed homology
+  class pairs to one and obstructs a strict contraction gain. It remains
+  open to construct a geometric comparison forcing such a gain.
+- [FiberSection](FiberSection.lean) considers a morphism from a variety
+  of dimension $e+d$ to one of dimension $d$. For each codimension
+  $p$, every nonempty Zariski open of the base contains a closed point
+  where the following holds simultaneously. Every closed immersion of
+  a smooth integral projective variety of dimension $e$ into the total
+  space over that point pulls the cycle span back into the cycle span.
+  If the immersion has a separated retraction, `common_descent` recovers
+  algebraicity of a class from algebraicity of its pullback along the
+  retraction. The theorem does not assert the existence of such an
+  immersion or retraction.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
