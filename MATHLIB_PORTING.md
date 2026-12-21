@@ -42,6 +42,7 @@ style and the proposed upstream destination.
 | Project module | Proposed Mathlib path | Readiness | Upstream reference |
 | --- | --- | --- | --- |
 | `LegendreTensor.Mathlib.Algebra` | `Mathlib/Algebra.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.Algebra.DoubleCover` | `Mathlib/Algebra/DoubleCover.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.GradedCrossing` | `Mathlib/Algebra/GradedCrossing.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Group.PeriodicDifference` | `Mathlib/Algebra/Group/PeriodicDifference.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.ChainDetection` | `Mathlib/Algebra/Homology/ChainDetection.lean` | project-verified | None |
@@ -49,6 +50,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.Algebra.Homology.FrameLifting` | `Mathlib/Algebra/Homology/FrameLifting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.LiftRelation` | `Mathlib/Algebra/Homology/LiftRelation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.PresentationExt` | `Mathlib/Algebra/Homology/PresentationExt.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.Algebra.Homology.QuotientLifting` | `Mathlib/Algebra/Homology/QuotientLifting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.TwoTerm` | `Mathlib/Algebra/Homology/TwoTerm.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.MvPolynomial.JetLifting` | `Mathlib/Algebra/MvPolynomial/JetLifting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.MvPolynomial.Node` | `Mathlib/Algebra/MvPolynomial/Node.lean` | project-verified | None |

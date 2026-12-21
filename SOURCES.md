@@ -57,6 +57,36 @@ in its [review notes](CONTRIBUTING.md#recording-sources).
   in the [homological lemmas](LegendreTensor/Mathlib/Algebra/Homology).
   These Lean results concern abstract exact sequences.
 
+### Two tests for a family on a K3 power
+
+[The quadratic relations module](LegendreTensor/Mathlib/Algebra/DoubleCover.lean)
+models a sum of ordered products in a quadratic algebra.
+`DoubleCover.row_lift` computes the full change when the equation for
+the generator varies. The terms in the original sum can cancel.
+`observed_row_zero_of_support` uses the Laurent cutoffs in
+[WeierstrassProducts](LegendreTensor/Mathlib/Algebra/WeierstrassProducts.lean).
+To apply it to the elliptic surface in §2 of the K3 example above, one
+must justify the sheaf decomposition, the grading and the support condition.
+The geometric argument uses the [projection formula](https://stacks.math.columbia.edu/tag/08EU),
+[vanishing](https://stacks.math.columbia.edu/tag/0B5U) and
+[generation](https://stacks.math.columbia.edu/tag/01Q3) after ample twists,
+and Huybrechts, [*Lectures on K3 Surfaces*, Chapter 2, Proposition 3.1](https://ncatlab.org/nlab/files/HuybrechtsLecturesOnK3.pdf#page=29)
+for big and nef line bundles.
+
+[Quotient lifting](LegendreTensor/Mathlib/Algebra/Homology/QuotientLifting.lean)
+uses Mathlib’s [exact short complexes](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/ShortComplex/Exact.lean).
+Given a map of two exact rows, `extend_iff_lift_quotient` relates extension
+on the left to lifting on the right. The intended application modifies a
+bundle along the product of a curve and the surface. The diagonal bundle
+comes from Theorem 4 and Proposition 6 of Pragacz, Srinivas and Pati above.
+[Relative Serre vanishing](https://stacks.math.columbia.edu/tag/02O1)
+limits the use of large twists in this construction.
+
+**Open question for contributors.** At which twists does the quotient
+extend off the curve’s graph and still detect all ten marked directions?
+The Lean results cover the algebraic tests. The geometric applications
+and existence of a detecting family remain open.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
