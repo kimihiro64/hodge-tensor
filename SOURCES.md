@@ -918,6 +918,55 @@ many bounded mixed presentations for a direct density argument.
 The application of the chart and insertion hypotheses to the
 geometric Hodge statement remains to be formalized.
 
+### Counting precision on the same minor
+
+[ThickReadings](LegendreTensor/Mathlib/LinearAlgebra/Matrix/ThickReadings.lean)
+allows a single prime ideal to contribute multiple orders of
+precision. Let $B$ contain the ordinary columns of $A$. At a place
+with error ideal $J$, suppose $d$ rows of $Y$ kill those columns
+modulo $J$ and give an invertible square matrix on $d$ marked
+columns modulo $J$. If adjoining the marked columns does not
+raise rank, every maximal nonzero minor of $A$ belongs to $J^d$.
+Indeed, append the readings and the marked columns to that minor.
+The new matrix has rank at most the size of the original minor.
+Clearing the lower left block costs a perturbation in $J$.
+The resulting determinant belongs to $J^d$, and the marked
+determinant cancels there.
+
+For pairwise coprime ideals $J_a$, a sufficient test for strict
+rank increase is the following inequality at every possible
+positive rank $r$ of $A$, from one through its smaller dimension.
+
+$$
+\prod_{v\mid\infty}
+\left(\frac{\sum_{i,j}|A_{ij}|_v^2}{r}\right)^{r m_v}
+<
+\left(\prod_a N(J_a)^{d_a}\right)^2.
+$$
+
+Also test rank zero with left side one. Taking $J_a$ to be a prime
+power of exponent $e_a$ charges $e_a d_a$ powers of the prime.
+There is no charge for the size of $Y$. For measurements in an
+extension, `reading_minor_mem_over` requires descent of ideal
+membership for the indicated power.
+
+The earlier test `RankBarrier` is equivalent to a strict rank gap
+over a number field. Once the gap is known, one can take a prime
+whose norm exceeds all the height bounds and the absolute norm
+of a nonzero maximal minor of $B$. The useful direction for
+discovery is to obtain the local data independently.
+
+For possible geometric inputs, [Bloch, Esnault and Kerz, Theorem 1.3](https://math.uchicago.edu/~bloch/padic_cycle_final.pdf#page=3)
+treat smooth projective Witt lifts in characteristic $p>\dim Z+6$.
+[Antieau, Mathew, Morrow and Nikolaus, Theorem D](https://arxiv.org/pdf/2003.12541#page=5)
+treat the continuous K-theory lifting problem over a complete
+mixed-characteristic discrete valuation ring with perfect residue
+field. The filtration criterion concerns a given special-fibre
+class. Producing sufficiently many such classes and controlling
+the presentations of actual bundles representing their lifts
+remain open here. The geometric application is separate from
+the verified matrix statements.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
