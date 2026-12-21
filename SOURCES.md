@@ -1382,6 +1382,28 @@ The period map is tested on homology of each open complement. The
 restriction and evaluation maps use the same scalar extension. The
 proof supplies no comparison between two different complex structures.
 
+## Transport of the homology test
+
+[SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
+[SupportDescent](HodgeBridge/SupportDescent.lean), [BettiSlot](HodgeBridge/BettiSlot.lean)
+and [ConjugateCycles](HodgeBridge/ConjugateCycles.lean) at
+[the base revision](https://github.com/kimihiro64/hodge-tensor/tree/5ed28513a1d45d8ffffb550ec742fe2de9029172).
+The map on the scalar extensions need only be rational linear.
+The proof takes a rational retraction of the inclusion of the scalars
+into the 2-adic numbers and applies it after evaluating the pulled
+back class. Finite Betti duality realizes this functional by a
+single rational homology class. No continuous retraction is asserted.
+
+The following sources were also inspected for the geometric comparison
+that remains to be constructed. The pinned
+[Mathlib definition](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/Sites/ElladicCohomology.lean)
+uses [the pro-étale site](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/Sites/Proetale.lean)
+and [sheaf cohomology](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean).
+The pinned Hodge library uses
+[cohomology of pairs](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Mathlib/CategoryTheory/Sites/SheafCohomology/Pair.lean)
+on the analytic side. This module does not identify those two realizations
+or produce [Goel's inputs](https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/blob/6d2ac3a014ac447c137fde849d8ad34a2911102e/lean/AbsoluteHodge/Defs/Inputs.lean).
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.

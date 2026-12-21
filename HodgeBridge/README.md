@@ -228,6 +228,20 @@ lake -d HodgeBridge build
   the kernel of restriction after extending scalars to the 2-adic
   numbers. Constructing the comparison on open complements and
   excluding such observers in general remain open.
+- [SupportTransfer](SupportTransfer.lean) transports such an observer
+  between varieties that can have different dimensions and codimensions.
+  A rational linear map on the 2-adic cohomology spaces must take
+  each kernel of restriction on the second variety into some kernel
+  of restriction on the first. One rational observer on the second
+  variety then recovers the original evaluation on every matching
+  pair of rational classes.
+
+  For conjugates, `algebraic_of_conjugate_squares` needs commuting
+  restrictions on the open complements for the inverse comparison.
+  No equality of normalized fundamental classes is required.
+  `not_hodge_forces_transport` propagates the tensor obstruction to
+  every such comparison. Constructing the geometric maps and forcing
+  a strict rank gain remain open.
 - [PeriodRecovery](PeriodRecovery.lean) identifies rational sheaf
   cohomology with the rational dual of singular homology and computes
   each component functional using relative homology. A class is
