@@ -14,7 +14,7 @@ import LegendreTensor.Mathlib.Algebra.Homology.TwoTerm
 import LegendreTensor.Mathlib.Algebra.Order.PrefixWeights
 import LegendreTensor.Mathlib.Algebra.Polynomial
 import LegendreTensor.Mathlib.Algebra.WeierstrassProducts
-import LegendreTensor.Mathlib.AlgebraicGeometry.IdealSheaf.IdealSheafLift
+import LegendreTensor.Mathlib.AlgebraicGeometry.IdealSheaf.LiftTrace
 
 /-!
 # Algebra

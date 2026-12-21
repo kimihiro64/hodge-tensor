@@ -75,6 +75,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.Algebra.Polynomial.PrimitivePower` | `Mathlib/Algebra/Polynomial/PrimitivePower.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.WeierstrassProducts` | `Mathlib/Algebra/WeierstrassProducts.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.AlgebraicGeometry.IdealSheaf.IdealSheafLift` | `Mathlib/AlgebraicGeometry/IdealSheaf/IdealSheafLift.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.AlgebraicGeometry.IdealSheaf.LiftTrace` | `Mathlib/AlgebraicGeometry/IdealSheaf/LiftTrace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Analysis.Complex.PhaseAverage` | `Mathlib/Analysis/Complex/PhaseAverage.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Analysis.InnerProductSpace.ProjectionAverage` | `Mathlib/Analysis/InnerProductSpace/ProjectionAverage.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Analysis.InnerProductSpace.ProjectionOverlap` | `Mathlib/Analysis/InnerProductSpace/ProjectionOverlap.lean` | project-verified | None |
