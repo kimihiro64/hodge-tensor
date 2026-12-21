@@ -5,11 +5,10 @@ import LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders
 import LegendreTensor.Mathlib.LinearAlgebra
 import LegendreTensor.Mathlib.LinearAlgebra.AlternatingInterpolation
 import LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples
+import LegendreTensor.Mathlib.LinearAlgebra.Matrix.MixedRecovery
 import LegendreTensor.Mathlib.LinearAlgebra.ResiduePresentation
 import LegendreTensor.Mathlib.LinearAlgebra.SkewObservation
-import LegendreTensor.Mathlib.LinearAlgebra.TensorInsertion
 import LegendreTensor.Mathlib.MeasureTheory.Integral.PrefixCount
-import LegendreTensor.Mathlib.NumberTheory.NumberField.RankTransfer
 
 /-!
 # Reusable mathematics

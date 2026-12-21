@@ -839,6 +839,85 @@ The vector bundle application is a geometric argument for review.
 Producing the necessary rank and compatible local tests for every
 variety remains open.
 
+### A joint cost test for the polynomial charts
+
+[MixedRecovery](LegendreTensor/Mathlib/LinearAlgebra/Matrix/MixedRecovery.lean)
+combines the finite-place comparison, common-zero theorem, Euler
+rank transfer and tensor insertion in `TensorInsertion.pair_span_of_cost`.
+
+For a possible polynomial identity expressing $1$ in the ideal, pick
+finite multiplier supports. Multiply this identity by each of several
+marked monomials. Use the union of the translated supports for each
+equation. Let $A$ be the matrix of the shifted equations on selected
+coefficient rows. Form $B$ by adjoining the marked monomials on the
+same rows. The identity would force both ranks to agree.
+
+At an integral number field model, let $a_J,b_J$ be the ranks of
+$A,B$ modulo a maximal ideal $J$. A candidate rank $r$ for $A$ must
+be at least every $b_J$ if the identity exists. For every remaining
+candidate up to the smaller matrix dimension, the strict test is
+
+$$
+\prod_{v\mid\infty}
+\left(\frac{\sum_{i,j}|A_{ij}|_v^2}{r}\right)^{r m_v}
+<
+\left(\prod_J N(J)^{r-a_J}\right)^2.
+$$
+
+Here $m_v$ is the real or complex multiplicity, the ideals are distinct
+and the displayed quotient uses $r>0$. At rank zero the formal
+comparison has both sides equal to one. The strict inequality would
+violate the product formula on a common nonzero minor of rank $r$.
+For a coefficient ring with parameters, allow a number field
+specialization avoiding any one prescribed nonzero element. This
+keeps one maximal minor alive. Clear denominators independently
+in the two matrices before measuring sizes and residue ranks.
+
+For an algebraic check on the cost, take $N\ge1$ copies of the block
+
+$$
+\begin{pmatrix}1&0&1\\0&2&2\\1&2&3\end{pmatrix}
+$$
+
+on the diagonal of $A$. Append the first coordinate vector of each
+block to form $B$. At both 5 and 7 the ranks are $2N$ and $3N$.
+Only $r=3N$ survives the marked tests. The squared entry sum is
+$24N$, so the left side is $512^N$. The separate right sides
+$25^N$ and $49^N$ fall short. Together they give $1225^N$.
+This calculation illustrates the finite comparison. The rank gain
+is also visible directly from the third row being the sum of the
+first two before adjoining the extra columns.
+
+### Cancelling a common factor
+
+Suppose the mixed products $U_i=E_i\otimes F_1$ and
+$V_j=E_1\otimes F_j$ admit bounded presentations over a dense set
+of reductions, including $G=U_1=V_1$ of rank $t>0$. Put $D=\dim Z$
+and $g=\mathrm{ch}(G)$. In the rational Chow ring $(t-g)^{D+1}=0$,
+so the polynomial
+
+$$
+L(T)=\sum_{k=0}^{D}t^{D-k}(t-T)^k
+$$
+
+satisfies $gL(g)=t^{D+1}$. Riemann–Roch gives
+
+$$
+\chi(Z,U_i\otimes V_j\otimes L(G))=t^{D+1}C_{ij},
+$$
+
+interpreting $L(G)$ in the Grothendieck group. These corrected
+Euler numbers stay constant on connected presentation charts.
+Only the row and column products must be realized on the new
+fibre. The common scalar is cancelled over the rationals.
+The Lean rank proof requires no inverse modulo $\ell$.
+
+The open input is a family producing the required high rank and
+the strict comparisons for every proposed support, or sufficiently
+many bounded mixed presentations for a direct density argument.
+The application of the chart and insertion hypotheses to the
+geometric Hodge statement remains to be formalized.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
