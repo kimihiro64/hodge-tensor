@@ -639,6 +639,46 @@ to grow only linearly in $n$ along an unbounded family. The geometric
 passage to the inequalities still needs independent verification.
 The test leaves higher degree families and other constructions open.
 
+### Testing restriction to the common zeros
+
+The determinant above gives a stronger proposed test. Let $\Xi$ denote
+the common divisor on $C$ of the residual minors. Their enlarged
+determinant restricts on the graph to the defining section of $\Xi$.
+Thus $H^0(C,\Xi-N|_C)$ must be nonzero. Put $B=C+N$ on $S$.
+For a complete intersection $Z$ of two residual members without a
+common curve, restriction from $Z$ to $\Xi$ is surjective. The
+principal parts of sections of $\Xi-N|_C$ give independent functionals
+on $H^0(\Xi,B|_\Xi)$ by adjunction and the residue pairing. They
+annihilate sections coming from $S$ by the residue theorem. The
+[exact Koszul sequence](https://stacks.math.columbia.edu/tag/062D)
+of the two members then gives
+
+$$
+0<h^0(C,\Xi-N|_C)\le 2h^1(S,B-P)+h^2(S,B-2P).
+$$
+
+If the last term is positive, intersect $2P-B$ with $H$ to get
+$n\le2rm$. If the first cohomology is nonzero and $n>rm$, write
+$B-P=(C-nH)+N+(n-rm)H+A$, where $A$ is the fixed divisor.
+This class would be big if nef, so vanishing forces a negative
+intersection with a component of $A$. Its multiplicity $c$ and
+degree $t$ against $H$ satisfy $ct\le rmq$ and $nt\le rmt+2c$
+by adjunction. Either possibility requires $n\le rm(1+2q)$.
+
+For $n>8(1+2q)$ choose the largest integral twist strictly below
+$n/(8(1+2q))$. The same lifting argument as above now requires
+
+$$
+2d\ge 4+q\left\lfloor\frac{n-1}{8(1+2q)}\right\rfloor^2.
+$$
+
+[BaseLocusObstruction](LegendreTensor/Mathlib/LinearAlgebra/BaseLocusObstruction.lean)
+proves the linear dimension bound from exactness, the numerical
+implication from the two alternatives, and the tests for sections
+lifting through a line of generators. The geometric inputs still
+need verification. This rules out a degree range under those inputs
+and leaves the general period comparison open.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?

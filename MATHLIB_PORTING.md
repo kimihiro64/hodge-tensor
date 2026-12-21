@@ -85,6 +85,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.AlternatingInterpolation` | `Mathlib/LinearAlgebra/AlternatingInterpolation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.AlternatingPivot` | `Mathlib/LinearAlgebra/AlternatingPivot.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicClosure` | `Mathlib/LinearAlgebra/DyadicClosure.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.BaseLocusObstruction` | `Mathlib/LinearAlgebra/BaseLocusObstruction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ContactMinors` | `Mathlib/LinearAlgebra/ContactMinors.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ContactRelations` | `Mathlib/LinearAlgebra/ContactRelations.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DeterminantDescent` | `Mathlib/LinearAlgebra/DeterminantDescent.lean` | project-verified | None |
