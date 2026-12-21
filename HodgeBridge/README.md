@@ -43,6 +43,18 @@ lake -d HodgeBridge build
   from both marked directions in every factor. The proof constructs
   the coordinate tests. It leaves open the geometric embedding,
   compatibility with cycles and the lower bound on $r$.
+- [PowerPeriods](PowerPeriods.lean) uses the same normalized
+  functional for the tensor powers and the singular period tests.
+  Under failure of the conjecture, every finite selection of Hodge
+  classes and cycle classes admits a rational homology class that
+  matches the functional on the selected Hodge classes, kills the
+  selected cycle classes and evaluates the distinguished class to one.
+  One homology class works for all tests exactly when a fixed
+  finite-dimensional homology subspace contains an answer to every
+  finite selection. Finite-dimensional homology suffices. In the absence
+  of a common answer, the pairing contains unit triangular matrices
+  of every size. The proof does not establish finite Betti numbers for
+  these varieties or represent the functional by an algebraic cycle.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic
