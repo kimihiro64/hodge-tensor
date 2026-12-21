@@ -513,6 +513,45 @@ geometric hypothesis of the vanishing test. These geometric deductions
 require independent review. The finite interpolation theorem alone
 does not establish a global pairing.
 
+### Choosing distinct sample points
+
+[DistinctSamples](LegendreTensor/Mathlib/LinearAlgebra/DistinctSamples.lean)
+handles pairs $(a_i,b_i)$ indexed by possible samples. Several indices
+can refer to the same location. The outputs are sums of the $b_i$ with
+coefficients that make the corresponding sum of the $a_i$ zero.
+
+For a finite list of length $d$ carrying ten independent outputs,
+`sample_cost` gives $d\ge 10+\dim\langle a_i\rangle$.
+The theorem `projected_cost` also permits a common linear projection
+and nonzero pointwise rescaling of the constraints.
+
+The converse test uses duality. After excluding any finite set of
+locations, suppose every linear functional vanishing on the remaining
+pairs also vanishes on $(0,y)$ for every requested $y$.
+Then `recover_distinct` selects a single finite list with no repeated
+locations that supplies all these outputs. The list length equals
+the constraint rank plus the dimension of the entire recovered space.
+This follows by adding independent pairs at fresh locations until
+no further addition is possible. It gives no bound on how hard it
+is to find each pair.
+
+In the proposed branch curve application a sample consists of a
+smooth point $P$ and a section $s$ with double contact there.
+The constraint is $s\otimes\mathrm{ev}_P$. The output reads the
+normal displacement of the branch equation against the differential
+of the corresponding hyperplane. A functional hiding that displacement
+at every point would give a single projective vector field with the
+same normal component. The resulting test concerns the branch curve
+embedded in a projective space. One still has to lift the chosen data
+to a common quotient on the product.
+
+For the proposed comparison with the marked tangent space, see
+[Huybrechts, Chapter 6, Proposition 2.8](https://ncatlab.org/nlab/files/HuybrechtsLecturesOnK3.pdf#page=107)
+for the infinitesimal period map and
+[Cohen, Chapter 3, Theorem 3.10](https://math.stanford.edu/~ralph/fiber.pdf#page=95)
+for the Thom isomorphism. The geometric comparison and the passage
+from finite samples to bundles are outside the Lean theorem.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?
