@@ -48,7 +48,9 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.Algebra.Homology.ChainDetection` | `Mathlib/Algebra/Homology/ChainDetection.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.ExtRetraction` | `Mathlib/Algebra/Homology/ExtRetraction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.ExtensionLifting` | `Mathlib/Algebra/Homology/ExtensionLifting.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.Algebra.Homology.FirstOrderLift` | `Mathlib/Algebra/Homology/FirstOrderLift.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.FrameLifting` | `Mathlib/Algebra/Homology/FrameLifting.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.Algebra.Homology.LiftObstruction` | `Mathlib/Algebra/Homology/LiftObstruction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.LiftRelation` | `Mathlib/Algebra/Homology/LiftRelation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.PointExt` | `Mathlib/Algebra/Homology/PointExt.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.PresentationExt` | `Mathlib/Algebra/Homology/PresentationExt.lean` | project-verified | None |
