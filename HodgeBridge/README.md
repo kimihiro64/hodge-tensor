@@ -206,6 +206,28 @@ lake -d HodgeBridge build
   comparison commutes with enlarging the support. On every open patch,
   forgetting support in sheaf cohomology agrees with taking the absolute
   class of the relative singular class and restricting it to the patch.
+- [ComponentPurity](ComponentPurity.lean) proves generation in degree
+  twice the codimension with support on an integral component. For any
+  supported class, some nonzero integer multiple equals an integer
+  multiple of the normalized class from the upstream definition. The
+  argument passes from a normal slice through the connected smooth
+  locus and across the singular boundary.
+- [SupportDescent](SupportDescent.lean) proves
+  `hodge_iff_complement_lifts`. Fix one rational homology class in
+  degree twice the codimension. Suppose it has a representative in
+  the complement of each integral component of that codimension.
+  Rational Hodge is equivalent to every such class pairing to zero
+  with all rational Hodge classes, on every variety and in every
+  degree in the statement. Representatives may depend on the component.
+  No simultaneous lift to the complement of a union is claimed.
+
+  `algebraic_iff_lift_tests` gives the same test for an individual
+  cohomology class. A lifted observer with period one rules out a
+  strict rank gain under the hypotheses of `no_gain_of_lifts`.
+  `periodAtTwo_zero` shows that evaluation at a lifted observer kills
+  the kernel of restriction after extending scalars to the 2-adic
+  numbers. Constructing the comparison on open complements and
+  excluding such observers in general remain open.
 - [PeriodRecovery](PeriodRecovery.lean) identifies rational sheaf
   cohomology with the rational dual of singular homology and computes
   each component functional using relative homology. A class is

@@ -1350,6 +1350,38 @@ rational classes. [GoelReduction](LegendreTensor/Proof/Hodge/GoelReduction.lean)
 requires the given comparison maps on all vectors of the input, so the
 existence test alone does not discharge its geometric hypotheses.
 
+## Purity and restriction to open complements
+
+[ComponentPurity](HodgeBridge/ComponentPurity.lean) uses the definition of
+the normalized class in [FundamentalClass](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/FundamentalClass.lean).
+The pinned package's auxiliary library supplies
+[Bhavik Mehta's connectedness theorem](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicGeometry/ComplexPoint/SmoothConnected.lean),
+[generation by the normal homology class](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicGeometry/Cycle/Local/LocalHomology.lean),
+[nonvanishing of the normal germ](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicGeometry/Cycle/SmoothPair/CoclassNonzero.lean) and the
+[criterion for a germ to vanish](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicTopology/Support/RelativeCohomologyGerm.lean).
+The proof uses [restriction of relative germs](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Support/RelativeCohomologySheaf.lean)
+and [transport through open embeddings](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/Support/RelativeCohomologyOpenTransport.lean).
+These results are imported at the same revision as the statement.
+The auxiliary library is used on the proof side only. The project
+builds these modules with Lean 4.35.0 and the locked Mathlib revision.
+
+The new argument clears denominators in the stalks. Equality of two
+germs persists on a neighborhood. A nonzero germ stays nonzero along
+the smooth support locally because an integer multiple of it agrees
+there with a nonzero multiple of the normal section. Connectedness
+allows one relation at a single point to determine the whole section.
+The normalization isomorphism transports this relation across the
+singular locus.
+
+[SupportDescent](HodgeBridge/SupportDescent.lean) combines this result
+with the project's [support pairing](HodgeBridge/SupportPairing.lean),
+[Betti contractions](HodgeBridge/BettiContraction.lean) and
+[conjugate cycle constructions](HodgeBridge/ConjugateCycles.lean) from
+[the base revision](https://github.com/kimihiro64/hodge-tensor/tree/d3c0638d47ab4bbfc3f126db8e972889431e6910).
+The period map is tested on homology of each open complement. The
+restriction and evaluation maps use the same scalar extension. The
+proof supplies no comparison between two different complex structures.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.

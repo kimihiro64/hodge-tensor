@@ -2,7 +2,7 @@ name = "HodgeBridge"
 version = "0.1.0"
 reservoir = false
 packagesDir = "../.lake/packages"
-defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportPairing", "SupportRestriction", "SupportNaturality", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization"]
+defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization"]
 
 [[require]]
 name = "LegendreTensor"
@@ -42,6 +42,9 @@ name = "ContractionSpecialization"
 name = "BaireSpecialization"
 
 [[lean_lib]]
+name = "ComponentPurity"
+
+[[lean_lib]]
 name = "ConjugateCycles"
 
 [[lean_lib]]
@@ -52,6 +55,9 @@ name = "GeometricReduction"
 
 [[lean_lib]]
 name = "FiniteRecovery"
+
+[[lean_lib]]
+name = "SupportDescent"
 
 [[lean_lib]]
 name = "SupportPairing"
