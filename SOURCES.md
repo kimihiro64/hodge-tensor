@@ -1283,6 +1283,36 @@ on [cycle operations](https://stacks.math.columbia.edu/download/weil.pdf#page=16
 and [semisimplicity](https://www.jmilne.org/math/xnotes/svh100.pdf#page=21)
 for the intended geometric inputs.
 
+## Countable families and ranks of matrix pencils
+
+The proof in [BaireSpecialization](HodgeBridge/BaireSpecialization.lean)
+uses the same rational Hodge statement as [Challenge](Challenge.lean).
+It uses the existing period marking, `placeSaving_iff`, the signed
+contraction inequality in `uniformRecovery_le`, and finite Betti
+dimension. See [PeriodSpecialization](HodgeBridge/PeriodSpecialization.lean),
+[AdelicSpecialization](HodgeBridge/AdelicSpecialization.lean),
+[UniformContraction](HodgeBridge/UniformContraction.lean) and
+[ContractionSpecialization](HodgeBridge/ContractionSpecialization.lean)
+at [the base revision](https://github.com/kimihiro64/hodge-tensor/tree/a31078abcc3463bc605d850c0e8c12ba42dd152d).
+
+The [rank estimate](LegendreTensor/Mathlib/LinearAlgebra/Matrix/RankSelector.lean)
+adapts the row expansion of [RankDivisor](LegendreTensor/Mathlib/LinearAlgebra/Matrix/RankDivisor.lean)
+and uses `Matrix.exists_rank_minor` from
+[FrobeniusRank](LegendreTensor/Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean).
+The [pinned Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679)
+supplies `MultilinearMap.map_add_univ`, `Polynomial.natDegree_sum_le_of_forall_le`,
+`minpoly.dvd`, `isMeagre_iUnion` and
+`Submodule.exists_finset_span_eq_linearIndepOn`. The local tests of
+parameter precision, Plücker equations and bounds for intersection
+forms do not supply equations for the image of a cycle family. Its
+rank description is an explicit hypothesis in the matrix test.
+The alternative test uses
+[Mathlib's Nullstellensatz](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/RingTheory/Nullstellensatz.lean)
+through `MvPolynomial.eq_vanishingIdeal_singleton_of_isMaximal`.
+The coefficient field can have different embeddings at different
+points. One ideal must describe the image on the chosen dense subset.
+No external proof of that geometric input is assumed.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.

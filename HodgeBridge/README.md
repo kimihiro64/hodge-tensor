@@ -119,6 +119,32 @@ lake -d HodgeBridge build
   on a locally connected parameter space. The full Hodge implication
   requires families whose tensor comparisons achieve the savings
   in every neighborhood. Constructing those families remains open.
+- [BaireSpecialization](BaireSpecialization.lean) allows a countable
+  sequence of cycle families with closed images on a preirreducible base.
+  The parameter spaces must be preconnected and the rational periods
+  must have continuous real evaluations. Fix one coordinate and one
+  tensor comparison. Each detected homology class needs strict savings
+  on a nonmeagre set of fibers or one of the two single-fiber tests below.
+
+  The first test applies when the image of a family on a dense subset
+  is described by a fixed ideal in finitely many variables. Only the
+  embedding of the coefficient field into the complex numbers changes.
+  One successful fiber there makes the ideal proper. The Nullstellensatz
+  supplies a solution for every such embedding, and closedness extends
+  the image to the whole base.
+
+  The second test applies when the image is given by the condition that
+  $A + r(t) B$ has rank at most $q$. The matrices can be rectangular.
+  The coordinate $r(t)$ must be transcendental over the coefficient
+  field or have degree strictly greater than the rank of $B$.
+  A minor at any point outside the image would give a nonzero
+  polynomial of degree at most that rank vanishing on the image.
+
+  In all cases a single list of periods spans the tested space and
+  has representatives in every fiber. Its length is bounded by the
+  Betti number. With the identity marking at the center these give
+  the Hodge inclusion. Producing families and
+  comparisons that meet these conditions in every degree remains open.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic

@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LegendreTensor contributors
 -/
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ParameterPrecision
+import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Mathlib.Algebra.Polynomial.Eval.Algebra
 
 /-!
 # One polynomial for a choice of ranks
@@ -11,7 +13,8 @@ import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ParameterPrecision
 Compress each matrix between two generic matrices, reusing the
 same letters across all tests. Distinct terms in the final sum
 have separate weights. Nonvanishing refers to a polynomial, even
-over a finite field.
+over a finite field. For affine matrix pencils we also bound the
+degree needed to detect a rank drop by the rank of the moving part.
 -/
 
 set_option autoImplicit false
@@ -198,6 +201,90 @@ theorem rankSelector_ne_zero_iff (A : forall i, Matrix (Fin (a i)) (Fin (b i)) K
       simp [pi, ite_mul]
     intro zero
     exact good (pick.symm.trans ((congrArg (eval pi) zero).trans (map_zero _)))
+
+section Pencil
+
+variable {J : Type*} [Fintype J] [DecidableEq J] {F : Type*} [Field F]
+
+/-- An affine matrix pencil gives one determinant polynomial over the
+base field. Its degree costs only the rank of the moving part. The
+identity holds after evaluation in every commutative algebra. -/
+theorem exists_det_pencil_of_rank (A B : Matrix J J F) :
+    _root_.Exists fun f : Polynomial F => f.natDegree <= B.rank /\
+      forall (L : Type*) [CommRing L] [Algebra F L] (x : L),
+        Polynomial.aeval x f =
+          (A.map (algebraMap F L) + HSMul.hSMul x (B.map (algebraMap F L))).det := by
+  let M := fun t : Finset J => Matrix.of (t.piecewise (fun i => B i) (fun i => A i))
+  let term := fun t : Finset J =>
+    Polynomial.X ^ t.card * Polynomial.C (M t).det
+  refine _root_.Exists.intro (Finset.univ.sum term) (And.intro ?_ ?_)
+  next =>
+    apply Polynomial.natDegree_sum_le_of_forall_le
+    intro t _
+    by_cases h : (M t).det = 0
+    next => simp [h]
+    refine le_trans (Polynomial.natDegree_mul_C_le _ _) ?_
+    rw [Polynomial.natDegree_X_pow]
+    have same (i : J) (hi : Membership.mem t i) : M t i = B i := by
+      change t.piecewise (fun j => B j) (fun j => A j) i = B i
+      simp only [Finset.piecewise, ite_eq_left hi]
+    have indep : LinearIndependent F (fun i : t => B i.val) := by
+      have e : (fun i : t => B i.val) = (fun i : t => M t i.val) :=
+        funext fun i => (same i.val i.property).symm
+      rw [e]
+      exact (linearIndependent_rows_of_det_ne_zero h).comp
+        (fun i : t => i.val) Subtype.val_injective
+    rw [rank_eq_finrank_span_row, <- Fintype.card_coe, <- finrank_span_eq_card indep]
+    apply Submodule.finrank_mono
+    apply Submodule.span_mono
+    intro v hv
+    exact _root_.Exists.elim hv (fun i hi => _root_.Exists.intro i.val hi)
+  next =>
+    intro L _ _ x
+    let a := algebraMap F L
+    let D : MultilinearMap L (fun _ : J => J -> L) L :=
+      detRowAlternating.toMultilinearMap
+    rw [map_sum, add_comm]
+    change _ = D ((fun i => HSMul.hSMul x ((B.map a) i)) + (fun i => (A.map a) i))
+    rw [D.map_add_univ]
+    apply Finset.sum_congr rfl
+    intro t _
+    let N := fun i => ((M t).map a) i
+    have eq : t.piecewise (fun i => HSMul.hSMul x ((B.map a) i)) (fun i => (A.map a) i) =
+        t.piecewise (fun i => HSMul.hSMul x (N i)) N := by
+      funext i j
+      by_cases hi : Membership.mem t i
+      next => simp only [N, M, Finset.piecewise, ite_eq_left hi, Pi.smul_apply, map_apply, of_apply]
+      next => simp only [N, M, Finset.piecewise, ite_eq_right hi, map_apply, of_apply]
+    rw [eq, D.map_piecewise_smul (fun _ => x) N t, smul_eq_mul, Finset.prod_const]
+    rw [map_mul, map_pow, Polynomial.aeval_X, Polynomial.aeval_C, RingHom.map_det]
+    rfl
+
+/-- A minor of maximal rank at the reference parameter gives a
+polynomial of degree at most the rank of the perturbation. It
+vanishes everywhere the rank drops below that reference value. -/
+theorem exists_rank_drop_polynomial {L : Type*} [Field L] [Algebra F L]
+    (A B : Matrix (Fin m) (Fin n) F) (s : L) :
+    let P := fun x : L => A.map (algebraMap F L) + HSMul.hSMul x (B.map (algebraMap F L))
+    _root_.Exists fun f : Polynomial F => f.natDegree <= B.rank /\
+      Not (Polynomial.aeval s f = 0) /\
+      forall x, (P x).rank < (P s).rank -> Polynomial.aeval x f = 0 := by
+  intro P
+  refine (exists_rank_minor (P s)).elim fun u hu => hu.elim fun v hv => ?_
+  refine (exists_det_pencil_of_rank (A.submatrix u v) (B.submatrix u v)).elim fun f hf => ?_
+  have eval (x : L) : Polynomial.aeval x f = ((P x).submatrix u v).det := hf.2 L x
+  refine _root_.Exists.intro f (And.intro (hf.1.trans (rank_submatrix_le B u v))
+    (And.intro ?_ ?_))
+  next => rw [eval]; exact hv.2.2
+  next =>
+    intro x hx
+    rw [eval]
+    by_contra nz
+    have h := rank_submatrix_le (P x) u v
+    rw [rank_of_det_ne_zero nz, Fintype.card_fin] at h
+    exact (not_lt_of_ge h) hx
+
+end Pencil
 
 end Matrix
 
