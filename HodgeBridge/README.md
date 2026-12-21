@@ -206,6 +206,20 @@ lake -d HodgeBridge build
   comparison commutes with enlarging the support. On every open patch,
   forgetting support in sheaf cohomology agrees with taking the absolute
   class of the relative singular class and restricting it to the patch.
+- [CapRecovery](CapRecovery.lean) tests a linear system suggested by
+  the withdrawn K3 manuscript. Four auxiliary coordinates and a scalar
+  coordinate leave a nonzero commutator once the cap kernel has at
+  least six dimensions. With a nominal kernel of dimension 19, the
+  stated middle-space budget can lose 13 dimensions and still force
+  the operator line. The proof uses the joint scalar commutant,
+  separation and the commutator equations in the theorem statement.
+
+  This budget concerns the direction alone. Even one extra dimension
+  can prevent injectivity of the trace. A trace-zero obstruction in
+  the image of evaluation vanishes under the separate rank test in
+  `cap_obstruction_zero`. The application to rational algebraicity
+  needs actual cycle periods and the specified linear readings. The
+  existence of the objects and their deformation remain open.
 - [ComponentPurity](ComponentPurity.lean) proves generation in degree
   twice the codimension with support on an integral component. For any
   supported class, some nonzero integer multiple equals an integer

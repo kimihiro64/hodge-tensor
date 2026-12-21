@@ -1404,6 +1404,43 @@ The pinned Hodge library uses
 on the analytic side. This module does not identify those two realizations
 or produce [Goel's inputs](https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture/blob/6d2ac3a014ac447c137fde849d8ad34a2911102e/lean/AbsoluteHodge/Defs/Inputs.lean).
 
+## A rank test motivated by the withdrawn K3 manuscripts
+
+The October 4, 2026 manuscript
+[*The rational Hodge conjecture for products of K3 surfaces*, Sections 3.2 and 4.1–4.3](https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/The-rational-Hodge-conjecture-for-products-of-K3-surfaces-October-4-2026/hodge-conjecture-products-k3.pdf)
+was [withdrawn](https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-products-of-K3-surfaces-October-4-2026/README.md).
+The [split-eightfold notice](https://github.com/openai/math/blob/main/preprints/Algebraicity-of-Weil-classes-on-split-abelian-eightfolds-September-18-2026/README.md)
+explains the sign error in the stabilization count. The
+[companion Kuga–Satake manuscript](https://github.com/openai/math/blob/main/preprints/Algebraicity-of-Kuga-Satake-Correspondences-for-K3-Surfaces-October-3-2026/README.md)
+also depended on that step. Lekili and Sheridan,
+[*Rigidity, flexibility, and a sign error*, Sections 3–4](https://arxiv.org/abs/2610.30976v2),
+describe a degree-two obstruction and a regime where a local disc gives
+a nonzero leading term. A dimension allowance alone cannot provide
+the missing geometric object.
+
+[CliffordRecovery](LegendreTensor/Mathlib/LinearAlgebra/CliffordRecovery.lean)
+and [CapRecovery](HodgeBridge/CapRecovery.lean) give independent proofs
+of linear implications inspired by equations (3.9) and (4.7)–(4.9).
+They use none of the withdrawn existence claims. In the proposed
+interpretation, evaluation goes from degree-two Hochschild cohomology
+to the second self-extension space. The trace then gives the cap
+action. Three auxiliary coordinates and the middle coordinate supply
+the four markers. Two auxiliary operators constrain the multiplicity
+space. The translation of these hypotheses into equations for a
+geometric object is still required.
+
+The proof uses any nonzero reading of a rank-one commutator,
+including one arising from an isotropic direction. Commuting with
+squares forces the output to anticommute with all generators.
+The joint commutant then identifies its line. With the stated
+readings, the open-complement criterion proves membership in the
+rational cycle span. The proof does not fix the scalar of a prescribed
+Kuga–Satake correspondence or imply semiregularity with slack.
+The separate September 30 manuscript on
+[the K3 quadratic locus](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026/build/paper.tex)
+was consulted for the distinct requirement of recovering an exact
+Clifford tensor.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
