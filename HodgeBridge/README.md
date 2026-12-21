@@ -318,6 +318,21 @@ lake -d HodgeBridge build
   linear functional of the two Hodge inputs times a fixed functional
   of the homology input. Constructing that factorization for some
   admissible exclusion in each positive codimension remains open.
+- [PeriodPowers](PeriodPowers.lean) allows separate exclusions at
+  each position of each binary word. If a class is nonalgebraic, one
+  normalized homology class gives a $2^m$ by $2^m$ identity matrix
+  of products of projected periods for every length $m$ and every
+  family of exclusions. `periodPower_obstruction` applies the
+  [two-error rank estimate](../LegendreTensor/Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean)
+  to that matrix. `hodge_iff_period_saving` gives the full criterion.
+- [PeriodLabels](PeriodLabels.lean) also tests approximation by
+  grouping rows. For the same input, using $k$ labels costs at least
+  $2^m-k$ in squared Frobenius error even after arbitrary entrywise
+  corrections divisible by an integer $M\ge 2$. Counting ones in a
+  word gives only $m+1$ labels. The two strategies can be combined in
+  `hodge_iff_period_or_label_saving`. The open direction is to find
+  exclusions for which every homology input permits a strict saving
+  by at least one strategy.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

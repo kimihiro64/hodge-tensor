@@ -2,7 +2,7 @@ name = "HodgeBridge"
 version = "0.1.0"
 reservoir = false
 packagesDir = "../.lake/packages"
-defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods"]
+defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels"]
 
 [[require]]
 name = "LegendreTensor"
@@ -109,3 +109,9 @@ name = "ProductDifference"
 
 [[lean_lib]]
 name = "JointPeriods"
+
+[[lean_lib]]
+name = "PeriodPowers"
+
+[[lean_lib]]
+name = "PeriodLabels"

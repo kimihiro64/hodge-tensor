@@ -102,6 +102,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples` | `Mathlib/LinearAlgebra/DistinctSamples.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicLabels` | `Mathlib/LinearAlgebra/DyadicLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.JointLift` | `Mathlib/LinearAlgebra/JointLift.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix` | `Mathlib/LinearAlgebra/Matrix.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace` | `Mathlib/LinearAlgebra/Matrix/ChainTrace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FormalArc` | `Mathlib/LinearAlgebra/Matrix/FormalArc.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FrobeniusRank` | `Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean` | project-verified | None |
@@ -112,6 +113,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankDivisor` | `Mathlib/LinearAlgebra/Matrix/RankDivisor.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankProduct` | `Mathlib/LinearAlgebra/Matrix/RankProduct.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector` | `Mathlib/LinearAlgebra/Matrix/RankSelector.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RowLabels` | `Mathlib/LinearAlgebra/Matrix/RowLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.SignedTrace` | `Mathlib/LinearAlgebra/Matrix/SignedTrace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ThickReadings` | `Mathlib/LinearAlgebra/Matrix/ThickReadings.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TraceQuotient` | `Mathlib/LinearAlgebra/Matrix/TraceQuotient.lean` | project-verified | None |

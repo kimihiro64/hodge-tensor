@@ -1525,6 +1525,47 @@ support in the difference criterion. This calculation concerns exact
 linear maps. It supplies neither an approximation bound nor a construction
 of the required factorization from Hodge type.
 
+## Period powers and row labels
+
+[PeriodPowers](HodgeBridge/PeriodPowers.lean) uses the two geometric
+lifts in [ProductDifference](HodgeBridge/ProductDifference.lean).
+For a nonalgebraic Hodge class $v$ of degree $2p$ with $p>0$,
+`algebraic_iff_lift_tests` gives a rational observer, which we
+normalize to pair to one with $v$. For a binary column word $j$ of
+length $m$ and position $i$, choose a representative off the prescribed
+support in the product whose projection to factor $j_i$ is the observer
+and whose other projection vanishes. The same representative is used
+across rows. For row $r$, multiply the $v$-periods of projections to
+factors $r_i$. This gives one when the words agree and zero otherwise.
+
+The lower bound uses the local proof
+[`Matrix.two_error_rank_log`](LegendreTensor/Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean)
+of the determinant estimate inspired by Theorem 2.1 of
+[Arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex).
+Write $N=2^m$ and approximate the period matrix by $UV+G$ with inner
+dimension $R$. For integers $B\ge 2$, $b\ge 0$, $q\ge 1$, require
+$B^b UV$ integral and $G$ entrywise divisible by $B^q$. If squared
+Frobenius error is at most $e^2 N$ with $0\le e<1$, the identity forces
+
+$$
+N\big((q\log B-\log 2)(1-e^2)+\log 2-\log(1+e)\big)
+\le (b+q) R \log B .
+$$
+
+[RowLabels](LegendreTensor/Mathlib/LinearAlgebra/Matrix/RowLabels.lean)
+proves a separate estimate without a denominator constraint. Consider a
+group of $s$ rows with the same principal term. In a column indexed by
+a member of the group, the difference between the diagonal error and
+any other error in that group is one plus an integer multiple of
+$M\ge 2$. Its square is at least one. `star_bound` sums the differences
+with their common diagonal term and `fiber_energy` charges at least
+$s-1$ across the group. Summation gives squared error at least $N-k$
+for $k$ row labels. [PeriodLabels](HodgeBridge/PeriodLabels.lean)
+applies both tests to the same representatives. The supports are
+chosen before these representatives. The strategy, labels and costs
+may be chosen afterwards. An upper construction for all rational Hodge
+classes remains open.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
