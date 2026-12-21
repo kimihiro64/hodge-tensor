@@ -967,6 +967,98 @@ the presentations of actual bundles representing their lifts
 remain open here. The geometric application is separate from
 the verified matrix statements.
 
+### One Grassmannian and a common determinant
+
+Here is a proposed equivalent search for rational Hodge. The
+linear algebra and passage from congruences to a common zero are
+checked in [QuotientPairing](LegendreTensor/Mathlib/LinearAlgebra/Matrix/QuotientPairing.lean).
+The geometric steps below are arguments for review.
+
+Use the notation of the power test above. For $b\ge 3$, put
+$s=2b$, $Z=X^s$, $D=\dim Z$, and $h=h_s$. Fix a very ample
+line bundle $L$ on $Z$. Seek a single integer $N$ and a finite
+list of maps
+
+$$
+f_i : Z\longrightarrow {\rm Gr}(D,2D),\qquad
+Q_i=f_i^*Q,\qquad \det Q_i\simeq L^N,
+$$
+
+where $Q$ is the [universal quotient](https://stacks.math.columbia.edu/tag/089R)
+of rank $D$. The test is
+
+$$
+4\,{\rm rank}_{\mathbb Q}
+\big(\chi(Z,Q_i^\vee\otimes Q_j)\big)_{i,j}\ \ge\ 3h.
+$$
+
+Success for every such $X$ would prove rational Hodge by the
+Euler factorization and the power test. If $b\le 2$, the unit and
+point already span by duality. Work componentwise for a disconnected
+variety.
+
+**Why universal Hodge would supply these maps.**
+Let $\rho$ count rational Hodge dimensions in degree two on $Z$.
+In addition to the $2^s$ tensors made from units and points,
+each independent degree-two direction in a fixed Künneth summand
+uses at most two slots. Fill the other slots independently with
+units or points. On curves omit the $s$ directions already given
+by points. All resulting spaces are independent by their degree
+in each slot, with a basis chosen inside each summand. Thus with
+$r=\rho$ in dimension at least two and $r=\rho-s$ for curves,
+
+$$
+h\ \ge\ 2^s+r\,2^{s-2}\ \ge\ 8(1+s+r)\ \ge\ 8(1+\rho).
+$$
+
+Assume rational Hodge on $Z$. For a basis in codimensions at
+least two, clear denominators in the rational Chern character
+description above. Write each resulting class as the Chern
+character of $E_i-F_i$ with equal ranks. Replace the two bundles by
+$E_i\oplus\det F_i$ and $F_i\oplus\det E_i$. Their determinants
+now agree and the cohomological difference stays unchanged since
+the original first Chern classes agree. Pad each pair by the same
+trivial summands to a common rank $a\ge D$. Denote its common
+determinant by $M_i$.
+
+Twist everything by $L^t$ for a common sufficiently large $t$.
+Adjoin the same line $L^{N-at}\otimes M_i^{-1}$ to both members
+of pair $i$. For every sufficiently large $N$ these bundles are
+globally generated and have determinant $L^N$. For each bundle
+of rank $a+1$, choose $a+1-D$ everywhere independent sections
+and take the rank $D$ quotient. This removes a trivial subbundle.
+Choose $2D$ sections generating that quotient. Both choices
+are possible since at any point the bad matrices have codimension
+$D+1$, larger than the dimension of $Z$. Evaluation is onto and
+the incidence of bad pairs cannot dominate the space of choices.
+
+Differences of the resulting quotients span the part in
+codimensions at least two. Multiplication by the Chern character
+of $L^t$ preserves that subspace invertibly. The dual Euler form
+on all rational Hodge classes is perfect by duality, the sign
+on each codimension and invertibility of the Todd class.
+Restricting to this list on both sides loses at most $2(1+\rho)$
+in rank, hence leaves at least $3h/4$. A nonzero minor shows
+that at most $2\lceil 3h/4\rceil$ maps suffice by taking its
+row and column indices together.
+
+**Use at one prime.** Work over a discrete valuation ring with
+fraction field embedded in the complex numbers, on a smooth
+projective model giving the specified complex variety. Fix $N$
+large enough that the spaces of sections used in the
+[Plücker embedding](https://sites.math.washington.edu/~jarod/moduli-versions/moduli-2-21-24.pdf#page=55)
+and its equations are free and commute with base change.
+Coefficients of sections of $L^N$, the scheme-theoretic equations
+and the open condition of having no base point give a scheme
+of finite type. On tuples of maps the Euler entries are locally
+constant by perfect pushforward. The locus passing the rank
+test therefore has a finite affine cover. For this fixed $N$,
+points there modulo every power of the maximal ideal suffice.
+They may lie in different charts and need no compatibility.
+The proof in Lean uses evaluation of all shifts, a single
+nonzero minor, and separatedness. Producing the required rank
+with $N$ bounded independently of precision is still open.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
