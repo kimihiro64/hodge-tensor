@@ -1417,6 +1417,24 @@ cycle span with the classes coming from supports of the required
 codimension. No existence assertion for arbitrary Hodge classes
 is used or proved here.
 
+## One open for the cycle span
+
+[UniformSupport](HodgeBridge/UniformSupport.lean) uses the pinned
+[naturality of the singular pairing](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean#L185)
+and its [compatibility with forgetting support](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean#L291)
+to compare the actual restriction of a class with its periods on the open.
+
+The argument here minimizes the dimension of the image in ambient
+homology. Taking a union of two admissible supports preserves the
+codimension condition and shrinks the image. Finite dimensionality
+from [OpenChains](HodgeBridge/OpenChains.lean) makes any minimizing
+image a least one under inclusion. The equivalence in
+[ClosedSupports](HodgeBridge/ClosedSupports.lean) then identifies the
+kernel, and rank-nullity computes the minimum rank on each subspace.
+The obstruction uses the same unit pairing in the open restriction and
+the [tensor contraction test](HodgeBridge/BettiContraction.lean).
+These arguments leave open the vanishing of the minimum on Hodge classes.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

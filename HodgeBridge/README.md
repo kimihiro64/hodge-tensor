@@ -253,6 +253,16 @@ lake -d HodgeBridge build
   with the classes in degree `2*p` coming from cohomology with one
   such support. The full equivalence `hodge_iff_closed_support`
   leaves the existence of that support for each Hodge class open.
+- [UniformSupport](UniformSupport.lean) finds one open complement for
+  each variety and codimension. Its restriction map has kernel exactly
+  the rational cycle span $C$. For every subspace $S$ of the ambient
+  cohomology, the same open minimizes the restriction rank. Its value
+  is $\dim S - \dim(S \cap C)$. The theorem `hodge_iff_zero_rank` asks
+  for rank zero on the rational Hodge subspace. This remains open.
+  Under failure, `not_hodge_persistent` gives a pair with period one
+  on every admissible complement, for each choice of test subspace.
+  The same pair rules out a strict gain in the contraction test for
+  every allowed reinsertion subspace.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
