@@ -81,6 +81,21 @@ lake -d HodgeBridge build
   The one-factor rank bound follows. Applying the bound on powers
   still requires compatible embeddings, cycle identities and a
   sufficiently large restricted pairing rank.
+- [BettiContraction](BettiContraction.lean) proves the exact class-by-class
+  criterion `algebraic_iff_contractionRecovery` and its global form
+  `hodge_iff_contractionRecovery`. Choose a homology subspace
+  for the given class before choosing a normalized observer.
+  The test allows subtraction of a cycle class so that the
+  remaining evaluation can vanish on that subspace. A comparison
+  uses a single tensor embedding and pairing. Contracting a pair
+  at one factor must give a cycle period for insertion and a
+  period from the chosen homology subspace for removal.
+  The required inequality is $2r > d + w$, with $r$ the restricted
+  pairing rank, $d$ the ambient dimension and $w$ the rank after
+  dropping the scalar line in every factor.
+  A known cycle gives a one-factor comparison with $r=d=2$ and
+  $w$ at most one. Constructing comparisons without already
+  knowing the cycle is the open problem.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic
