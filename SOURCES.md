@@ -552,6 +552,44 @@ for the infinitesimal period map and
 for the Thom isomorphism. The geometric comparison and the passage
 from finite samples to bundles are outside the Lean theorem.
 
+### When do the product tests see all global sections?
+
+[ResiduePresentation](LegendreTensor/Mathlib/LinearAlgebra/ResiduePresentation.lean)
+proves a criterion for lifting a joint list of residues. In an exact
+sequence of the form $A\to B\to H\to J$, it suffices to show that
+the dual of the last arrow is onto. The theorem `products_onto`
+checks this using a commuting square with a surjection on one side
+and a quotient map on the other. In `lift_iff` the resulting
+surjection onto $B$ lets the product tests detect the entire
+obstruction by duality. All rows must lift together.
+
+For the proposed application fix a generated line $N$ on the surface
+$S$, with $r$ basis sections. Use their evaluation vector as the
+first column of a presentation
+
+$$
+0\longrightarrow N^{-1}\oplus (B^{-1})^{\oplus(r-3)}
+\longrightarrow \mathcal O_S^r\longrightarrow V\longrightarrow 0.
+$$
+
+Here $B$ is a sufficiently positive line. At each selected point
+choose the remaining columns so that the prescribed contact section
+gives a functional on the two-dimensional quotient. Twisting by $N$
+shows why the evaluation column matters. It supplies the relation
+that vanishes on the graph, while vanishing of the first cohomology
+of the twisted kernel makes the products generate every section
+of $V\otimes N$. This uses [Serre vanishing](https://stacks.math.columbia.edu/tag/0B5U)
+and [duality](https://stacks.math.columbia.edu/tag/0FVU).
+
+Imposing a common relation on the ten rows introduces another
+cohomology group. The proposed argument uses the same presentation
+tensored by the dual of the bundle of relations. The critical dual
+map is induced by multiplication by the original basis sections.
+The Lean results cover the exact sequence argument and the local
+choice of two directions for any nonzero weight vector. Constructing
+the bundles and finding a compatible alternating form on the product
+are separate geometric steps.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?
