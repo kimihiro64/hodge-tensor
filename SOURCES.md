@@ -309,6 +309,77 @@ bounds the dimension of the image of a linear family. A single
 observed tensor can have several independent entries. The geometric
 application, including the boundary calculation, still needs review.
 
+### A stronger test using all two-row minors
+
+[ContactMinors](LegendreTensor/Mathlib/LinearAlgebra/ContactMinors.lean)
+uses the preceding relations for every row of the alternating matrix
+$M_{ik}=\det(bd_i,bd_k)$, where $d_i$ are the columns of $d_0$.
+Both generic ranks of the graph map are allowed. The following
+application assumes ten independent projected classes.
+
+**Some minor survives on the curve product.** Fix general $y$ in $C$.
+All entries as functions of the first variable have zero value and
+derivative at $y$. Add evaluation at a point where a minor is nonzero.
+The three tests are independent. At that point the matrix consists
+of minors of the same two rows. Eliminate the two pivot rows by
+the Plücker relation. A nonzero residual row must remain, since
+otherwise the pivot column would be a proportional relation.
+Thus $h^0(L)\ge 5$ by `minor_rank_gap`. More generally if the entries
+span $t$ sections for fixed $y$, the span of the rows over the
+ground field has dimension at most $2(t-1)$. Indeed choose $t-1$
+evaluations leaving one coefficient direction. Each evaluated matrix
+has rank at most two. Apply `row_dimension` to their joint image.
+
+**All minors vanish on the curve product.** In this case the proposed
+bound is $h^0(L)\ge h^0(S,N)+4\ge 7$. Here are the geometric steps.
+
+1. If $N\cdot C\ge C^2$, each row $\det(bd_i,b(-))$ on the curve
+   product descends through $p$. The coefficients belong to
+   $H^0(F^\vee L)=H^0(F(-N))$, and $j(C)$ embeds $F(-N)$ into
+   ten copies of $K(-N)$. This line has nonpositive degree. Even
+   in the trivial case the embedded coefficients are constant, so
+   vanishing on the diagonal forces the row to vanish everywhere
+   on the curve product. Surjectivity of $b$ kills every $bd_i$
+   there, contradicting the preceding test. Thus $N\cdot C<C^2$.
+   Now $H^0(N-C)=0$, so all minors vanish on $C\times S$.
+2. The columns $bd_i$ span a line generically. Saturate it in $Q$
+   to obtain $A=A_C\boxtimes A_S$ with quotient $I_W B$, where
+   $B=B_C\boxtimes B_S$ and $W$ has codimension at least two.
+   Locally divide a column by the greatest common divisor of its
+   two entries, using [Stacks, Tag 0AG0](https://stacks.math.columbia.edu/tag/0AG0).
+   The map to $I_W B$ factors through the pullback of $F$.
+   The image of $z$ there must be nonzero, since otherwise every
+   $a_i$ vanishes. In particular $B_S$ is nontrivial.
+3. The graph cannot lie in $W$. Otherwise on a general surface
+   fibre the two generators from $F$ have a nonempty finite base
+   scheme containing $x$. Thus $B_S$ is big and nef. Every section
+   of the ideal twisted by $B_S$ is a constant combination of the
+   generators by the Koszul sequence and $H^1(-B_S)=0$. They form
+   a basis in the ideal fibre at $x$. The image of $z$ there is
+   zero, forcing both coefficients to vanish.
+4. The columns in $A$ therefore vanish along the graph. At general
+   $y$ their first-variable sections vanish at $y$ and satisfy
+   the same relation among the $j_i$, so $h^0(A_C)\ge 3$.
+   The two generators of $I_W B$ are independent as sections on a
+   general surface fibre, since a single nonzero section of the
+   nontrivial $B_S$ would have a divisorial zero. Taking a minor
+   gives a nonzero section of $B_C^2/(\det F)=B_C/(A_C N|_C)$.
+   Hence $L$ contains $A_C^2\otimes N|_C$ as a subsheaf.
+5. Multiplication by two spaces of sections on an integral smooth
+   curve gives at least the sum of their dimensions minus one.
+   Remove the base divisor of the second space, fix a nonzero
+   section in the first and choose a section in the second avoiding
+   its finite zero set. The two multiplication images meet just on
+   their common product by division on the curve. Apply
+   `product_dimension` twice. The restrictions of the sections of
+   $N$ are independent, and at least three are needed for the
+   nonzero $a_i$ by the same value and derivative test in the
+   second variable.
+
+Lean checks the linear estimates. The geometric deductions above
+remain proposals for review. Passing either dimension test still
+leaves the construction of the actual quotient and marked classes.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?
