@@ -49,6 +49,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.Algebra.Homology.ExtensionLifting` | `Mathlib/Algebra/Homology/ExtensionLifting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.FrameLifting` | `Mathlib/Algebra/Homology/FrameLifting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.LiftRelation` | `Mathlib/Algebra/Homology/LiftRelation.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.Algebra.Homology.PointExt` | `Mathlib/Algebra/Homology/PointExt.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.PresentationExt` | `Mathlib/Algebra/Homology/PresentationExt.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.QuotientLifting` | `Mathlib/Algebra/Homology/QuotientLifting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.RegularPairExt` | `Mathlib/Algebra/Homology/RegularPairExt.lean` | project-verified | None |
