@@ -53,16 +53,20 @@ lake -d HodgeBridge build
   finite-dimensional homology subspace contains an answer to every
   finite selection. Finite-dimensional homology suffices. In the absence
   of a common answer, the pairing contains unit triangular matrices
-  of every size. The proof does not establish finite Betti numbers for
-  these varieties or represent the functional by an algebraic cycle.
-- [CompactImage](CompactImage.lean) proves the compact induction
-  needed to pass from the finite tests to one common answer.
-  It uses the projective compactness and contractible neighborhoods
-  of the actual complex points. The remaining topological hypothesis
-  `unionImage` asks for finite image from a smaller union of two opens
-  once the two larger pieces and the preceding degree on the
-  intersection have finite image under the stated inclusions.
-  The proof includes degree zero and the empty open.
+  of every size.
+- [CompactImage](CompactImage.lean) uses compactness and contractible
+  neighborhoods of the complex points to reduce finite dimensionality
+  to a gluing statement about the images of maps between open sets.
+- [OpenChains](OpenChains.lean) proves that gluing statement in every
+  degree. Subdivision gives the comparison for two open sets. The
+  connecting map on the intersection controls the part of the image
+  missed by the two larger pieces. Consequently the rational singular
+  homology of every smooth projective variety in the statement is
+  finite dimensional in each degree. Under failure of the conjecture,
+  one homology class now works for all period tests for each normalized
+  pair from `not_hodge_forces_global_periods`. It vanishes on every
+  algebraic cycle class in the given degree and takes value one on
+  the distinguished Hodge class. Ruling out this separation is open.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic
