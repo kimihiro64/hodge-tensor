@@ -1059,6 +1059,115 @@ The proof in Lean uses evaluation of all shifts, a single
 nonzero minor, and separatedness. Producing the required rank
 with $N$ bounded independently of precision is still open.
 
+### When the degree varies with precision
+
+[ParameterPrecision](LegendreTensor/Mathlib/LinearAlgebra/Matrix/ParameterPrecision.lean)
+checks two parts of a quantitative alternative to a fixed degree.
+
+* For matrices $A,B$ over a field with $AB=0$ and intermediate
+  dimension $m$, nonzero minors of sizes $r,s$ respectively with
+  $r+s\ge m$ force both ranks exactly.
+* Let $F_i\in\mathbb Z[T][x]$ and suppose $0\ne a(T)$ lies in
+  their ideal. At each of several distinct primes, evaluate into
+  a domain in which $p$ is nonzero. Require the residual parameters
+  to satisfy no polynomial relation over the prime field. If every
+  equation evaluates into $(p^{e_p})$, every nonzero integer
+  coefficient $c$ of $a$ satisfies
+
+$$
+\sum_p e_p\log p\ \le\ \log |c|.
+$$
+
+The checked statement uses products and applies also to pairwise
+coprime moduli with the stated coefficient test. The upper bound
+on the size of an eliminant is external.
+
+Here is a proposed application to the preceding search. Fix the
+variety, its polarization, a spread and $k=2\lceil3h/4\rceil$.
+Use a transcendence basis $T$ for the field of definition and
+one primitive element over $\mathbb Q(T)$. After shrinking the
+base, take smooth projective models over unramified discrete
+valuation rings of mixed characteristic with the parameters
+still algebraically independent in the residue field. Work modulo
+$p^{e_p}$ in each ring and lift the coordinates to the ring
+before applying the coefficient test. At a given $N$, use any finite
+set of distinct such primes where the maps exist modulo $p^{e_p}$
+and their special-fibre Euler matrix passes the rank test.
+If the characteristic-zero search fails, the proposed bound is
+
+$$
+\sum_p e_p\log p\ \le\ \exp(C N^D)
+$$
+
+for all sufficiently large $N$. The constant depends on the
+fixed data. The following derivation is for review.
+
+1. Use Plücker coordinates in a basis of sections of $L^N$.
+   There are $O(N^D)$ unknowns by the Hilbert polynomial.
+   Impose the fixed homogeneous equations of the Grassmannian
+   as identities of sections. Retain the primitive element as
+   one more unknown satisfying its fixed polynomial.
+2. On the product of two Grassmannians, present the dual tensor
+   product of the two universal quotients by sums of negative
+   twists of the product polarization. Continue the resolution
+   for at least $D+4$ steps by global generation. The successive
+   kernels are vector bundles, so pullback preserves exactness.
+   A fixed twist of degree $a$ there pulls back to $L^{2aN}$.
+   After twisting on $Z$ by $L^t$ for $t=cN,\ldots,cN+D$ with
+   $c$ sufficiently large, the line bundle terms have [no higher cohomology](https://stacks.math.columbia.edu/tag/01XO). Dimension shifting through the resolution gives
+   exactness on sections at the first terms and vanishing of
+   higher cohomology of the target. These $D+1$ values determine
+   its Euler polynomial, including the value at zero.
+3. For successive matrices $B,A$ of sections, select complementary
+   nonzero minors. They certify the exact rank of $A$ and hence
+   the dimension of its cokernel. Basepoint freeness can also
+   be required by one surjective multiplication map on sections
+   at a large linear twist, using the same argument with the
+   coordinate sections on projective space. These checks use a
+   fixed number of matrices of size $O(N^D)$. The nonvanishing
+   conditions use one equation $yM-1=0$ for the product $M$ of
+   the selected minors. Only this equation has growing degree.
+4. Work with a fixed homogeneous Gröbner basis of the embedded
+   model over the field of definition. Invert its finitely many
+   denominators and leading coefficients. Standard monomials give
+   bases in all sufficiently large degrees after shrinking.
+   Reduction in degree $O(N)$ takes a polynomial number of ordered
+   monomial elimination steps in a fixed ambient space. Clearing
+   common denominators therefore costs polynomial parameter degree
+   and logarithmic height, also for the determinants by expansion.
+   The fixed resolution maps can be written in homogeneous
+   coordinates by choosing the successive twists sufficiently
+   negative. Reduce coefficients in the primitive element
+   before counting degrees. All fixed denominators must stay
+   units in the tests.
+5. For an empty system over the algebraic closure of $\mathbb Q(T)$,
+   apply [D’Andrea, Krick and Sombra, Theorem 4.28](https://arxiv.org/pdf/1103.4561#page=68)
+   on affine space. Keep the inverse equation. For $n$ unknowns,
+   if needed replace the remaining equations by $n$ generic linear
+   combinations with new independent parameters. On the inverse
+   hypersurface of dimension $n-1$, every point imposes one
+   independent condition on each combination, so the generic
+   system is empty. A nonzero coefficient in the new parameters
+   of the resulting identity gives an eliminant for the original
+   system. The product of degrees is at most a polynomial in $N$
+   times a fixed constant to the power $O(N^D)$. The other factors
+   of the logarithmic height bound grow polynomially in $N$.
+   Thus the eliminant has logarithmic height at most $\exp(O(N^D))$.
+   A solution over the algebraic closure for any conjugate of
+   the primitive element would give one for the chosen embedding
+   by conjugation.
+6. Group the primes by the selected minors. There are at most
+   $\exp(O(N^D))$ choices of index sets. Within a group apply the
+   checked coefficient bound to a single eliminant. Summing the
+   bounds preserves the asserted form. The same prime cannot be
+   charged twice.
+
+For one fixed prime and unbounded precision $e$, it would therefore
+suffice to produce qualifying maps along a sequence with
+$N^D=o(\log e)$. A bounded subsequence already works by the
+finite-chart argument. No such growth estimate or source of
+the required ranks is established here.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.

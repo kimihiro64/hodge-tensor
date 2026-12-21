@@ -95,6 +95,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FrobeniusRank` | `Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.MixedRecovery` | `Mathlib/LinearAlgebra/Matrix/MixedRecovery.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.OrbitColumns` | `Mathlib/LinearAlgebra/Matrix/OrbitColumns.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ParameterPrecision` | `Mathlib/LinearAlgebra/Matrix/ParameterPrecision.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.QuotientPairing` | `Mathlib/LinearAlgebra/Matrix/QuotientPairing.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankDivisor` | `Mathlib/LinearAlgebra/Matrix/RankDivisor.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankProduct` | `Mathlib/LinearAlgebra/Matrix/RankProduct.lean` | project-verified | None |
