@@ -426,6 +426,50 @@ a triple overlap. The global application uses ordinary gluing of
 bundles. No global pair realizing the ten marked classes has been
 constructed.
 
+### Which changes of a lift can the marked classes detect?
+
+[SkewObservation](LegendreTensor/Mathlib/LinearAlgebra/SkewObservation.lean)
+tests a proposed formula for the marked classes. Take a list of
+coefficients $t_i$ in a finite dimensional space $A$, a linear map
+$r$ giving their lifting errors, an alternating array $P$ and a
+bilinear pairing $B$. Form the outputs
+
+$$
+X_j=\sum_{i=1}^m B(r(t_i),P_{ij}),\qquad 1\le j\le m.
+$$
+
+For $m>0$, independence requires rank at least two for $r$. Indeed,
+if $r(t_i)=c_i v$, then the sum of $c_j X_j$ over all columns
+vanishes by pairing each term with its transpose. If all $c_i$ vanish
+then every output is zero. The proof works in characteristic two.
+
+Suppose the sum of $t_i P_{ij}$ over all rows vanishes in each
+column and $B(e(t),P)=f(tP)$ for one linear map $f$.
+Replacing $r$ by $r+e$ leaves every output unchanged.
+Apply the same rank test to this new map. By `corrected_gap`,
+the dimension of $A$ must exceed the dimension of its kernel by
+at least two. In particular, if a common correction can kill one
+nonzero coefficient, at least three coefficient dimensions are needed.
+
+Here is the proposed geometric input for review. In a double cover
+model with $y^2=q$, write $\beta=\lambda(\sigma,-)$, where $\sigma$
+cuts out the diagonal. Write $\beta_1,w_1$ for the coefficients
+of $y$ in $\beta,w$. When only the equation changes, the variation
+of $\beta\wedge w$ is $\dot q\,\beta_1\wedge w_1$ by
+[the double cover calculation](LegendreTensor/Mathlib/Algebra/DoubleCover.lean).
+On the graph $\beta=0$. Evaluating this variation on a kernel
+vector and two vectors of determinant one extracts the variation
+of $\beta$ on the kernel of $p$.
+
+Take $t_i$ to be the corresponding evaluations of $\beta_1\wedge w_1$
+on the images of the original generators in that kernel. Take $P$
+to be the minors of the two-column inclusion defining the modification.
+The proposed $r$ measures failure to lift the $t_i$ to the first
+infinitesimal neighborhood of the curve. The pairing uses multiplication
+by $\dot q$ and Serre duality. The identification of these outputs
+with the marked classes is a geometric argument still to be checked.
+The rank test alone cannot supply a quotient.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?

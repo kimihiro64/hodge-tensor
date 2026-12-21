@@ -99,6 +99,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.ParabolicOrbit` | `Mathlib/LinearAlgebra/ParabolicOrbit.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PencilBounds` | `Mathlib/LinearAlgebra/PencilBounds.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.QuadraticJet` | `Mathlib/LinearAlgebra/QuadraticJet.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.SkewObservation` | `Mathlib/LinearAlgebra/SkewObservation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TraceDescent` | `Mathlib/LinearAlgebra/TraceDescent.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PolynomialTest.Characters` | `Mathlib/LinearAlgebra/PolynomialTest/Characters.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PolynomialTest.Exchange` | `Mathlib/LinearAlgebra/PolynomialTest/Exchange.lean` | project-verified | None |
