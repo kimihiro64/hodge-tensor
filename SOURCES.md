@@ -1643,6 +1643,22 @@ lattices. The missing implication starts from the
 [pinned filtration](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L906-L920)
 and must construct the rank drop on actual product complements.
 
+## Testing direct reduction of period entries
+
+[FilteredReadings](HodgeBridge/FilteredReadings.lean) extracts preimages
+for the de Rham class and its conjugate from the
+[upstream definitions of filtered hypercohomology and Hodge classes](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L766-L920).
+It applies the obstruction in [PeriodPowers](HodgeBridge/PeriodPowers.lean)
+to the original class and tracks a common denominator through every
+factor of the same word matrix.
+
+The transfer rule `preservesWords` retains the integer equations on
+the cleared entries. The rank argument uses Mathlib's
+`Matrix.rank_mul_le_left` and `Matrix.rank_one`. The result distinguishes
+a missing transfer at a bad prime from a decrease of rank. It does
+not construct a reduction of a variety or its cohomology, and it
+does not rule out a different computation using the filtered representatives.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

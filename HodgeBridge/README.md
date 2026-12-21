@@ -370,6 +370,15 @@ lake -d HodgeBridge build
   periods, it suffices to use the prime two. The proof constructs a
   basis with a unit period from a hypothetical nonalgebraic class.
   Neither criterion constructs the required exclusions from Hodge type.
+- [FilteredReadings](FilteredReadings.lean) tests direct reduction of
+  the cleared period entries. A counterexample would give a Hodge class
+  with representatives for both filtration conditions after division by
+  any positive integer $D$. The same inputs that rule out a strict real
+  and arithmetic saving give the identity after clearing the length-$m$
+  readings by $D^m$. Every field matrix respecting these integer equations
+  has rank $2^m$. For positive length there is no such matrix in a
+  characteristic dividing $D$. This tests the period entries alone.
+  Extra geometric constraints on their construction remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
