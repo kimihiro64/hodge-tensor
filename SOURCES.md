@@ -253,6 +253,62 @@ intersection point from another point on that curve. This would
 extend the vanishing test to every line twist in that construction.
 It leaves other quotient bundles and the general cycle problem open.
 
+### Testing general rank-two quotients on the curve product
+
+[ContactRelations](LegendreTensor/Mathlib/LinearAlgebra/ContactRelations.lean)
+checks a simultaneous linear test. Here is its proposed use on the
+same K3 surface. Let $Q$ be any rank-two quotient of the pullback of
+$E|_C$ to $C\times S$ by a map $b$ equal to $p$ on the graph. Write
+$F$ for the graph restriction, $K$ for the canonical bundle of $C$,
+and $\det Q=L\boxtimes N$. Thus $\det F=L\otimes N|_C$. Write
+$j_i$ for the rows of $j(C)$ in $H^0(F^\vee\otimes K)$.
+
+For any $u:U|_{C\times S}\to Q$, put $z=u\sigma$ and form the row
+$\beta(e)=z\wedge b(e)$. Its value on the graph is zero. Its
+derivative there records $u$ on the graph by the derivative of
+$\sigma$ and the perfect determinant pairing on $F$. Write $a_i$
+for the columns of $\beta d_0$. Both factors vanish on the graph,
+so each $a_i$ vanishes to second order. Also $\sum_i a_i j_i=0$.
+
+The proposed test is to restrict all $a_i$ to $C\times C$. If they
+vanish there, the marked classes vanish. To see this, choose a basis
+of the image of $H^0(S,N)$ on $C$ by interpolation at general points.
+Each coefficient of the restricted row $\beta$ kills $d_0$ and so
+descends through $p$. Lift the second factors back to sections on $S$.
+The descended row still vanishes on the graph. Pair its first input
+with the vector corresponding to $j_l$ under determinant duality.
+The result is a section of $P_N(-N)|_C\otimes K$, where $P_N$ is
+the evaluation kernel of $N$. Its derivative in the second variable
+agrees with the desired row in tangent directions along $C$. The
+difference is a section of the conormal bundle tensored with $K$.
+Its boundary is a multiple of the class of $C$.
+
+The derivative of the descended section contributes only a divisor
+class as well. For big and nef $N$, apply the evaluation sequence
+as in the trace argument. A nontrivial generated line of square zero
+comes from an elliptic pencil. Its derivative factors through the
+pullback of the cotangent bundle of the base, whose first cohomology
+on $S$ is one-dimensional by the pencil sequence. The trivial line
+has zero derivative. For the line bundle facts see D. Huybrechts,
+[*Lectures on K3 Surfaces*, Chapter 2, Propositions 3.1 and 3.10](https://ncatlab.org/nlab/files/HuybrechtsLecturesOnK3.pdf#page=32).
+
+Consequently a successful family requires a nonzero relation
+at a general point $y$ with coefficients in $H^0(L(-2y))$.
+All the coefficients must use the same $y$. If this space has
+dimension at most one, cancel a common nonzero section in the
+relation. This contradicts independence of the rows $j_i$, which
+is necessary for ten independent observed classes. For at least
+two sections the value and derivative together have rank two at
+general $y$ in characteristic zero, by differentiating the ratio
+of two independent sections. Thus $h^0(L)\ge 4$ is necessary.
+This argument uses no generic invertibility assumption on $u$.
+
+The Lean result `visible_requires_gap` proves the dimension bound
+under explicit descent and observation hypotheses. `observation_bound`
+bounds the dimension of the image of a linear family. A single
+observed tensor can have several independent entries. The geometric
+application, including the boundary calculation, still needs review.
+
 **Open question for contributors.** Can a quotient bundle on the
 curve times the surface escape the trace constraint and detect all
 ten marked directions?

@@ -83,6 +83,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.GroupTheory.GroupAction.TranslationIndex` | `Mathlib/GroupTheory/GroupAction/TranslationIndex.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra` | `Mathlib/LinearAlgebra.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicClosure` | `Mathlib/LinearAlgebra/DyadicClosure.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.ContactRelations` | `Mathlib/LinearAlgebra/ContactRelations.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicLabels` | `Mathlib/LinearAlgebra/DyadicLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.JointLift` | `Mathlib/LinearAlgebra/JointLift.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FrobeniusRank` | `Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean` | project-verified | None |
