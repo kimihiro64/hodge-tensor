@@ -2,16 +2,15 @@
 
 The target is the unrestricted rational cycle-span proposition from
 [HodgeConjecture.Statement](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Statement.lean).
-The proofs use Lean 4.35.0 with the main project's Mathlib and Goel pins.
-This separate Lake project compiles the upstream statement unchanged,
-avoiding its guide and the release-candidate dependencies of that guide.
+The root [Challenge.lean](../Challenge.lean) and these proofs both import
+the pinned upstream statement through Lake. They use Lean 4.35.0 and the
+main project's Mathlib and Goel pins. The proofs never import the open
+challenge.
 
 From a fresh checkout, run these commands at the repository root.
 
 ```shell
 lake exe cache get
-git clone --no-checkout https://github.com/Paul-Lez/HodgeConjecture.git .lake/HodgeConjecture
-git -C .lake/HodgeConjecture checkout --detach 2ead713179628a3c738197d5996f51c8a9c886ac
 lake -d HodgeBridge build
 ```
 

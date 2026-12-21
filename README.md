@@ -76,12 +76,13 @@ lake exe cache get
 lake build
 ```
 
-The proofs about the upstream Hodge statement are a **separate Lake build**.
-Fetch the pinned statement once from the repository root.
+[Challenge.lean](Challenge.lean) imports the pinned upstream statement directly.
+The open theorem is `LegendreTensor.rationalHodge : HodgeConjecture`.
+The [HodgeBridge proofs](HodgeBridge/README.md) use the same Lake dependency.
+To check the target and then the research results, run
 
 ```sh
-git clone --no-checkout https://github.com/Paul-Lez/HodgeConjecture.git .lake/HodgeConjecture
-git -C .lake/HodgeConjecture checkout --detach 2ead713179628a3c738197d5996f51c8a9c886ac
+lake build Challenge
 lake -d HodgeBridge build
 ```
 
@@ -96,10 +97,12 @@ python scripts/check.py --profile research
 
 ## Verification and release scope
 
-The root CI build and the separate HodgeBridge build cover different targets.
-`Challenge.lean` and `Solution.lean` still exercise the Comparator with
-a placeholder of type `True`. That check says nothing about the Hodge
-conjecture. The project has no completed Hodge manuscript or submission.
+The challenge contains a deliberate `sorry` for the open conjecture.
+The [verification script](scripts/verify-comparator.sh) checks that the
+compiled target has type `HodgeConjecture` and reports the upstream
+definition’s axioms. Comparator replays only the separate `research_placeholder : True`
+pair in `Challenge.lean` and `Solution.lean`. A passing check certifies
+no proof of Hodge. The project has no completed Hodge manuscript or submission.
 The [Palomar submission form](https://submit.palomar-registry.org/) is for
 use after the theorem, metadata and independent review are complete.
 

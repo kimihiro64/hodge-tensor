@@ -11,6 +11,11 @@ weak.linter.mathlibStandardSet = true
 weak.linter.style.header = false
 
 [[require]]
+name = "HodgeConjecture"
+git = "https://github.com/Paul-Lez/HodgeConjecture.git"
+rev = "2ead713179628a3c738197d5996f51c8a9c886ac"
+
+[[require]]
 name = "absolute_hodge"
 git = { url = "https://github.com/david44hello/paper_deligne-absolute-hodge-conjecture.git", subDir = "lean" }
 rev = "6d2ac3a014ac447c137fde849d8ad34a2911102e"

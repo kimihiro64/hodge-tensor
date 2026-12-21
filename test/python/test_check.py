@@ -178,7 +178,8 @@ def test_boundary_sources_require_explicit_implicit_policy(tmp_path: Path) -> No
         check_lean_sources(tmp_path, public_candidate_paths(tmp_path))
 
 
-def test_challenge_rejects_project_imports(tmp_path: Path) -> None:
+@pytest.mark.parametrize("module", ["Example.Definitions", "HodgeConjecture.Other", "Challenge"])
+def test_challenge_rejects_project_imports(tmp_path: Path, module: str) -> None:
     boundary = (
         "import Mathlib.Logic.Basic\n"
         "set_option autoImplicit false\n"
@@ -186,12 +187,22 @@ def test_challenge_rejects_project_imports(tmp_path: Path) -> None:
     )
     write_boundary_fixture(
         tmp_path,
-        boundary.replace("import Mathlib.Logic.Basic\n", "import Example.Definitions\n")
-        + "  sorry\n",
+        boundary.replace("import Mathlib.Logic.Basic\n", f"import {module}\n") + "  sorry\n",
         boundary + "  trivial\n",
     )
     with pytest.raises(LeanSourceError, match="non-Mathlib direct imports"):
         check_lean_sources(tmp_path, public_candidate_paths(tmp_path))
+
+
+def test_challenge_accepts_upstream_hodge_statement(tmp_path: Path) -> None:
+    write_boundary_fixture(
+        tmp_path,
+        "import HodgeConjecture.Statement\n"
+        "set_option autoImplicit false\n"
+        "theorem Example.rationalHodge : HodgeConjecture := by\n  sorry\n",
+        "set_option autoImplicit false\n",
+    )
+    check_lean_sources(tmp_path, public_candidate_paths(tmp_path))
 
 
 def test_boundary_sources_accept_exact_mathlib_surface(tmp_path: Path) -> None:

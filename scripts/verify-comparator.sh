@@ -102,13 +102,27 @@ GOBIN="$bin_dir" go install "github.com/zouuup/landrun/cmd/landrun@$landrun_comm
 (cd "$nanoda_dir" && cargo build --release --locked)
 
 cd "$repository_root"
-MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+# Use the committed Lake manifest for the trusted Challenge imports.
 lake exe cache get
 # Build through the repository's sequential default target before Comparator
 # requests Challenge and Solution directly. On CI this is normally an
 # up-to-date check against the restored build artifact; on a fresh verifier it
 # prevents large proof modules from elaborating concurrently.
 lake build
+
+# Check the open target independently of the theorem pairs with solutions.
+# Inspect the type only. Never pass the admitted proof to Comparator.
+lake env lean --stdin <<'LEAN'
+import Challenge
+
+run_cmd do
+  let target <- Lean.getConstInfo `LegendreTensor.rationalHodge
+  unless target.type == Lean.mkConst `HodgeConjecture do
+    throwError "Challenge must state the full upstream HodgeConjecture"
+
+#print axioms HodgeConjecture
+LEAN
+
 PALOMAR_LANDRUN_BIN="$bin_dir/landrun" \
 COMPARATOR_LEAN4EXPORT="$lean4export_dir/.lake/build/bin/lean4export" \
 COMPARATOR_NANODA="$nanoda_dir/target/release/nanoda_bin" \
