@@ -1168,6 +1168,68 @@ $N^D=o(\log e)$. A bounded subsequence already works by the
 finite-chart argument. No such growth estimate or source of
 the required ranks is established here.
 
+### Let different primes choose different minors
+
+[RankSelector](LegendreTensor/Mathlib/LinearAlgebra/Matrix/RankSelector.lean)
+uses two arrays $U,V$ of independent variables. For any matrix
+$A$ and requested size $r$, take the determinant of $UAV$ using
+the initial rectangles giving an $r$ by $r$ product. Call this
+polynomial $D_r(A)$. It specializes to any chosen minor by
+coordinate projections. If the polynomial is nonzero, the rank
+over the fraction field of the polynomial ring gives the rank
+lower bound over the original field.
+
+For each test $i$ suppose the image of $B_i$ is the kernel of
+$A_i$ in an intermediate space of dimension $b_i$. List the
+permitted simultaneous ranks as vectors $r_z$ with entries
+between zero and $b_i$ in slot $i$. Use one more
+independent variable $w_z$ per vector and form
+
+$$
+G=\sum_z w_z\prod_i D_{r_z(i)}(A_i)D_{b_i-r_z(i)}(B_i).
+$$
+
+Lean proves that $G$ is nonzero precisely when the actual ranks
+match one of the listed vectors. It commutes with coefficient
+change. The same two arrays can serve every factor and summand.
+Test formal nonvanishing, even over finite fields.
+
+In the proposed application above, one can replace the separate
+choices of minors by a single inverse equation $yG-1=0$.
+Multiply $G$ by the analogous determinants for basepoint freeness.
+At each prime where these tests succeed, adjoin the variables
+as independent parameters and localize at the ideal generated
+by $p$. The product is a unit there, even when the successful
+minors or rank vector change with the prime. The parameters
+remain independent in the residue field. Now a single eliminant
+must pay the entire sum of precisions.
+
+In particular, suppose the same polynomial family at degree $N$
+covers all counted primes and uses at most $c$ free coordinates
+besides the primitive element and the inverse. Set $n=c+2$.
+For fixed $u\ge a\ge0$, assume the ordinary equations and the
+entries of the matrices have degree $O(N^a)$ in the unknowns,
+parameter degree and logarithm of the sum of absolute integer
+coefficients both $O(N^u)$ after clearing denominators.
+Keep the same fixed number of matrices of size $O(N^D)$, with
+polynomially many equations and parameters. The number of possible
+rank vectors is polynomial in $N$.
+
+Under these assumptions, the proposed bound for an empty search
+improves to
+
+$$
+\sum_p e_p\log p \ \le\ C' N^{D+u+na}\log(2N).
+$$
+
+Indeed the inverse equation has degree $O(N^{D+a})$, and its
+parameter degree and logarithmic coefficient cost are at most
+$O(N^{D+u}\log(2N))$. In the height sum of Theorem 4.28 cited
+above, cancel each equation's own degree against the product
+before estimating. Group the auxiliary parameters together so
+only the logarithm of their count enters. This deduction and
+the existence of suitable families are outside the Lean proof.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
