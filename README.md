@@ -11,17 +11,16 @@ constructions.
 For a smooth projective integral complex variety $X$, the goal in every codimension
 $p$ is to prove
 
-$$
-H^{2p}(X,\mathbb Q)\cap H^{p,p}(X)
-=
-\operatorname{im}\!\left(\operatorname{cl}\colon
-\mathrm{CH}^p(X)_{\mathbb Q}\longrightarrow H^{2p}(X,\mathbb Q)\right).
-$$
+```math
+H^{2p}(X,\mathbb{Q}) \cap H^{p,p}(X) = \operatorname{im}\left(
+\operatorname{cl}\colon \mathrm{CH}^p(X)_{\mathbb{Q}} \longrightarrow H^{2p}(X,\mathbb{Q})
+\right).
+```
 
 The intersection uses the comparison with complex cohomology. The
 [upstream Lean statement](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Statement.lean)
 expresses the algebraic side as the rational span of the classes of
-codimension-$p$ subvarieties.
+subvarieties of codimension $p$.
 
 ## What would prove algebraicity?
 
