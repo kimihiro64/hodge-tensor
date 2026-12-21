@@ -166,6 +166,19 @@ lake -d HodgeBridge build
   The global implication still needs the geometric input for Goel’s
   theorem and a suitable conjugate with these properties for each
   absolute class.
+- [ComparisonRelations](ComparisonRelations.lean) characterizes when a
+  single linear equivalence over the 2-adic numbers can match all
+  component classes and any additional rational classes on a conjugate.
+  The rational Betti dimensions must agree. Every finite rational linear
+  combination of the combined list must vanish on one side exactly
+  when it vanishes on the other. This includes relations mixing the
+  two kinds of labels.
+
+  These conditions suffice for a linear equivalence. They do not identify
+  it with a specified geometric action. For a nonalgebraic Hodge class
+  and a proposed matching to an algebraic class at equal Betti dimension,
+  the proof gives a finite relation distinguishing the two lists. It
+  does not give a bound on the number of terms or their coefficients.
 - [GeometricReduction](GeometricReduction.lean) applies Goel's Theorem 1.1
   through a presentation of generators modulo the cycle span. A common
   rational class has to account for both comparisons on a conjugate variety.

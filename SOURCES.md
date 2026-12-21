@@ -1333,6 +1333,23 @@ application of Goel’s theorem. A comparison on cohomology still needs
 a proof of compatibility with the geometric component classes. The
 transport theorem constructs no algebraic cycle on the chosen conjugate.
 
+## Prescribed images in a two-adic comparison
+
+[ComparisonRelations](HodgeBridge/ComparisonRelations.lean) uses
+[ConjugateCycles](HodgeBridge/ConjugateCycles.lean) at
+[the base revision](https://github.com/kimihiro64/hodge-tensor/tree/4a082711cb7e8d6e424017f10a322cd16f76a5b1)
+for the rational splitting, component condition and descent.
+The equivalence is constructed on the ranges of the two rational
+linear maps using
+[`LinearMap.quotKerEquivRange`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Isomorphisms.lean).
+Mathlib's
+[`Submodule.exists_linearEquiv_restrict_eq`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean)
+extends this map after identifying the ambient spaces. Scalar extension
+then matches the rational labels. The converse uses injectivity on
+rational classes. [GoelReduction](LegendreTensor/Proof/Hodge/GoelReduction.lean)
+requires the given comparison maps on all vectors of the input, so the
+existence test alone does not discharge its geometric hypotheses.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
