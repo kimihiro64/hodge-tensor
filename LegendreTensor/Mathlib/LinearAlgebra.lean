@@ -10,6 +10,7 @@ import LegendreTensor.Mathlib.LinearAlgebra.Matrix.TraceWords
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.VandermondeRank
 import LegendreTensor.Mathlib.LinearAlgebra.PairedRecovery
 import LegendreTensor.Mathlib.LinearAlgebra.ParabolicOrbit
+import LegendreTensor.Mathlib.LinearAlgebra.PencilBounds
 import LegendreTensor.Mathlib.LinearAlgebra.QuadraticJet
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry
 import LegendreTensor.Mathlib.LinearAlgebra.TraceDescent

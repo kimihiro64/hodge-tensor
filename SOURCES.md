@@ -183,8 +183,79 @@ required, even for variable $M$. The proposed extension to arbitrary
 maps from $U$ also uses the trace-free calculation in QuadraticJet.
 Both applications remain separate from the Lean proof.
 
-**Open question for contributors.** At which twists does the quotient
-extend off the curve’s graph and still detect all ten marked directions?
+### Can a smaller polarization avoid the trace test?
+
+[PencilBounds](LegendreTensor/Mathlib/LinearAlgebra/PencilBounds.lean)
+proves the two numerical estimates below. Here is the proposed
+geometric reduction for the order-thirteen K3 above. It requires
+independent review. It uses [Artebani, Sarti and Taki, Theorem 8.4
+and Table 5](https://sarti.pages.math.cnrs.fr/home/auto11jan.pdf#page=20)
+and [Schütt and Shioda, §§6, 11.8 and 11.10](https://arxiv.org/pdf/0907.0298#page=29).
+
+For any ample integral $N$, minimize $d=N\cdot f$ over nonzero
+effective square-zero classes. A minimizer is primitive and nef.
+Otherwise divide by its content or reflect in a rational curve
+of negative intersection. The positive cone and Riemann–Roch
+give effectivity after the operation. Thus $f$ defines an elliptic
+pencil. The Picard lattice has rank ten and absolute determinant
+thirteen. A primitive isotropic vector has divisibility one since
+its divisibility squared divides the determinant. A divisor of
+fibre degree one gives a section on the generic fibre.
+
+The automorphism fixes the Picard lattice since a nontrivial
+rational representation of order thirteen has dimension at least
+twelve. It preserves the pencil and each section. It acts with
+order thirteen on the base since a smooth elliptic curve with
+origin cannot admit such an action. The fibres at the two fixed
+points contribute at most twelve in total to the Euler number
+by Shioda–Tate. Their sum is therefore eleven modulo thirteen
+and equals eleven. A smooth fixed fibre would force excess root
+rank. Two multiplicative fibres would do the same. With one
+multiplicative fibre the root rank is eight and the root
+determinant would be divisible by thirteen, impossible for these
+Euler numbers. Two additive fibres give three possibilities.
+Type $I_1^*$ with IV is impossible because both adjacent
+trivalent components would be fixed pointwise.
+
+Choose the section of least $N$-degree $t$ as origin. The two
+remaining cases have rank one and no torsion by the height
+formula. Choose the sign of a generator so its height projection
+pairs nonpositively with $N$. In the Lean formulas $z$ is the
+negative of this pairing scaled by six or two. Orthogonal
+projection onto the fibre and section plane contributes
+$2d^2+2dt$ to $N^2$. Subtract the inverse Cartan form on the
+remaining components and the squared pairing divided by the generator height.
+
+- For $IV^*$ and III the generator has height $13/6$, is disjoint
+  from the origin and meets a nonidentity component in each
+  reducible fibre. Write $o,a,b,c$ for the degrees on the centre and
+  its neighbours and $p,q,r$ for the outer degrees, with the
+  two sections meeting the first two arms. Let $g$ be the degree
+  on the nonidentity component of III. The two sections together
+  with vertical part of degree $4o+3a+3b+2c+2p+2q$ form an
+  effective square-zero divisor by the intersection diagram.
+  Comparing its degree with $d$ gives the second bound on $z$.
+  The first follows from minimality of $t$. With the two bounds
+  together, `six_bound` gives $N^2\ge 115$.
+- For $III^*$ and II the height is $13/2$. The sections meet twice,
+  so their sum has square zero. The two long arms have successive
+  degrees $(a,p,r)$ and $(b,q,s)$, with the origin at the first
+  end. Again the second bound compares with $d$. Here `seven_bound`
+  gives $N^2\ge 104$.
+
+Thus $d\ge 12$ by fibre multiplicities and both square bounds
+exceed 74. If the curve $C$ in the preceding construction is
+ample, a genuine quotient forces $N$ ample and generated. Indeed
+for every $x$ in $C$ it generates the ideal of $x$ twisted by $N$
+on the second surface. Varying $x$ removes base points. A
+contracted curve would meet $C$, contradicting separation of an
+intersection point from another point on that curve. This would
+extend the vanishing test to every line twist in that construction.
+It leaves other quotient bundles and the general cycle problem open.
+
+**Open question for contributors.** Can a quotient bundle on the
+curve times the surface escape the trace constraint and detect all
+ten marked directions?
 The Lean results cover the algebraic tests. The geometric applications
 and existence of a detecting family remain open.
 
