@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$projectName = 'Legendre via joint divisor counts'
+$projectName = 'The rational Hodge conjecture and arithmetic tensor geometry'
 $projectStem = 'LegendreTensor'
 $repositoryRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 $destination = (Resolve-Path -LiteralPath $DestinationRoot).Path

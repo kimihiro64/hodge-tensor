@@ -1,0 +1,41 @@
+name = "HodgeBridge"
+version = "0.1.0"
+reservoir = false
+packagesDir = "../.lake/packages"
+defaultTargets = ["HodgeConjecture.Statement", "CycleObserver", "GeometricReduction", "FiniteRecovery", "SupportPairing", "SupportRestriction", "SupportNaturality", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization"]
+
+[[require]]
+name = "LegendreTensor"
+path = "../"
+
+[[lean_lib]]
+name = "HodgeConjecture"
+srcDir = "../.lake/HodgeConjecture"
+roots = ["HodgeConjecture"]
+
+[[lean_lib]]
+name = "CycleObserver"
+
+[[lean_lib]]
+name = "GeometricReduction"
+
+[[lean_lib]]
+name = "FiniteRecovery"
+
+[[lean_lib]]
+name = "SupportPairing"
+
+[[lean_lib]]
+name = "SupportRestriction"
+
+[[lean_lib]]
+name = "SupportNaturality"
+
+[[lean_lib]]
+name = "PeriodRecovery"
+
+[[lean_lib]]
+name = "PeriodSpecialization"
+
+[[lean_lib]]
+name = "AdelicSpecialization"

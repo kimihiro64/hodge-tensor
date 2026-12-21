@@ -1,0 +1,80 @@
+# Rational Hodge comparison proofs
+
+The target is the unrestricted rational cycle-span proposition from
+[HodgeConjecture.Statement](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Statement.lean).
+The proofs use Lean 4.35.0 with the main project's Mathlib and Goel pins.
+This separate Lake project compiles the upstream statement unchanged,
+avoiding its guide and the release-candidate dependencies of that guide.
+
+From a fresh checkout, run these commands at the repository root.
+
+```shell
+lake exe cache get
+git clone --no-checkout https://github.com/Paul-Lez/HodgeConjecture.git .lake/HodgeConjecture
+git -C .lake/HodgeConjecture checkout --detach 2ead713179628a3c738197d5996f51c8a9c886ac
+lake -d HodgeBridge build
+```
+
+- [CycleObserver](CycleObserver.lean) proves that it suffices to test
+  rational linear functionals vanishing on the individual classes of
+  codimension-p subvarieties. The equivalence is unconditional.
+- [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
+  with finite matrix comparisons. For each rational Hodge class choose a
+  fixed finite family of error directions. For every tolerance and dyadic
+  overhead, a comparison can use a different finite set of codimension-p
+  components. The open task is to construct the comparisons. This is an
+  existence criterion. An algorithm would also need an effective encoding
+  and a verifier for the geometric data.
+- [GeometricReduction](GeometricReduction.lean) applies Goel's Theorem 1.1
+  through a presentation of generators modulo the cycle span. A common
+  rational class has to account for both comparisons on a conjugate variety.
+  The hypothesis supplies the comparison actions and their realizations.
+  It remains to construct these geometrically and prove cycle recovery.
+- [SupportPairing](SupportPairing.lean) compares rational sheaf cohomology
+  with support to relative singular cohomology and evaluates the actual
+  supported component class on homology. On an open patch of complex
+  points, vanishing off one proper algebraic subset is equivalent to
+  membership in the span of supported singular classes. With finite
+  dimensional rational homology, failure supplies a single detecting class
+  that has a representative in each complement. It can select a summand
+  with Zariski dense support from a finite supported decomposition of a
+  nonzero multiple. Constructing the required geometric decomposition
+  remains open.
+- [SupportRestriction](SupportRestriction.lean) proves that forgetting
+  support and then restricting to any disjoint patch gives zero. It
+  maps the rational algebraic cycle span into the singular support span
+  indexed by components of the same codimension. In positive codimension
+  every such class vanishes off one proper algebraic subset on the patch.
+  An observer movable off each component and detecting a class therefore
+  certifies that the class is outside the algebraic span. The converse
+  would require further geometric input.
+- [SupportNaturality](SupportNaturality.lean) proves that the supported
+  comparison commutes with enlarging the support. On every open patch,
+  forgetting support in sheaf cohomology agrees with taking the absolute
+  class of the relative singular class and restricting it to the patch.
+- [PeriodRecovery](PeriodRecovery.lean) identifies rational sheaf
+  cohomology with the rational dual of singular homology and computes
+  each component functional using relative homology. A class is
+  algebraic exactly when a fixed finite selection of component
+  functionals detects every homology class on which its period is
+  nonzero. It also proves the equivalent finite ATG comparison criterion
+  and a uniform cost obstruction under failure of recovery. Neither
+  criterion assumes a finite Betti number.
+- [PeriodSpecialization](PeriodSpecialization.lean) specializes the
+  span of periods from nearby fibers under a closed parameter map and
+  a locally constant marking of cycle periods. If a rational class at
+  the center is nonalgebraic, one rational observation separates all
+  residual labels above fixed real and dyadic thresholds. A stronger
+  dyadic threshold forces a linear lower bound on each observed
+  remainder. The converse test allows the parameter space to depend
+  on the observer and both precisions. Constructing the required
+  families with a saving remains open.
+- [AdelicSpecialization](AdelicSpecialization.lean) tests marked
+  periods over arbitrary number fields. With one shared algebraic
+  integer and independent complex rescalings at infinity, a strict
+  scalar saving is equivalent to one nonzero observed cycle period.
+  Closedness of the parameter map and openness of that observer's
+  zero set suffice to specialize from a designated subset of fibers.
+  Realizing a saving for every normalized observer remains open.
+
+These equivalences leave the rational Hodge conjecture open.

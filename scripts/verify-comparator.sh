@@ -10,7 +10,7 @@ nanoda_dir="$cache_root/nanoda"
 
 comparator_commit=68a064109f01c08f47c8edc9f51d6a2bbffaa188
 lean4export_repository=https://github.com/leanprover/lean4export.git
-lean4export_commit=076e8e57707e813375e8f9da8bf989799ace9680
+lean4export_commit=5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe
 landrun_commit=811cfff51ceaf3d9843708aa6d22e9b84ccac8b4
 nanoda_commit=68d5ca9db226849b41a6fff59d796ff19d0a8840
 
@@ -77,14 +77,14 @@ fi
 
 project_toolchain=$(tr -d '[:space:]' < "$repository_root/lean-toolchain")
 lean4export_toolchain=$(tr -d '[:space:]' < "$lean4export_dir/lean-toolchain")
-if [ "$lean4export_toolchain" != "leanprover/lean4:v4.34.0" ]; then
+if [ "$lean4export_toolchain" != "leanprover/lean4:v4.35.0" ]; then
   echo "error: pinned upstream lean4export revision declares" >&2
-  echo "$lean4export_toolchain instead of reviewed toolchain leanprover/lean4:v4.34.0" >&2
+  echo "$lean4export_toolchain instead of reviewed toolchain leanprover/lean4:v4.35.0" >&2
   exit 1
 fi
-if [ "$project_toolchain" != "leanprover/lean4:v4.34.0" ]; then
+if [ "$project_toolchain" != "leanprover/lean4:v4.35.0" ]; then
   echo "error: project toolchain $project_toolchain is not the reviewed" >&2
-  echo "Lean stable release leanprover/lean4:v4.34.0" >&2
+  echo "Lean stable release leanprover/lean4:v4.35.0" >&2
   echo "review lean4export, Comparator and NanoDa compatibility before changing it" >&2
   exit 1
 fi
@@ -95,7 +95,7 @@ checkout_exact https://github.com/robsimmons/nanoda_lib.git "$nanoda_dir" "$nano
 GOBIN="$bin_dir" go install "github.com/zouuup/landrun/cmd/landrun@$landrun_commit"
 
 (cd "$comparator_dir" && lake build comparator)
-# The upstream v4.34.0 source matches Lean v4.34.0. Build that untouched source
+# The upstream v4.35.0 source matches Lean v4.35.0. Build that untouched source
 # with the project's exact stable release so the exporter can
 # read this repository's .olean format; no fork or source patch is involved.
 (cd "$lean4export_dir" && ELAN_TOOLCHAIN="$project_toolchain" lake build lean4export)

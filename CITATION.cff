@@ -1,15 +1,18 @@
 cff-version: 1.2.0
 message: "If you use this formalization, cite the repository and its mathematical sources."
 type: software
-title: "Legendre via joint divisor counts"
+title: "The rational Hodge conjecture and arithmetic tensor geometry"
 authors:
   - family-names: "Whidden"
     given-names: "Jonas"
 abstract: >-
-  Local research on Legendre’s conjecture using coupled divisor counts in square intervals.
+  Lean 4 proofs of criteria for the rational Hodge conjecture and research on
+  algebraic cycle recovery using arithmetic tensor geometry.
 license: Apache-2.0
-repository-code: "https://github.com/kimihiro64/legendre-tensor"
-url: "https://github.com/kimihiro64/legendre-tensor"
+repository-code: "https://github.com/kimihiro64/hodge-tensor"
+url: "https://github.com/kimihiro64/hodge-tensor"
 keywords:
   - "Lean 4"
   - "formalized mathematics"
+  - "Hodge conjecture"
+  - "arithmetic tensor geometry"

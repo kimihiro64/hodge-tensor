@@ -4,14 +4,19 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LegendreTensor contributors
 -/
 
+import Mathlib.Data.ZMod.Basic
 import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.Tactic.Ring.Basic
 
 /-!
 # Divisibility of determinants of low-rank perturbations
 
 The rows of a perturbation may carry different factors. Any
 nonzero determinant term must select enough of these rows to
-compensate for the rank deficit over an ambient field.
+compensate for the rank deficit over an ambient field. Diagonal
+scaling also detects when a dyadic determinant cost is exact.
+Replacement determinants measure the loss in transferring common
+divisors of sampled values to a further linear evaluation.
 -/
 
 set_option autoImplicit false
@@ -232,6 +237,168 @@ theorem pow_le_abs_det_submatrix [LinearOrder K] [IsStrictOrderedRing K]
     (le_trans (Z.rank_submatrix_le u v) hr) hne
   rw [Nat.cast_pow, Nat.cast_pow, <- pow_add, <- pow_mul, <- pow_mul] at h
   exact h
+
+/-- If row and column scalings leave an integral matrix reducing to the
+identity modulo two, their total exponent is exact over the rationals. -/
+theorem det_scaled_eq_odd (M : Matrix n n K) (r c : n -> Nat)
+    (A : Matrix n n Int)
+    (hs : forall i j, (2 : K) ^ (r i + c j) * M i j = (A i j : K))
+    (hu : A.map (Int.castRingHom (ZMod 2)) = 1) :
+    Exists fun z : Int => And ((z : ZMod 2) = 1)
+      ((2 : K) ^ Finset.sum Finset.univ (fun i => r i + c i) * M.det = (z : K)) := by
+  refine Exists.intro A.det ?_
+  constructor
+  case left =>
+    change (Int.castRingHom (ZMod 2)) A.det = 1
+    rw [RingHom.map_det, RingHom.mapMatrix_apply, hu, det_one]
+  case right =>
+    let B := Matrix.of fun i j => (2 : K) ^ c j * M i j
+    have hm : A.map (Int.castRingHom K) = Matrix.of (fun i j => (2 : K) ^ r i * B i j) := by
+      ext i j
+      change (A i j : K) = (2 : K) ^ r i * ((2 : K) ^ c j * M i j)
+      rw [<- hs, pow_add, mul_assoc]
+    change _ = (Int.castRingHom K) A.det
+    rw [RingHom.map_det, RingHom.mapMatrix_apply, hm, det_mul_column, det_mul_row,
+      Finset.prod_pow_eq_pow_sum, Finset.prod_pow_eq_pow_sum,
+      Finset.sum_add_distrib, pow_add, mul_assoc]
+
+/-- For a Hankel sequence with denominator exponent b+k^2 and odd
+numerators at even indices, every leading determinant has an exact
+dyadic exponent. Off the diagonal the cleared entries are even. -/
+theorem det_hankel_quadratic_denominator (y : Nat -> K) (u : Nat -> Int) (b N : Nat)
+    (hy : forall k, (2 : K) ^ (b + k ^ 2) * y k = (u k : K))
+    (hu : forall i : Nat, (u (i + i) : ZMod 2) = 1) :
+    Exists fun z : Int => And ((z : ZMod 2) = 1)
+      ((2 : K) ^ Finset.sum Finset.univ (fun i : Fin N => b + 4 * i.val ^ 2) *
+        (Matrix.of (fun i j : Fin N => y (i.val + j.val))).det = (z : K)) := by
+  let gap (i j : Nat) := (i - j + (j - i)) ^ 2
+  have cost (i j : Nat) :
+      b + 2 * i ^ 2 + 2 * j ^ 2 = gap i j + (b + (i + j) ^ 2) := by
+    unfold gap
+    rcases le_total i j with h | h
+    case inl =>
+      refine Exists.elim (Nat.exists_eq_add_of_le h) (fun k hk => ?_)
+      rw [Nat.sub_eq_zero_of_le h, hk, Nat.add_sub_cancel_left]
+      ring
+    case inr =>
+      refine Exists.elim (Nat.exists_eq_add_of_le h) (fun k hk => ?_)
+      rw [Nat.sub_eq_zero_of_le h, hk, Nat.add_sub_cancel_left]
+      ring
+  let A := Matrix.of fun i j : Fin N =>
+    (2 : Int) ^ gap i.val j.val * u (i.val + j.val)
+  have same (i : Fin N) :
+      b + 4 * i.val ^ 2 = b + 2 * i.val ^ 2 + 2 * i.val ^ 2 := by ring
+  simp_rw [same]
+  refine det_scaled_eq_odd _ (fun i : Fin N => b + 2 * i.val ^ 2)
+    (fun i : Fin N => 2 * i.val ^ 2) A ?_ ?_
+  next =>
+    intro i j
+    dsimp only [A, of_apply]
+    rw [cost, pow_add, mul_assoc, hy, Int.cast_mul, Int.cast_pow, Int.cast_ofNat]
+  next =>
+    ext i j
+    change (((2 : Int) ^ gap i.val j.val * u (i.val + j.val) : Int) : ZMod 2) =
+      (1 : Matrix (Fin N) (Fin N) (ZMod 2)) i j
+    by_cases h : i = j
+    case pos =>
+      subst j
+      simp [gap, hu]
+    case neg =>
+      have hn : Not (i.val = j.val) := fun he => h (Fin.ext he)
+      have hp : Not (gap i.val j.val = 0) := by
+        unfold gap
+        exact Nat.ne_of_gt (Nat.pow_pos (by omega))
+      have hz : (2 : ZMod 2) = 0 := by exact ZMod.natCast_self 2
+      rw [one_apply_ne h, Int.cast_mul, Int.cast_pow, Int.cast_ofNat, hz,
+        zero_pow hp, zero_mul]
+
+/-- Evaluation from a square array of samples without dividing by its determinant.
+The identity also holds for a singular array. -/
+theorem det_mul_dotProduct_eq_sum_updateRow (M : Matrix n n A) (z x : n -> A) :
+    M.det * dotProduct z x =
+      Finset.sum Finset.univ (fun i => (M.updateRow i z).det * M.mulVec x i) := by
+  have h := M.transpose.mulVec_cramer z
+  rw [mulVec_transpose, det_transpose] at h
+  have h' := dotProduct_mulVec (M.transpose.cramer z) M x
+  rw [h, smul_dotProduct, smul_eq_mul] at h'
+  simpa only [dotProduct, cramer_transpose_apply] using h'.symm
+
+private theorem dvd_updateRow_of_dvd_dotProduct_det (M : Matrix n n A) (z : n -> A) (t : A)
+    (h : forall x : n -> A, (forall i, Dvd.dvd M.det (M.mulVec x i)) ->
+      Dvd.dvd M.det (t * dotProduct z x)) (i : n) :
+    Dvd.dvd M.det (t * (M.updateRow i z).det) := by
+  have hx := h (M.cramer (Pi.single i 1)) (by
+    intro j
+    rw [mulVec_cramer, Pi.smul_apply, smul_eq_mul]
+    exact dvd_mul_right _ _)
+  rw [cramer_eq_adjugate_mulVec, <- dotProduct_transpose_mulVec,
+    adjugate_transpose, <- cramer_eq_adjugate_mulVec, single_one_dotProduct,
+    cramer_transpose_apply] at hx
+  exact hx
+
+omit [DecidableEq n] in
+private theorem dvd_dotProduct_of_vecMul (M : Matrix n n A) (z : n -> A) (t : A)
+    (hb : Exists fun b : n -> A => vecMul b M = HSMul.hSMul t z)
+    (q : A) (x : n -> A) (hx : forall i, Dvd.dvd q (M.mulVec x i)) :
+    Dvd.dvd q (t * dotProduct z x) := by
+  refine Exists.elim hb (fun b h => ?_)
+  rw [<- smul_eq_mul, <- smul_dotProduct, <- h, <- dotProduct_mulVec]
+  apply Finset.dvd_sum
+  exact fun i _ => dvd_mul_of_dvd_right (hx i) _
+
+/-- The row multipliers that allow integral reconstruction are precisely those
+clearing all the replacement determinants. -/
+theorem exists_vecMul_iff_dvd_updateRow (M : Matrix n n A) (z : n -> A) (t : A)
+    (hdet : IsLeftRegular M.det) :
+    (Exists fun b : n -> A => vecMul b M = HSMul.hSMul t z) <->
+      forall i, Dvd.dvd M.det (t * (M.updateRow i z).det) := by
+  constructor
+  next =>
+    intro hb
+    exact dvd_updateRow_of_dvd_dotProduct_det M z t (dvd_dotProduct_of_vecMul M z t hb _)
+  next =>
+    intro h
+    choose b hb using h
+    have he : HSMul.hSMul t (M.transpose.cramer z) = HSMul.hSMul M.det b := by
+      funext i
+      simp only [Pi.smul_apply, smul_eq_mul, cramer_transpose_apply, hb]
+    have ht := congrArg (fun v => vecMul v M) he.symm
+    rw [smul_vecMul, smul_vecMul,
+      <- M.mulVec_transpose (M.transpose.cramer z),
+      mulVec_cramer, det_transpose,
+      smul_comm t M.det] at ht
+    refine Exists.intro b ?_
+    funext i
+    apply hdet
+    exact congrFun ht i
+
+/-- The replacement determinants test simultaneous propagation of all divisors.
+For each failed test a column of the adjugate witnesses the failure. -/
+theorem forall_dvd_dotProduct_iff_dvd_updateRow (M : Matrix n n A) (z : n -> A) (t : A)
+    (hdet : IsLeftRegular M.det) :
+    (forall (q : A) (x : n -> A), (forall i, Dvd.dvd q (M.mulVec x i)) ->
+      Dvd.dvd q (t * dotProduct z x)) <->
+      forall i, Dvd.dvd M.det (t * (M.updateRow i z).det) := by
+  constructor
+  next => exact fun h => dvd_updateRow_of_dvd_dotProduct_det M z t (h M.det)
+  next =>
+    intro h
+    exact dvd_dotProduct_of_vecMul M z t ((M.exists_vecMul_iff_dvd_updateRow z t hdet).mpr h)
+
+/-- A single modulus, the determinant, tests whether a multiplier transports
+every common divisor of the samples to the target evaluation. -/
+theorem forall_dvd_dotProduct_iff_det (M : Matrix n n A) (z : n -> A) (t : A)
+    (hdet : IsLeftRegular M.det) :
+    (forall (q : A) (x : n -> A), (forall i, Dvd.dvd q (M.mulVec x i)) ->
+      Dvd.dvd q (t * dotProduct z x)) <->
+    (forall x : n -> A, (forall i, Dvd.dvd M.det (M.mulVec x i)) ->
+      Dvd.dvd M.det (t * dotProduct z x)) := by
+  constructor
+  next => exact fun h => h M.det
+  next =>
+    intro h
+    apply (M.forall_dvd_dotProduct_iff_dvd_updateRow z t hdet).mpr
+    exact dvd_updateRow_of_dvd_dotProduct_det M z t h
 
 end Matrix
 

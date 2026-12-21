@@ -1,6 +1,6 @@
 # Licensing scope
 
-The single repository-level licence for Legendre via joint divisor counts is the
+The repository-level licence for Hodge Tensor is the
 [Apache License 2.0](LICENSE), as recorded by `project.license` in
 `formalization.yaml`. Except where a file says otherwise, Apache-2.0 applies
 to the copyrightable interests that project contributors are authorized to
@@ -43,7 +43,7 @@ and a copy of this licensing information. It does not include checked-out
 dependency source trees under `.lake/packages`.
 
 The API-documentation archive is an aggregate: doc-gen4 emits pages for
-Legendre via joint divisor counts and transitive imports so declaration links work offline. CI
+the project and its transitive imports so declaration links work offline. CI
 therefore adds a `licensing/` directory containing this project notice, the
 root Apache-2.0 text, Lean toolchain notices, and top-level licence or notice
 files from every pinned package represented in the documentation. Nothing in
