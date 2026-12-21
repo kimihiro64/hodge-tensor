@@ -46,6 +46,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.Algebra.GradedCrossing` | `Mathlib/Algebra/GradedCrossing.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Group.PeriodicDifference` | `Mathlib/Algebra/Group/PeriodicDifference.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.ChainDetection` | `Mathlib/Algebra/Homology/ChainDetection.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.Algebra.Homology.ConormalLift` | `Mathlib/Algebra/Homology/ConormalLift.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.ExtRetraction` | `Mathlib/Algebra/Homology/ExtRetraction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.ExtensionLifting` | `Mathlib/Algebra/Homology/ExtensionLifting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Algebra.Homology.FirstOrderLift` | `Mathlib/Algebra/Homology/FirstOrderLift.lean` | project-verified | None |
