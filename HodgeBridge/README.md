@@ -18,6 +18,17 @@ lake -d HodgeBridge build
 - [CycleObserver](CycleObserver.lean) proves that it suffices to test
   rational linear functionals vanishing on the individual classes of
   codimension-p subvarieties. The equivalence is unconditional.
+- [SignedSlot](SignedSlot.lean) proves `hodge_iff_no_signedSlot`.
+  Fix any test subspace of the rational Hodge classes in one degree.
+  A failed cycle inclusion produces a functional on those Hodge classes
+  killing their intersection with the cycle span and taking value one
+  on a Hodge class. Lean
+  constructs insertion, evaluation and a sign on the direct sum of a
+  scalar line with the dual Hodge space. Either insertion lands in the
+  annihilator of the test subspace or evaluation kills that annihilator.
+  The two operations square to zero and anticommute with the sign.
+  This is a single slot. Identifying the dual with geometric classes
+  and proving the cycle and pairing identities on powers remain open.
 - [FiniteRecovery](FiniteRecovery.lean) proves an unconditional equivalence
   with finite matrix comparisons. For each rational Hodge class choose a
   fixed finite family of error directions. For every tolerance and dyadic

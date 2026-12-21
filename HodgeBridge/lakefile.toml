@@ -2,7 +2,7 @@ name = "HodgeBridge"
 version = "0.1.0"
 reservoir = false
 packagesDir = "../.lake/packages"
-defaultTargets = ["HodgeConjecture.Statement", "CycleObserver", "GeometricReduction", "FiniteRecovery", "SupportPairing", "SupportRestriction", "SupportNaturality", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization"]
+defaultTargets = ["HodgeConjecture.Statement", "CycleObserver", "SignedSlot", "GeometricReduction", "FiniteRecovery", "SupportPairing", "SupportRestriction", "SupportNaturality", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization"]
 
 [[require]]
 name = "LegendreTensor"
@@ -15,6 +15,9 @@ roots = ["HodgeConjecture"]
 
 [[lean_lib]]
 name = "CycleObserver"
+
+[[lean_lib]]
+name = "SignedSlot"
 
 [[lean_lib]]
 name = "GeometricReduction"
