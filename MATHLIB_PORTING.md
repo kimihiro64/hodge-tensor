@@ -236,6 +236,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WireFeasibility` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WireFeasibility.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.MeasureTheory.Integral.PrefixCount` | `Mathlib/MeasureTheory/Integral/PrefixCount.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.NumberTheory.NumberField.RankHeight` | `Mathlib/NumberTheory/NumberField/RankHeight.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.NumberTheory.NumberField.RankTransfer` | `Mathlib/NumberTheory/NumberField/RankTransfer.lean` | project-verified | None |
 
 Readiness should be one of: `extracting`, `project-verified`, `mathlib-ready`,
 `submitted`, or `upstreamed`. A module is `mathlib-ready` only after it has an

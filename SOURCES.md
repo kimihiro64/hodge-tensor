@@ -782,6 +782,63 @@ non-recovery, impossible since $h_n\ge1$. The abstract theorem
 growth and supply as inputs. The application to actual products,
 including the cycle operations, still needs formalization.
 
+## Testing the supply with Euler characteristics
+
+Here is a proposed uniform source of polynomial systems for the
+preceding test. Let $Z=X^{2b}$, $h=h_{2b}$. It would suffice to find
+two lists of vector bundles $E_i,F_j$ on $Z$ such that for some prime
+$\ell$ the integer matrix
+
+$$
+C_{ij}=\chi(Z,E_i\otimes F_j)
+$$
+
+has rank at least $3h/4$ modulo $\ell$. Indeed
+[Riemann–Roch](https://stacks.math.columbia.edu/tag/02UO) factors the
+matrix through the algebraic span by pairing the Chern characters
+with the Todd class. A nonzero modular minor stays nonzero over the
+rationals. Conversely, if rational Hodge holds universally, the
+[rational Chern character](https://stacks.math.columbia.edu/tag/0FEX)
+and invertibility of the Todd class give full rank on some lists.
+Take a prime avoiding a nonzero full minor.
+
+For a fixed projective embedding every bundle has a presentation by
+a matrix between sums of negative twists. Apply
+[global generation](https://stacks.math.columbia.edu/tag/01Q3) to the
+bundle and then to the kernel. Require constant rank everywhere.
+Impose the larger minors as zero and exclude the image of the locus
+where all the required minors vanish, using projectivity. On the
+resulting parameter spaces the cokernels are locally free. Euler
+characteristics are locally constant by
+[perfect pushforward and base change](https://stacks.math.columbia.edu/tag/0DHZ).
+For fixed presentation sizes, twists, ranks and prime, affine charts
+of the qualifying locus therefore give finite polynomial systems.
+There is no uniform bound here on which presentations to use.
+
+[RankTransfer](LegendreTensor/Mathlib/NumberTheory/NumberField/RankTransfer.lean)
+checks the rank comparison and a method for passing from local tests
+to a common zero. For each finite list of monomial multiples of the
+equations, form a matrix $A$ of selected coefficients. A linear
+functional after reduction must kill the columns and detect the
+constant polynomial. The same reduction must preserve the rank of
+$A$. Both the functional and the place may depend on the list. If
+these tests hold for every list, the
+[Nullstellensatz](https://stacks.math.columbia.edu/tag/00FV) gives a
+point over the chosen algebraically closed extension. The Lean proof
+needs no effective degree bound.
+
+The joint test permits several reductions. Suppose that whenever a
+maximal minor vanishes at all of them, its selected integer coordinate
+is divisible by a common integer $M$. Require a nonzero coordinate of
+absolute value below $M$ for every nonzero maximal minor. Then some
+reduction preserves rank. Over a number field, `prod_absNorm_rank_excess_le`
+also charges the excess of independent local readings to rank loss
+in $A$ alone, using the actual archimedean sizes.
+
+The vector bundle application is a geometric argument for review.
+Producing the necessary rank and compatible local tests for every
+variety remains open.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.

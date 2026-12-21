@@ -9,7 +9,7 @@ import LegendreTensor.Mathlib.LinearAlgebra.ResiduePresentation
 import LegendreTensor.Mathlib.LinearAlgebra.SkewObservation
 import LegendreTensor.Mathlib.LinearAlgebra.TensorInsertion
 import LegendreTensor.Mathlib.MeasureTheory.Integral.PrefixCount
-import LegendreTensor.Mathlib.NumberTheory.NumberField.RankHeight
+import LegendreTensor.Mathlib.NumberTheory.NumberField.RankTransfer
 
 /-!
 # Reusable mathematics
