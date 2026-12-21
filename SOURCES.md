@@ -1230,6 +1230,59 @@ before estimating. Group the auxiliary parameters together so
 only the logarithm of their count enters. This deduction and
 the existence of suitable families are outside the Lean proof.
 
+### Signed insertions and the restricted pairing
+
+[TensorPlacements](LegendreTensor/Mathlib/LinearAlgebra/TensorPlacements.lean)
+proves `TensorInsertion.signed_obstruction`. Its conclusion is
+about the rank $r$ of a pairing restricted to a subspace $A$ of
+a space of dimension $h$. It assumes the ambient pairing separates
+points. It allows the restricted pairing to have a radical.
+
+The hypotheses require two families of square-zero maps
+$D_i,Q_i$ on $n$ slots that anticommute across distinct slots.
+The operators $D_iQ_i+Q_iD_i$ must count occupied slots on
+the specified coordinates. The $D_i$ send $A$ into its orthogonal
+space. Either they preserve $A$, or the $Q_i$ also send $A$
+into its orthogonal space. With at most $w_n$ coordinates left
+when no slot is occupied, `signed_bound` proves
+
+$$
+2r\le h+w_n.
+$$
+
+The following bounds use the same $h$, $r$ and slot count.
+The combined theorem assumes $b>2$, even $n$, $h>0$ and the
+displayed dimension and growth hypotheses, where
+
+$$
+M_j=\sum_{i=0}^j\binom ji 2^i w_{j-i},\qquad
+h=M_n,\qquad M_{n+1}\le bh,\qquad
+w_{m+2}\le (b-2)^2 w_m\quad(m\text{ even}).
+$$
+
+| Condition | Conclusion of `signed_obstruction` |
+| --- | --- |
+| $n\ge 2b$ | $8r<5h$ |
+| $n\ge b$ | $4r<3h$ |
+| $n\ge2$ and $2n(n-1)>(b-2)^2$ | $4r<3h$ |
+
+The module also checks the independence of two pair placements
+in coordinates and a separate support bound. Under the layer
+hypotheses of `projected_supply`, a subspace of dimension at
+least $3h/4$ has image of dimension strictly greater than $h/28$
+modulo the first four support layers. This last conclusion does
+not follow from a $5h/8$ supply.
+
+**Open application.** The proposed use for Hodge is to construct
+the slot maps from a failure of the cycle-span statement, identify
+the restricted rank with the geometric pairing rank and prove
+the growth estimates for the actual Hodge spaces. The signed
+obstruction does not yet establish any of those steps or the
+existence of high-rank Euler families. See the earlier references
+on [cycle operations](https://stacks.math.columbia.edu/download/weil.pdf#page=16)
+and [semisimplicity](https://www.jmilne.org/math/xnotes/svh100.pdf#page=21)
+for the intended geometric inputs.
+
 The [root manifest](lake-manifest.json) and [bridge manifest](HodgeBridge/lake-manifest.json)
 record package revisions. See [Licensing](LICENSING.md) for terms governing
 code and third-party material.
