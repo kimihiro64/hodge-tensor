@@ -333,6 +333,22 @@ lake -d HodgeBridge build
   `hodge_iff_period_or_label_saving`. The open direction is to find
   exclusions for which every homology input permits a strict saving
   by at least one strategy.
+- [PeriodFrame](PeriodFrame.lean) chooses at most twice the degree
+  $2p$ Betti number of $X$ in homology samples from one complement.
+  The same samples work for all Hodge classes. A nonalgebraic class
+  gives a nonzero two-column minor on any spanning list.
+- [FrameArithmetic](FrameArithmetic.lean) takes tensor powers of the
+  two original columns and applies the rational inverse on the right.
+  A common denominator $D$ of that inverse costs $D^{mt}$ at length
+  $m$ for a surviving minor of size $t$.
+- [FrameCosts](FrameCosts.lean) proves `hodge_iff_frame_savings`.
+  For each variety and positive codimension, seek one admissible
+  support and finite spanning lists for the two projections and the
+  rational Hodge space. Test every Hodge generator against every
+  ordered pair of samples. A strict saving in the determinant
+  comparison is equivalent to a zero minor. The lists are finite
+  once the variety, degree and support are fixed. The theorem gives
+  no method yet for finding the required support from Hodge type.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

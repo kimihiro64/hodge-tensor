@@ -1566,6 +1566,52 @@ chosen before these representatives. The strategy, labels and costs
 may be chosen afterwards. An upper construction for all rational Hodge
 classes remains open.
 
+## Finite samples and arithmetic normalization
+
+[PeriodFrame](HodgeBridge/PeriodFrame.lean) uses the normalized
+observer in [PeriodPowers](HodgeBridge/PeriodPowers.lean) and the
+simultaneous lifts in [ProductDifference](HodgeBridge/ProductDifference.lean).
+On a fixed product complement, choose preimages of a basis for
+the joint projection image in the product of two copies of rational
+homology. Its dimension is at most twice the degree $2p$ Betti number.
+For a nonalgebraic class, both coordinate axes can be tested in that
+image. A dependence between the two period rows on the chosen list
+would extend to the image and vanish on both axes. Hence some two
+columns form an invertible matrix. The argument uses Mathlib's
+`Module.finBasis`, `LinearMap.rangeRestrict` and `Submodule.span_le`.
+
+[FrameArithmetic](HodgeBridge/FrameArithmetic.lean) builds the two
+by two inverse from its four rational coefficients, then uses
+`Fintype.prod_sum` to count the mixed words in every power. Let $T$
+be the period matrix of the two original samples at length $m$, $W$
+the tensor power of their inverse and $N=2^m$. If $D$ clears the
+four inverse entries, $D^m$ clears $W$.
+
+[ClearedReadout](LegendreTensor/Mathlib/LinearAlgebra/Matrix/ClearedReadout.lean)
+combines [`Matrix.exists_padded_minor`](LegendreTensor/Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean)
+with [`Matrix.modulus_pow_le_det`](LegendreTensor/Mathlib/LinearAlgebra/Matrix/RankDivisor.lean).
+For $TW=I$, take real matrices $A,G$ with $aA$ integral,
+$G$ divisible entrywise by $d$ and $\mathrm{rank}(A)\le R$.
+The parameters $a,d,D$ are independent positive integers. Write
+$\|(T-A-G)W\|_F^2\le e^2N$ with $0\le e<1$. The determinant estimate
+gives some integer $t$ with $(1-e^2)N\le t\le N$ and
+
+$$
+d^t 2^{N-t}\le (ad)^R D^{mt}(1+e)^N.
+$$
+
+Thus a strict reversal for every such $t$ excludes an invertible
+sample pair. [FrameCosts](HodgeBridge/FrameCosts.lean) also checks
+the singular case. The cofactor formula divided by a zero determinant
+returns the zero matrix under Lean's convention for division. The
+length-one comparison then has zero decoded error. This is a convention
+for the singular test, with no inverse identity claimed in that case.
+`frame_saving_iff` identifies the test exactly with vanishing of the
+minor. The passage from a Hodge spanning list to all classes uses
+`algebraic_from_frame`. Degree zero is inherited from the earlier
+product criterion. Constructing the support for general Hodge inputs
+remains open.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

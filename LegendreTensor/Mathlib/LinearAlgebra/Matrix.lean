@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LegendreTensor contributors
 -/
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace
+import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ClearedReadout
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RowLabels
 
