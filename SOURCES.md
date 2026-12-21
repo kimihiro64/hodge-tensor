@@ -93,6 +93,28 @@ On a smooth K3 surface the Bochner principle reduces the relevant
 holomorphic tensors to holonomy invariants. The passage from local
 quadratic terms to global cohomology still needs independent review.
 
+[Parabolic orbits](LegendreTensor/Mathlib/LinearAlgebra/ParabolicOrbit.lean)
+gives two tests for divisor classes. `simultaneous` chooses one iterate
+of an integral isometry for a finite collection of positive-degree
+pairings. `separation` gives a uniform bound for the remaining curves
+under the stated intersection inequality. These proofs are independent
+of the following geometric proposal.
+
+In the elliptic model of the K3 example, try twisting by the sum of
+the three disjoint outer components of the fibre of type IV*. The
+proposed construction uses translations in auxiliary elliptic pencils
+to increase intersections away from their shared components.
+Artebani, Sarti and Taki, [Example 8.1 and Theorem 8.4](https://sarti.pages.math.cnrs.fr/home/auto11jan.pdf#page=20),
+give a second elliptic model of the same surface. For the section
+translations and their heights see Schütt and Shioda, [*Elliptic
+Surfaces*, §§6–7 and 11, Table 4](https://arxiv.org/pdf/0907.0298).
+The [length-two test in Reider’s theorem](https://people.math.harvard.edu/~bullery/math252notes/Section%208_%20Reider%27s%20Theorem.pdf#page=1)
+is the proposed step from intersection numbers to separation of points
+and tangent vectors. The divisor construction and its application to
+generation on each surface fibre still require geometric review.
+Even fibrewise generation would leave the problem of choosing maps
+that vary algebraically along the curve.
+
 **Open question for contributors.** At which twists does the quotient
 extend off the curve’s graph and still detect all ten marked directions?
 The Lean results cover the algebraic tests. The geometric applications
