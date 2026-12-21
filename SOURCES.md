@@ -57,7 +57,7 @@ in its [review notes](CONTRIBUTING.md#recording-sources).
   in the [homological lemmas](LegendreTensor/Mathlib/Algebra/Homology).
   These Lean results concern abstract exact sequences.
 
-### Two tests for a family on a K3 power
+### Tests for a family on a K3 power
 
 [The quadratic relations module](LegendreTensor/Mathlib/Algebra/DoubleCover.lean)
 models a sum of ordered products in a quadratic algebra.
@@ -81,6 +81,17 @@ bundle along the product of a curve and the surface. The diagonal bundle
 comes from Theorem 4 and Proposition 6 of Pragacz, Srinivas and Pati above.
 [Relative Serre vanishing](https://stacks.math.columbia.edu/tag/02O1)
 limits the use of large twists in this construction.
+
+[Quadratic jets](LegendreTensor/Mathlib/LinearAlgebra/QuadraticJet.lean)
+separates the scalar and trace-free contributions of an endomorphism.
+`contract_symbol` and `contract_correction` give the local identities.
+`finrank_observed` subtracts the overlap with an existing image, and
+`contains_iff` tests whether the combined image contains a specified
+subspace. The proposed application uses Claudon, Graf, Guenancia and
+Naumann, [*Kähler spaces with zero first Chern class*, v2, Theorem 3.4](https://arxiv.org/pdf/2008.13008v2#page=10).
+On a smooth K3 surface the Bochner principle reduces the relevant
+holomorphic tensors to holonomy invariants. The passage from local
+quadratic terms to global cohomology still needs independent review.
 
 **Open question for contributors.** At which twists does the quotient
 extend off the curve’s graph and still detect all ten marked directions?

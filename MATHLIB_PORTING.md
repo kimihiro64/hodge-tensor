@@ -93,6 +93,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TwoErrorRank` | `Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.VandermondeRank` | `Mathlib/LinearAlgebra/Matrix/VandermondeRank.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PairedRecovery` | `Mathlib/LinearAlgebra/PairedRecovery.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.QuadraticJet` | `Mathlib/LinearAlgebra/QuadraticJet.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PolynomialTest.Characters` | `Mathlib/LinearAlgebra/PolynomialTest/Characters.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PolynomialTest.Exchange` | `Mathlib/LinearAlgebra/PolynomialTest/Exchange.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PolynomialTest.Rank` | `Mathlib/LinearAlgebra/PolynomialTest/Rank.lean` | project-verified | None |
