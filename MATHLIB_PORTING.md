@@ -93,6 +93,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples` | `Mathlib/LinearAlgebra/DistinctSamples.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicLabels` | `Mathlib/LinearAlgebra/DyadicLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.JointLift` | `Mathlib/LinearAlgebra/JointLift.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace` | `Mathlib/LinearAlgebra/Matrix/ChainTrace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FormalArc` | `Mathlib/LinearAlgebra/Matrix/FormalArc.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FrobeniusRank` | `Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.MixedRecovery` | `Mathlib/LinearAlgebra/Matrix/MixedRecovery.lean` | project-verified | None |
