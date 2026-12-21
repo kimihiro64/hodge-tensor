@@ -5,6 +5,7 @@ import LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders
 import LegendreTensor.Mathlib.LinearAlgebra
 import LegendreTensor.Mathlib.LinearAlgebra.AlternatingInterpolation
 import LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples
+import LegendreTensor.Mathlib.LinearAlgebra.LatticeRetraction
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix
 import LegendreTensor.Mathlib.LinearAlgebra.ResiduePresentation
 import LegendreTensor.Mathlib.LinearAlgebra.SignedTensor

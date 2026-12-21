@@ -349,6 +349,27 @@ lake -d HodgeBridge build
   comparison is equivalent to a zero minor. The lists are finite
   once the variety, degree and support are fixed. The theorem gives
   no method yet for finding the required support from Hodge type.
+- [PeriodLattice](PeriodLattice.lean) fixes the integer span of a rational
+  homology basis. A rational projection preserving this lattice gives
+  one rational cycle class realizing all period congruences permitted
+  by the observers that lift off every component.
+- [IntegralSamples](IntegralSamples.lean) uses at most twice the Betti
+  dimension in samples. Their projections generate the intersection of
+  the rational joint image with the pair lattice over the integers.
+  The lifts may be rational. Scaling a rational frame by a prime can
+  destroy this generating property.
+- [PrimeProjection](PrimeProjection.lean) proves `one_cycle_all_drops`.
+  Fix a class with integral periods. A prime divides every two-column
+  period minor on some admissible frame exactly when the class agrees
+  modulo that prime with a single chosen rational cycle class.
+  The exclusions can vary with the prime.
+- [PrimeProducts](PrimeProducts.lean) proves `hodge_iff_prime_products`
+  and `hodge_iff_dyadic_drop`. For a fixed basis, clear the input once
+  and seek unbounded products of distinct successful primes. With
+  control over **every** rational basis on which the class has integral
+  periods, it suffices to use the prime two. The proof constructs a
+  basis with a unit period from a hypothetical nonalgebraic class.
+  Neither criterion constructs the required exclusions from Hodge type.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

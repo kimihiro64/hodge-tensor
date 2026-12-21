@@ -1612,6 +1612,37 @@ minor. The passage from a Hodge spanning list to all classes uses
 product criterion. Constructing the support for general Hodge inputs
 remains open.
 
+## Integral samples and prime congruences
+
+The [lattice retraction](LegendreTensor/Mathlib/LinearAlgebra/LatticeRetraction.lean)
+uses the projective lifting and free module results in the pinned
+Mathlib modules `Algebra.Module.Projective` and `LinearAlgebra.FreeModule.PID`.
+The quotient image of the lattice is finitely generated and torsion free.
+Splitting over the integers avoids a prime-dependent denominator.
+
+[PeriodLattice](HodgeBridge/PeriodLattice.lean) and
+[IntegralSamples](HodgeBridge/IntegralSamples.lean) work with the integer
+span of a specified rational basis. No comparison with integral singular
+homology is assumed. [PrimeProjection](HodgeBridge/PrimeProjection.lean)
+uses `joint_observer` and `least_joint_image` from
+[ProductDifference](HodgeBridge/ProductDifference.lean). A persistent
+observer occurs on both coordinate axes. Divisibility of the determinant
+there gives divisibility of the square of its period. Primality then
+gives divisibility of the period itself.
+
+[PrimeProducts](HodgeBridge/PrimeProducts.lean) uses the prime and
+coprimality lemmas from Mathlib and the unit observer from
+[PeriodPowers](HodgeBridge/PeriodPowers.lean). For an integral-period
+input, write $M$ for the product of distinct primes detected on potentially
+different exclusions. On one fixed frame every minor is divisible by
+$M^2$. For a nonalgebraic input, clearing an observer of period one
+gives a positive integer $D$ with $M$ dividing $D$. The witness $D$
+depends on that observer. It gives no a priori search bound in terms
+of the variety. The single-prime formulation instead quantifies over
+lattices. The missing implication starts from the
+[pinned filtration](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L906-L920)
+and must construct the rank drop on actual product complements.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
