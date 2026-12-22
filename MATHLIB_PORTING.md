@@ -106,11 +106,13 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.DeterminantDescent` | `Mathlib/LinearAlgebra/DeterminantDescent.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples` | `Mathlib/LinearAlgebra/DistinctSamples.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DyadicLabels` | `Mathlib/LinearAlgebra/DyadicLabels.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.EvaluationCapacity` | `Mathlib/LinearAlgebra/EvaluationCapacity.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.JointLift` | `Mathlib/LinearAlgebra/JointLift.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.LatticeRetraction` | `Mathlib/LinearAlgebra/LatticeRetraction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix` | `Mathlib/LinearAlgebra/Matrix.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.Agreement` | `Mathlib/LinearAlgebra/Matrix/Agreement.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.BlockClosure` | `Mathlib/LinearAlgebra/Matrix/BlockClosure.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.BoundarySlots` | `Mathlib/LinearAlgebra/Matrix/BoundarySlots.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.CellSplitting` | `Mathlib/LinearAlgebra/Matrix/CellSplitting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.CompatibleBlocks` | `Mathlib/LinearAlgebra/Matrix/CompatibleBlocks.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace` | `Mathlib/LinearAlgebra/Matrix/ChainTrace.lean` | project-verified | None |
@@ -150,6 +152,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.PairedRecovery` | `Mathlib/LinearAlgebra/PairedRecovery.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ParabolicOrbit` | `Mathlib/LinearAlgebra/ParabolicOrbit.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PencilBounds` | `Mathlib/LinearAlgebra/PencilBounds.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.ProductGrowth` | `Mathlib/LinearAlgebra/ProductGrowth.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.QuadraticJet` | `Mathlib/LinearAlgebra/QuadraticJet.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ResiduePresentation` | `Mathlib/LinearAlgebra/ResiduePresentation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.SkewObservation` | `Mathlib/LinearAlgebra/SkewObservation.lean` | project-verified | None |
@@ -169,6 +172,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ArithmeticMargin` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ArithmeticMargin.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.AxisStretch` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/AxisStretch.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.BaseChange` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/BaseChange.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.BoundaryPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/BoundaryPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyPrices.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyRestriction` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyRestriction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyWeight` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyWeight.lean` | project-verified | None |

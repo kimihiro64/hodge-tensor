@@ -2140,6 +2140,37 @@ The same template recovers all residues for that pair in closure.
 The [comparison](HodgeBridge/README.md#distance-to-the-hodge-implication)
 accounts for the full register dimension and surviving weight.
 
+## Actual loss under simultaneous multiplication
+
+[ProductGrowth](LegendreTensor/Mathlib/LinearAlgebra/ProductGrowth.lean)
+uses a subspace version of the intersection step in Mathlib's
+[finite-set Plünnecke–Petridis proof](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Additive/PluenneckeRuzsa.lean#L119).
+The independent Lean argument uses dimensions of sums and intersections
+and injectivity of multiplication by a nonzero element. Products of
+subspaces use the pinned [algebra operations](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Algebra/Operations.lean)
+and [finite generation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/RingTheory/Finiteness/Subalgebra.lean)
+APIs.
+
+[EvaluationCapacity](LegendreTensor/Mathlib/LinearAlgebra/EvaluationCapacity.lean)
+counts $N$ letter and alphabet pairs. If $(8N+1)$ times the common
+multiplication loss is less than the register dimension $d$, the space
+spanned by products of $4N$ generators has dimension at most $2d$.
+For each marked word, a product of $N$ factors vanishes at every
+other word. When there are at least two words, multiplying all these
+separators by the product of two different ones gives a second family.
+The two families together are independent. This uses the absence of
+zero divisors. Zero and one word are handled separately.
+
+[BoundarySlots](LegendreTensor/Mathlib/LinearAlgebra/Matrix/BoundarySlots.lean)
+uses the summed allowance to select a copy for each input.
+[BoundaryPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/BoundaryPrice.lean)
+checks $N=8t(8q+1)^2$ and $8N+1<t^{10}$ for $q\le16t$ and $t\ge8$.
+[BoundaryPeriods](HodgeBridge/BoundaryPeriods.lean) applies the result
+to the same response words as the exact period comparison. The
+[gap calculation](HodgeBridge/README.md#distance-to-the-hodge-implication)
+records the full surviving weight. The hypothesis of evaluation at one
+point for all letters in a retained copy is essential to this argument.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

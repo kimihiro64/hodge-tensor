@@ -568,6 +568,11 @@ lake -d HodgeBridge build
   dimension of that template makes the construction more expensive
   than direct agreement. A finite alphabet bound also rules out a
   saving by mixing univariate charts with the same degree accounting.
+- [BoundaryPeriods](BoundaryPeriods.lean) allows mixtures of arbitrary
+  finite register spaces in commutative complex integral domains.
+  Even the actual common multiplication loss forces the full charge
+  when each retained copy evaluates the entire word and discarded
+  copies pay their dimension.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -611,10 +616,10 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [59827a3](https://github.com/kimihiro64/hodge-tensor/commit/59827a3046f23601195d4daeda8b7f82aedaf802),
-the best exhibited cost is **unchanged**. The new construction reaches
-the scalar target in a limit and has no exact filtered readout on its
-starting block. Its weight is strictly worse. The full gap remains
+Compared with [770ac88](https://github.com/kimihiro64/hodge-tensor/commit/770ac88db6dae0dd39008e5a4759266bf4d223d2),
+the best exhibited cost is **unchanged**. The new result rules out
+a saving from charging just the dimensions lost under simultaneous
+multiplication in a commutative integral domain. The full gap remains
 **unmeasured** for arbitrary geometric limits.
 
 For a counterexample the period comparison fixes a prime
@@ -633,31 +638,34 @@ $$
 | --- | --- | --- |
 | Best exhibited weight | $2^M$ | $2^M$ |
 | Excess in the exponent of the best exhibited $s^{28}$ | $27M$ bits | $27M$ bits |
-| One template reaching all residues with no exact filtered readout | Unmeasured | $s=(t^{10}2^t)^C$ |
-| Weight for a mixture of univariate polynomial charts with total degree at most $r$ | Unmeasured | At least $2^M$ for $t\ge2$ |
+| Mixtures of univariate charts with total degree at most $r$ | At least $2^M$ for $t\ge2$ | Same |
+| Mixtures of spaces with common multiplication loss at most $r$ and whole-word evaluations | Unmeasured | At least $2^M$ for $t\ge8$ |
 | General geometric construction passing all three tests | Missing | Missing |
 | Spectral placement without additional hypotheses | Missing | Missing |
 
-For the moving grid take $t\ge2$, $r=2^t$ and $m=t^{10}r$.
-The first inequality is an equality. The full controller bound
-passes for $t\ge2^{36}$, a sufficient threshold. The support
-excess in bits, measured by $\log_2(s^{28})-M$, is
+[BoundaryPeriods](BoundaryPeriods.lean) uses the same response family
+and both filtered representatives as [CurvePeriods](CurvePeriods.lean).
+For each type, let $V$ be a finite-dimensional register in a commutative
+complex integral domain. Let $A$ span the unit and all the letter functions.
+Charge the codimension in $V$ of the largest subspace $U$ satisfying
+$UA\subseteq V$. Each retained copy must evaluate every letter of its
+input word at one common point. A discarded copy costs its dimension.
+
+[BoundaryPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/BoundaryPrice.lean)
+proves the following bound under the memory and loss constraints alone
+for $t\ge8$, including repeated copies.
 
 $$
-28C(t+10\log_2 t)-M > 27M.
+s\ge 2^M,\qquad s^{28}\ge 2^{27M}\cdot 2^M.
 $$
 
-[CurvePrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/CurvePrice.lean)
-shows that every successful support restriction for this single
-type still pays $m^C$. The bound for mixtures allows the total
-degree budget to be distributed arbitrarily among the copies.
-It requires every copy in the chosen sum to interpolate the whole
-word at a common parameter for its letters. It does not cover
-arbitrary limits or imply a lower bound on their actual error from
-the interpolation degrees.
+This excludes savings in this model even if the letter functions
+depend on many variables. It does not cover arbitrary simultaneous
+matrix limits or partial evaluations. The earlier moving grid still
+pays $(t^{10}2^t)^C>2^M$ for $t\ge2$. Its controller bound passes
+for $t\ge2^{36}$.
 
 [RetainedPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/RetainedPrice.lean)
-still gives the direct optimum $2^M$ at $r<m$ without a spectral
-hypothesis. The remaining geometric target is
-[dyadic drop](PrimeProducts.lean) for every basis with integral
-input periods.
+gives the direct optimum $2^M$ at $r<m$ without a spectral hypothesis.
+The remaining geometric target is [dyadic drop](PrimeProducts.lean)
+for every basis with integral input periods.

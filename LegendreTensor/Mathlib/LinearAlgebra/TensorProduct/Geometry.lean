@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LegendreTensor contributors
 -/
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ArithmeticMargin
-import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CurvePrice
+import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.BoundaryPrice
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutCorrection
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangePrice
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangeTradeoff
