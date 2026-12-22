@@ -544,6 +544,14 @@ lake -d HodgeBridge build
   packing parameter and still applies when this sufficient memory
   test fails. A spectral realization and the geometric construction
   of small operator lists remain open.
+- [PeriodSupport](PeriodSupport.lean) keeps only tuples of local types
+  permitted by one common message. A type must occur in an allowed
+  decomposition of dimension $m$ at its cell. Each tuple contributes
+  the product of its dimensions once, including when several messages
+  permit it. If $s$ is this sum and $e$ the excluded weight, then
+  $s+e=D^C$. At the same placement and rank thresholds as above,
+  $s^{28}>2^M$ and hence $D^{56}>2^t$. The improvement in the
+  charged weight is exactly $e$, which can be zero.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

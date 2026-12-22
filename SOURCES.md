@@ -2035,6 +2035,33 @@ At $h=8$ the full bound gives $2^t<D^{56}$ for $M\ge21840$.
 period coefficients. The comparison retains the local approximation
 and spectral inputs.
 
+## Simultaneous selections in the exchange
+
+This refinement uses the project's direct sums and exchange comparison.
+[CompatibleBlocks](LegendreTensor/Mathlib/LinearAlgebra/Matrix/CompatibleBlocks.lean)
+keeps the selection and memory dimension from each split. For a cell $c$
+and message $y$, let $L_c(y)$ consist of types occurring in at least one
+permitted list of total dimension $m$ at that cell. For the cell set $U$,
+the paid weight is
+
+$$
+s=\sum_{b\in\bigcup_y\prod_{c\in U}L_c(y)}\prod_{c\in U}d_{b(c)}.
+$$
+
+The sum runs over a union, so a shared tuple is billed once. The
+action still uses every copy in each split. A list allowed by the
+selection need not occur in a successful approximation, so the union
+can still overestimate what the matrices require.
+
+[SupportPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/SupportPrice.lean)
+replaces $D^C$ by $s$ in $P_h$ and keeps $R$ unchanged. The weight of
+the complementary set of tuples adds to $s$ to give exactly $D^C$.
+For $M\ge21840$ with the same placement, $R\le0$ forces $s^{28}>2^M$.
+[PeriodSupport](HodgeBridge/PeriodSupport.lean) applies the result
+before the selection is discarded, using the same coefficients as the
+period test. Constructing an approximation below this threshold from
+geometric data and supplying the spectral input remain open.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

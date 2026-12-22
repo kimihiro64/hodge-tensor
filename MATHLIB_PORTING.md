@@ -112,6 +112,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.Agreement` | `Mathlib/LinearAlgebra/Matrix/Agreement.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.BlockClosure` | `Mathlib/LinearAlgebra/Matrix/BlockClosure.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.CellSplitting` | `Mathlib/LinearAlgebra/Matrix/CellSplitting.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.CompatibleBlocks` | `Mathlib/LinearAlgebra/Matrix/CompatibleBlocks.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace` | `Mathlib/LinearAlgebra/Matrix/ChainTrace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ClearedReadout` | `Mathlib/LinearAlgebra/Matrix/ClearedReadout.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.DisjointClosure` | `Mathlib/LinearAlgebra/Matrix/DisjointClosure.lean` | project-verified | None |
@@ -265,6 +266,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.StarGrid` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/StarGrid.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.StarGridEndpoints` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/StarGridEndpoints.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.StarTensor` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/StarTensor.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SupportPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SupportPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SweepAssembly` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SweepAssembly.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SweepCenters` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SweepCenters.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SweepCircuit` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SweepCircuit.lean` | project-verified | None |
