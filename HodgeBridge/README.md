@@ -485,6 +485,19 @@ lake -d HodgeBridge build
   The term bound is polynomial in $k$ with the entire format fixed.
   The price of these wires and the geometric construction of small
   local templates remain open.
+- [PeriodSpectrum](PeriodSpectrum.lean) removes the polynomial
+  interpolation factor at fixed format. Choose one monotone spectral
+  point and let $\delta$ be its nonnegative scale. Let $\Delta$ be
+  the sum of the two crossed message distances minus the sum of
+  the two straight message distances at this point. Write $V$ for
+  the spectral value of straight transport, including memory.
+  Under the local test, whenever $D>0$ and
+  $tq^2\Delta>\delta+\delta\log_2 D$, an actual packed computation
+  or its rank correction has value strictly above $DV$. In particular,
+  $tq^2\Delta\ge 4$ and $\delta\le 3$ force a value above $5V/4$.
+  The memory edge cancels in the excess. It remains in $V$ and in
+  the rank budget. The required placement, matching upper bounds
+  and a geometric source of small templates are still open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

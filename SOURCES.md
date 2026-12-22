@@ -1901,6 +1901,28 @@ count in the manuscript. It works for all fields and all powers.
 the complex numbers, retaining the conditional local test. The
 argument does not assume a spectral functional on the rectangle.
 
+## Spectral cost of the exchange
+
+[PowerPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/PowerPrice.lean)
+applies the fixed-format interpolation idea of
+[Lemma 2.21 in the Tate divisors manuscript, pp. 15-16](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=15).
+The weights on summands act locally at one site. A common spectral
+upper bound on actual points passes to the target by taking powers,
+without assuming continuity.
+
+[ExchangePrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangePrice.lean)
+reads the matrix on four sites. The masks fix only unused coordinates.
+The exchange itself supplies the three equalities. The two message
+distances change between straight and crossed transport, while the
+memory distance stays fixed. The relative test uses a single point
+for both summands, the baseline and the target. The finite factor of
+five fourths follows from the strict inequality $(5/4)^3<2$.
+[PeriodSpectrum](HodgeBridge/PeriodSpectrum.lean) specializes the test
+to the period comparison. The four-bit excess in the proof of
+[Lemma 2.12, pp. 16-17](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=16)
+motivates the threshold. We have not established the required joint
+distances or the two upper bounds on that rectangle.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

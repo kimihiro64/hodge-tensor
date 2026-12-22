@@ -179,6 +179,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.EndpointSplit` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/EndpointSplit.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ErrorBudget` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ErrorBudget.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ErrorOrder` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ErrorOrder.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangePrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangePrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExtensionTest` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExtensionTest.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExteriorCharge` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExteriorCharge.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExteriorDegree` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExteriorDegree.lean` | project-verified | None |
@@ -227,6 +228,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PointExistence` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PointExistence.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PointLifting` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PointLifting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PointTargets` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PointTargets.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PowerPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PowerPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ProgressionGrid` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ProgressionGrid.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ReaderPacking` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ReaderPacking.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ReaderPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ReaderPrices.lean` | project-verified | None |

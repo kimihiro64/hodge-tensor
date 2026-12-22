@@ -5,6 +5,7 @@ Authors: LegendreTensor contributors
 -/
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ArithmeticMargin
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutCorrection
+import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangePrice
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.FiniteConstructions
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ModularProduct
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.NetworkRate
