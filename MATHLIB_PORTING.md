@@ -126,6 +126,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.JointTemplates` | `Mathlib/LinearAlgebra/Matrix/JointTemplates.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.LayerBlocks` | `Mathlib/LinearAlgebra/Matrix/LayerBlocks.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.MixedRecovery` | `Mathlib/LinearAlgebra/Matrix/MixedRecovery.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.MovingGrid` | `Mathlib/LinearAlgebra/Matrix/MovingGrid.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.OrbitColumns` | `Mathlib/LinearAlgebra/Matrix/OrbitColumns.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.PackedBlocks` | `Mathlib/LinearAlgebra/Matrix/PackedBlocks.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ParameterPrecision` | `Mathlib/LinearAlgebra/Matrix/ParameterPrecision.lean` | project-verified | None |
@@ -173,6 +174,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyWeight` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyWeight.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CorrectionCost` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CorrectionCost.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CostFrontier` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CostFrontier.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CurvePrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CurvePrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutCorrection` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutCorrection.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutInterpolation` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutInterpolation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutMaximum` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutMaximum.lean` | project-verified | None |

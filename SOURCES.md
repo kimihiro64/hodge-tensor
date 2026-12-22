@@ -2113,6 +2113,33 @@ filtration under complex scalars supplies representatives in both
 coordinates. The [gap comparison](HodgeBridge/README.md#distance-to-the-hodge-implication)
 keeps arbitrary limits separate from direct approximations.
 
+## Moving a grid on the filtered line
+
+[MovingGrid](LegendreTensor/Mathlib/LinearAlgebra/Matrix/MovingGrid.lean)
+uses polynomial evaluation and interpolation from the pinned
+[Mathlib Lagrange module](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Lagrange.lean).
+At a nonzero parameter the evaluation nodes remain distinct.
+Multiplication by any response polynomial of degree at most $r$
+preserves the interpolation identity on inputs of degree below
+$m-r$. This gives one subspace for every letter. A polynomial test
+vanishing off zero also vanishes at the collision. Adding the nodal
+polynomial preserves all target values and changes the constant
+frequency at every reference node, excluding a common quotient.
+
+[CurvePrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/CurvePrice.lean)
+uses the actual alphabet of at most $8q+1$ values per letter.
+A nonconstant coordinate of degree at most $h$ takes these values
+at at most $(8q+1)h$ parameters. A constant tuple supplies at most
+one word. The degree bound summed over all copies forces a permitted
+type with enough dimensions to distinguish the inputs assigned to it.
+The point cells then give the same weight floor as direct agreement.
+
+[CurvePeriods](HodgeBridge/CurvePeriods.lean) uses a complex linear
+functional on the pair of filtered images for each positive divisor.
+The same template recovers all residues for that pair in closure.
+The [comparison](HodgeBridge/README.md#distance-to-the-hodge-implication)
+accounts for the full register dimension and surviving weight.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

@@ -562,6 +562,12 @@ lake -d HodgeBridge build
   respects every response exists precisely when a permitted block
   has a nonzero common left eigenvector for that response.
   Clearing the denominator preserves this condition.
+- [CurvePeriods](CurvePeriods.lean) constructs a single polynomial
+  template in joint closure for all the responses. It loses every
+  exact filtered readout, even after clearing denominators. The
+  dimension of that template makes the construction more expensive
+  than direct agreement. A finite alphabet bound also rules out a
+  saving by mixing univariate charts with the same degree accounting.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -605,16 +611,17 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [41a4013](https://github.com/kimihiro64/hodge-tensor/commit/41a4013f03d960e618e656d4b6efecd04a9c4cbe),
-the full gap remains **unmeasured**. The best exhibited weight
-is unchanged. The obstruction now covers all direct approximations
-with a nonzero space of simultaneous agreement.
+Compared with [59827a3](https://github.com/kimihiro64/hodge-tensor/commit/59827a3046f23601195d4daeda8b7f82aedaf802),
+the best exhibited cost is **unchanged**. The new construction reaches
+the scalar target in a limit and has no exact filtered readout on its
+starting block. Its weight is strictly worse. The full gap remains
+**unmeasured** for arbitrary geometric limits.
 
-For the period family forced by a counterexample, take $t>0$, the
-chosen prime $8t<q\le16t$, $M=tq^2$ and $C=q^2+8tq$. A sufficient
-contradiction requires a spectral placement at $M\ge21840$ and a
-single representation of memory $m>0$, common error codimension
-allowance $r$ and compatible weight $s$ satisfying
+For a counterexample the period comparison fixes a prime
+$8t<q\le16t$. Set $M=tq^2$ and $C=q^2+8tq$. At $M\ge21840$ the
+sufficient test requires a spectral placement and one simultaneous
+representation with memory $m>0$, common error allowance $r$ and
+compatible weight $s$ satisfying
 
 $$
 t^{10}r\le m,\qquad
@@ -624,30 +631,33 @@ $$
 
 | Quantity | Parent | This revision |
 | --- | --- | --- |
-| Sufficient support threshold | $s^{28}\le2^M$ | Unchanged |
-| Optimal weight for zero error in closure | $2^M$ | $2^M$ |
-| Optimal weight for direct approximations with $0<r<m$ | Unmeasured | $2^M$ |
-| Excess in the exponent of the exhibited $s^{28}$ | $27M$ bits | $27M$ bits |
-| Weight attainable from Hodge type in a genuine positive-error limit below the threshold | Unknown | Unknown |
+| Best exhibited weight | $2^M$ | $2^M$ |
+| Excess in the exponent of the best exhibited $s^{28}$ | $27M$ bits | $27M$ bits |
+| One template reaching all residues with no exact filtered readout | Unmeasured | $s=(t^{10}2^t)^C$ |
+| Weight for a mixture of univariate polynomial charts with total degree at most $r$ | Unmeasured | At least $2^M$ for $t\ge2$ |
+| General geometric construction passing all three tests | Missing | Missing |
 | Spectral placement without additional hypotheses | Missing | Missing |
 
+For the moving grid take $t\ge2$, $r=2^t$ and $m=t^{10}r$.
+The first inequality is an equality. The full controller bound
+passes for $t\ge2^{36}$, a sufficient threshold. The support
+excess in bits, measured by $\log_2(s^{28})-M$, is
+
+$$
+28C(t+10\log_2 t)-M > 27M.
+$$
+
+[CurvePrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/CurvePrice.lean)
+shows that every successful support restriction for this single
+type still pays $m^C$. The bound for mixtures allows the total
+degree budget to be distributed arbitrarily among the copies.
+It requires every copy in the chosen sum to interpolate the whole
+word at a common parameter for its letters. It does not cover
+arbitrary limits or imply a lower bound on their actual error from
+the interpolation degrees.
+
 [RetainedPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/RetainedPrice.lean)
-proves the exact direct cost. Repeating the unit blocks works at
-every $r<m$. In particular $m=t^{10}$ and $r=1$ meet the first
-two tests for $t\ge2^{23}$. This sufficient depth comes from the
-existing memory bound. The construction uses no error and still
-misses the support test by the full $27M$ bits.
-
-[FilteredSlots](FilteredSlots.lean) also applies to approximations
-in Zariski closure. Let $g$ be the number of residues for which
-some permitted sum has a linear readout into both filtered images
-that intertwines all the responses and recovers a nonzero multiple
-of the specified pair. Then $s\ge g^{q^2}$, so a saving requires
-$g^{28}\le2^t$. The count is unchanged by clearing any positive
-denominator. The existence of such readouts is tested on the allowed
-sums, independently of the approximating matrices.
-
-The remaining step is to construct a sufficiently cheap limiting
-family from the geometry, with the same rank budget. The unconditional
-geometric target remains [dyadic drop](PrimeProducts.lean) for every
-basis on which the input periods are integral.
+still gives the direct optimum $2^M$ at $r<m$ without a spectral
+hypothesis. The remaining geometric target is
+[dyadic drop](PrimeProducts.lean) for every basis with integral
+input periods.
