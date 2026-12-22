@@ -2,7 +2,7 @@ name = "HodgeBridge"
 version = "0.1.0"
 reservoir = false
 packagesDir = "../.lake/packages"
-defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement", "SplitPeriods", "SharedPeriods", "PeriodTemplates", "PeriodDimension", "PlanePeriods", "PlaneOperators", "PeriodExchange", "PeriodBlocks"]
+defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement", "SplitPeriods", "SharedPeriods", "PeriodTemplates", "PeriodDimension", "PlanePeriods", "PlaneOperators", "PeriodExchange", "PeriodBlocks", "PeriodWires"]
 
 [[require]]
 name = "LegendreTensor"
@@ -169,3 +169,6 @@ name = "PeriodExchange"
 
 [[lean_lib]]
 name = "PeriodBlocks"
+
+[[lean_lib]]
+name = "PeriodWires"

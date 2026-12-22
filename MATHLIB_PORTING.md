@@ -141,6 +141,8 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TraceWords` | `Mathlib/LinearAlgebra/Matrix/TraceWords.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TwoErrorRank` | `Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.VandermondeRank` | `Mathlib/LinearAlgebra/Matrix/VandermondeRank.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.WireExchange` | `Mathlib/LinearAlgebra/Matrix/WireExchange.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.WirePass` | `Mathlib/LinearAlgebra/Matrix/WirePass.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PairedRecovery` | `Mathlib/LinearAlgebra/PairedRecovery.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ParabolicOrbit` | `Mathlib/LinearAlgebra/ParabolicOrbit.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.PencilBounds` | `Mathlib/LinearAlgebra/PencilBounds.lean` | project-verified | None |

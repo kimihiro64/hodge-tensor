@@ -13,6 +13,7 @@ import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RowLabels
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.TemplateDimension
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.TemplatePacking
+import LegendreTensor.Mathlib.LinearAlgebra.Matrix.WireExchange
 
 /-!
 # Matrix estimates and rank tests

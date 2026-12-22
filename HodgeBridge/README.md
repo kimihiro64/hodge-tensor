@@ -473,6 +473,18 @@ lake -d HodgeBridge build
   unchanged. The output rank allowance is still $294912/t^6$.
   Proving a spectral obstruction to this implementation and obtaining
   the relevant operators from geometry remain open.
+- [PeriodWires](PeriodWires.lean) gives an exact expansion of each
+  tensor power of exchange under the same local approximation.
+  Put $b=(2^t)^{q^2}$ and $n=ab$, so the exchange matrix has $n^2$
+  entries. For every $k$, at most $(k+1)^{n^2}$ terms suffice.
+  Each term is a scalar times the $k$-th tensor power of one actual
+  computation with its correction. The same terms and coefficients
+  work for all entries. Each computation uses one table three times,
+  with local changes of basis. The correction factors through an
+  index of dimension $d$ with $t^{10}d\le 294912t^4 n$.
+  The term bound is polynomial in $k$ with the entire format fixed.
+  The price of these wires and the geometric construction of small
+  local templates remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

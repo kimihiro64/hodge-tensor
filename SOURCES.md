@@ -1880,6 +1880,27 @@ chooses the row count before polynomial closure.
 period responses. A small list realizing those responses and a
 spectral lower bound for the corrected exchange remain open.
 
+## Exchange wires and powers
+
+The closure argument in [Lemma 2.21 of the Tate divisors manuscript, pp. 15-16](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=15)
+uses interpolation of powers at fixed external dimensions.
+[WirePass](LegendreTensor/Mathlib/LinearAlgebra/Matrix/WirePass.lean)
+expands our packed operation over one straight row index and two
+short indices. It checks both Fourier transforms, the final sign,
+the crossed target and a separate factorization of the correction
+through its rank, as in the networks of Figure 2.3.
+
+[WireExchange](LegendreTensor/Mathlib/LinearAlgebra/Matrix/WireExchange.lean)
+uses all coordinate monomials with each exponent from zero through
+the power. A separating linear form would be a polynomial vanishing
+on the permitted points and nonzero at the target. A basis chosen
+from the permitted evaluations supplies the common coefficients.
+This box of exponents gives a larger polynomial than the homogeneous
+count in the manuscript. It works for all fields and all powers.
+[PeriodWires](HodgeBridge/PeriodWires.lean) applies the result over
+the complex numbers, retaining the conditional local test. The
+argument does not assume a spectral functional on the rectangle.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
