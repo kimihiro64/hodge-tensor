@@ -386,6 +386,15 @@ lake -d HodgeBridge build
   gives a comparison with value one on a match and zero otherwise.
   Computing the full table by a sum of separated products costs exactly
   $2^t$ terms. A less costly geometric construction remains open.
+- [PeriodAgreement](PeriodAgreement.lean) compares the same labels at
+  every positive depth $t$. Replacing exact equality by a score of one
+  on matches and less than one half on mismatches reduces the separated
+  scalar width from $2^t$ to at most $16t$. This is a strict improvement
+  for $t$ at least seven. The score is also the rank fraction of a
+  diagonal matrix of size $t$. Raising the scores to the power $2t$
+  leaves total false score at most $2^{-t}$ per row, but the powered
+  scalar table has rank $2^t$ again. The code acts on full labels.
+  Its existence gives no geometric bound on access to their digits.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

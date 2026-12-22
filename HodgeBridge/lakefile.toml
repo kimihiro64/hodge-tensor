@@ -2,7 +2,7 @@ name = "HodgeBridge"
 version = "0.1.0"
 reservoir = false
 packagesDir = "../.lake/packages"
-defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters"]
+defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement"]
 
 [[require]]
 name = "LegendreTensor"
@@ -142,3 +142,6 @@ name = "FilteredReadings"
 
 [[lean_lib]]
 name = "PeriodCharacters"
+
+[[lean_lib]]
+name = "PeriodAgreement"

@@ -1676,6 +1676,27 @@ rank of the identity. This only addresses exact scalar factorizations.
 It gives no lower bound for the cost of an approximate procedure on
 auxiliary vector spaces.
 
+## A constant gap with small scalar width
+
+[Agreement](LegendreTensor/Mathlib/LinearAlgebra/Matrix/Agreement.lean)
+uses a finite packing argument. For a word of length $t$ on sixteen
+symbols, at most $8^t$ words agree with it on at least half the positions.
+There are at most $2^t$ choices for the positions of disagreement, with at
+most $4^t$ fillings for any eligible set of positions. Until $2^t$ words
+have been selected, another word remains. This is an existence argument
+with no bound on the cost of finding or evaluating the encoding.
+
+Each position and symbol gives one separated product of indicators.
+Their sum divided by $t$ is the agreement fraction.
+[PeriodAgreement](HodgeBridge/PeriodAgreement.lean) uses that score
+for the cycle congruences on the same labels as the exact test.
+The entrywise power bound makes the resulting table strictly diagonally
+dominant. Mathlib's `det_ne_zero_of_sum_row_lt_diag` in
+`Mathlib.LinearAlgebra.Matrix.Gershgorin` gives full rank again.
+The scalar approximation and the diagonal rank test do not supply the
+simultaneous local operator approximations in Definition 2.3 of the
+[Tate manuscript](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=8).
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
