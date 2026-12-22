@@ -709,6 +709,13 @@ lake -d HodgeBridge build
 - [SphereCut](SphereCut.lean) rules out Zariski lifts of a surviving
   unit. [SphereCost](SphereCost.lean) builds the support and applies
   the rank bound under the weaker approximation condition.
+- [ScalarCollar](ScalarCollar.lean) and [CircleClamp](CircleClamp.lean)
+  move the overlap while retaining its other coordinates.
+- [StratumCut](StratumCut.lean) cuts a stratum by one scalar level.
+  [PhaseSection](PhaseSection.lean) and [PhaseMargin](PhaseMargin.lean)
+  construct the equation by convex separation.
+- [CircleDescent](CircleDescent.lean) proves the strict rank drop and
+  identifies the convex obstruction for a surviving unit.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -752,11 +759,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [62af629](https://github.com/kimihiro64/hodge-tensor/commit/62af6291e822e02cd3480fb98e02e8456a7c7166),
-the approximation test now runs on one normal sphere. Separation
-from zero still holds over the whole overlap. The one-rank gain
-extends to the tube geometry described below. Existence of those
-tubes on the remaining pairs is open.
+Compared with [8614630](https://github.com/kimihiro64/hodge-tensor/commit/8614630a898eab1f9e3bba21973d5d7a9608cdf9),
+one scalar equation now gives a strict rank drop on an open
+under the marked circle and convex separation hypotheses below.
+This applies at every stalled support depth, including zero.
+The geometric and separation hypotheses remain open.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1513,6 +1520,91 @@ is still required and the scalar comes from $Z$ outside $D$.
 The old supply implies this one by **tubeFor.sphere**. Neither
 supply is known for arbitrary surviving pairs.
 
+### One equation on the current stratum
+
+[CircleDescent](CircleDescent.lean) targets the first codimension
+where the support has stopped improving. Let $0\le k<p$ and
+let $Z$ be the closure of a point of codimension $k$. On the
+complement of a closed set $A$ the class $v$ is supported on $Z$.
+Write $I(A)$ for the image of $H_{2p}(X\setminus A,\mathbb Q)$ in
+ambient homology. Suppose $v$ reads $1$ on some element of $I(A)$.
+
+**Geometric input.** Take two analytic opens $U,V$ whose union
+contains $X\setminus A$, such that $v$ vanishes on the images of
+both patches. On $V$ take continuous functions $t$ complex valued
+and $w$ real valued. Mark the points with $w=0$, all of which must
+lie on $Z$. For $r>0$, the marked points in $U$ must have $|t|>r$.
+The motion $m(y,b)$, defined on $V\times\mathbb C$ with values in
+$V$, must satisfy
+
+- $m(y,t(y))=y$.
+- At a marked point $y$, the point $m(y,b)$ remains marked and
+  has coordinate $b$.
+- The point $m(y,b)$ lies in $U$ whenever $w(y)\ne 0$ or $|b|>r$.
+
+This formulation retains the other coordinates in the motion.
+It does not project the degree $2p-1$ homology onto a circle.
+
+**Choosing a regular equation.** On a Zariski open containing $V$,
+take finitely many regular sections $s_i$. Form the following set of
+vectors, using every marked circle at once.
+
+$$
+S=\left\{\overline{t(y)}\,(s_i(y))_i
+  \;\middle|\; y\in V,\ w(y)=0,\ |t(y)|=r\right\}.
+$$
+
+If zero lies outside the closed real convex hull of $S$,
+[PhaseSection](PhaseSection.lean) separates it and realizes the
+separator as a single regular section $f=\sum_i c_i s_i$.
+There is a common $d>0$ with $\Re(f\overline t)>d$ on the marked
+circles. [PhaseMargin](PhaseMargin.lean) constructs
+
+$$
+q(y)=\frac{d}{1+|f(y)|^2}f(y).
+$$
+
+This continuous rescaling keeps exactly the zeros of $f$ and
+gives $|q-t|<r$ on the marked circles. No bound on the size of
+$f$ elsewhere is used. The algebraic equation is $f=0$.
+
+**The actual cut.** Let $D$ be the Zariski closure in $X$ of the
+marked zeros in $V$. [StratumCut](StratumCut.lean) proves
+$D\subseteq Z$ and $\mathrm{codim}(D)\ge k+1$. If the generic point
+of $Z$ belonged to $D$, the equation would vanish on the boundary
+of every marked disk, contradicting the strict comparison.
+
+[CircleClamp](CircleClamp.lean) clamps the coordinate to the disk
+before evaluating $q$. For marked points of the overlap, the
+clamped argument is on the boundary, where the comparison holds.
+[ScalarCollar](ScalarCollar.lean) uses the motion to construct an
+endomorphism of the overlap homotopic to its identity that extends
+across $V\setminus D$. Off the marked set, $|w|$ keeps the
+denominator positive even when the complex coordinate vanishes.
+Every matched boundary from outside $A\cup D$ therefore dies.
+The resulting support and rank comparison are
+
+$$
+v\ \text{is supported on }A\cup D,\qquad
+\dim I(A\cup D)+1\le\dim I(A).
+$$
+
+When $k+1=p$, **circle_drop** also recovers a component of $D$
+with nonzero period on the original observer. The scalar correction
+has zero residual rank and margin $\log 2$. For $k+1<p$ the strict
+drop is on the image of the open. It is not a numerical reduction
+of the missing Hodge rank $g$. No coefficient height or bound on
+the number of sections has been proved.
+
+**What is missing.** For a unit that survives all exclusions of
+codimension at least $k+1$, **stable_collision** proves that zero
+belongs to the closed real convex hull for every such choice of
+patches, motion and sections. To contradict this, **hodge_of_circles**
+still needs the filtered Hodge data to produce patches, a motion and
+a family excluding zero. This includes the generic case $k=0$.
+The criterion quantifies over all marked points, even for a finite
+section family.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -1976,6 +2068,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [SphereTest](SphereTest.lean) | `sphereFit`, `sphereFit.of_slack`, `sphereFit.tube`, `sphereFit.gap`, `sphere_detects` | `3eefd7543a3ceddd529553753516a76d1d77d28657a1f580b7e6514eba687c31` |
 | [SphereCut](SphereCut.lean) | `sphere_excludes`, `tube_excludes`, `excluded_component`, `sphere_charges` | `6691ca727194c4b1ef2680723abb083aaf0c3dd81a94937430af8c41217d3c01` |
 | [SphereCost](SphereCost.lean) | `sphere_support`, `sphere_rank_drop`, `sphereFor`, `tubeFor.sphere`, `sphereFor.saving`, `hodge_of_spheres` | `9b2f50ce7e4abf1cc370a7a4c6be08723cc19342d23a9b271a9c2aefbbb4fc16` |
+| [ScalarCollar](ScalarCollar.lean) | `diskCollar`, `collar_extension` | `c8d3d13467310ae36a6b243504022ef04addc567e7b0bdabe1c5e1899adec19e` |
+| [CircleClamp](CircleClamp.lean) | `circleFit`, `circle_zero` | `fcb86aed9ac45152f8cc6388e2286e22419bd3c2a6823d93db100005adcec589` |
+| [StratumCut](StratumCut.lean) | `markedCut`, `markedZero`, `marked_proper`, `marked_depth`, `marked_vanish` | `79e58233b352519b9a1db09af1b33b923dec565d37a759ec41c28485f9fe688d` |
+| [PhaseSection](PhaseSection.lean) | `phaseSamples`, `common_phase` | `325b0d29b92146cc0cd24b4cd0c5460680411ef7ba1473077e95f4ef8fcc4a77` |
+| [PhaseMargin](PhaseMargin.lean) | `phase_equation` | `f12c8e61778f77cb6a55bd9694a89ea9c772a9139a544d2b71ffd3d699277768` |
+| [CircleDescent](CircleDescent.lean) | `circleSystem`, `circle_support`, `circle_drop`, `stable_collision`, `hodge_of_circles` | `4ba0fd6cc9c435f740364482e6dfb133de2f9c9b744f897a8455bda2a480c7b1` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

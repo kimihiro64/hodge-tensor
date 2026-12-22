@@ -2359,6 +2359,25 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## One scalar cut on a stratum
+
+[ScalarCollar](HodgeBridge/ScalarCollar.lean) and
+[CircleClamp](HodgeBridge/CircleClamp.lean) apply the extension test in
+[LevelTests](HodgeBridge/LevelTests.lean) on the original overlap.
+[StratumCut](HodgeBridge/StratumCut.lean) uses Zariski closure and
+the dimension argument of [CleanBoundary](HodgeBridge/CleanBoundary.lean).
+[PhaseSection](HodgeBridge/PhaseSection.lean) uses Mathlib's
+[complex geometric Hahn–Banach separation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/LocallyConvex/Separation.lean)
+and the section evaluation argument of
+[CoordinateProbe](HodgeBridge/CoordinateProbe.lean).
+[PhaseMargin](HodgeBridge/PhaseMargin.lean) uses
+[complex squared norms](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Norm.lean).
+[CircleDescent](HodgeBridge/CircleDescent.lean) applies
+[ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean) and
+[OpenRefinement](HodgeBridge/OpenRefinement.lean).
+The marked disk motion, selection of the scalar and application to
+the rank of the open were developed in this project.
+
 ## Testing one normal sphere
 
 [TubeSlice](HodgeBridge/TubeSlice.lean) uses the joint projection
