@@ -753,6 +753,22 @@ lake -d HodgeBridge build
   rational observer represented at every scale.
 - [CarrierDescent](CarrierDescent.lean) derives all these obstructions
   from a hypothetical failure of the pinned Hodge conjecture.
+- [JointLocalization](JointLocalization.lean) fixes an observer
+  across simultaneous shrinkings and algebraic deletions.
+- [LocalExcision](LocalExcision.lean) retains a smaller overlap
+  cycle with a prescribed ambient lift.
+- [PoleReadings](PoleReadings.lean) finds opposite cycles that
+  defeat every decoder of a finite family of local measurements.
+- [SectionLinks](SectionLinks.lean) checks this hypothesis for
+  regular tuples avoiding finitely many values on the overlap.
+- [TransitionClass](TransitionClass.lean) constructs a rational
+  cohomology class on the overlap and tests its restrictions.
+- [TransitionCut](TransitionCut.lean) turns local transition data
+  into an algebraic cut and a strict drop on the open.
+- [JointObstruction](JointObstruction.lean) derives the joint
+  obstruction on one observer from failure of the full conjecture.
+- [LinkRecovery](LinkRecovery.lean) prices recovery on arbitrary
+  collections under finite control of the output at zero.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -796,12 +812,12 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [9439890](https://github.com/kimihiro64/hodge-tensor/commit/94398907851d1444ea55f80ae4d1e159ebb6a966),
-a hypothetical failure now yields a relatively closed exception
-in the analytic topology with empty relative interior, one point of full local
-evaluation rank and a fixed rational observer at all scales.
-Local equations covering the exception give a strict rank drop
-on the open. Their existence on arbitrary Hodge inputs remains open.
+Compared with [07fbd7e](https://github.com/kimihiro64/hodge-tensor/commit/07fbd7eb24da62867c9afc83b9e0cb5da90578b1),
+one normalized observer now survives shrinking and algebraic
+deletion simultaneously. Excision gives an exact unit error
+threshold for recovering the transition from regular section
+measurements on overlap homology. A local cohomology splitting
+suffices to construct a deeper support. Its existence remains open.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1848,6 +1864,85 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### Excision with the observer fixed before the measurements
+
+[JointObstruction](JointObstruction.lean) strengthens the failure
+implication at the common point $x$. One normalized observer $b$
+with period one lies in the ambient image from
+
+$$
+U\cup\bigl(N\setminus(A\cup D)\bigr)
+$$
+
+for every neighborhood $N$ of $x$ and every Zariski closed $D$
+missing the generic point of $Z$. The quiet open $U$ stays intact.
+The representative may vary. [JointLocalization](JointLocalization.lean)
+minimizes the image dimension over both choices at once. This works
+even when $x$ lies in $A$ or $D$.
+
+**The measured object.** Take a contractible analytic neighborhood
+$V$ of $x$, which can be chosen arbitrarily small.
+[TransitionClass](TransitionClass.lean) constructs a rational
+cohomology class on $V\cap U$ in degree $2p-1$. Its functional $T$
+reads the period of each matched class on $V\cup U$.
+[LocalExcision](LocalExcision.lean) retains a boundary on a smaller
+overlap inside $V$. That boundary dies in the two smaller patches
+separately. Its image $w$ on the original overlap still lifts to $b$.
+
+**A simultaneous collision.** Suppose each measurement takes its
+value at zero on boundaries dying in both patches after a suitable
+shrinking and algebraic deletion. Each measurement may use different
+choices. [PoleReadings](PoleReadings.lean) intersects the finitely
+many neighborhoods and combines the deletions before excising.
+Thus every finite family $F_i$ has one common $w$ satisfying
+
+$$
+T(w)=1,\qquad T(-w)=-1,\qquad F_i(rw)=F_i(0)
+\quad(r\in\mathbb Q).
+$$
+
+Every decoder, including a nonlinear one, therefore has absolute
+error at least one on one of the two signs. The zero output attains
+one on both signs.
+
+**Regular sections.** [SectionLinks](SectionLinks.lean) applies
+this test to the maps on rational homology induced by regular tuples
+on $V$ with values on $V\cap U$ avoiding a finite set $K$.
+The tuple dimension is arbitrary. There is no positive distance
+requirement. Thinness gives a point of $Z$ in the overlap. For each
+omitted value, one coordinate differs at that point. Its scalar level
+lies in a closed set missing the generic point of $Z$. Removing
+the finite union lets the tuple extend as a map avoiding $K$.
+
+[LinkRecovery](LinkRecovery.lean) allows an arbitrary collection of
+these section measurements. Suppose for every $\epsilon>0$ agreement
+with the zero boundary on some finite list forces the decoder output
+to be within $\epsilon$ of its output on the zero boundary. Then
+for every $\rho<1$ there is a pair $w,-w$ on which the error
+exceeds $\rho$ on at least one sign. The list and the pair may depend
+on the precision. This includes decoders with an exact finite
+certificate on the zero input.
+
+**A positive support construction.** [TransitionCut](TransitionCut.lean)
+proves that if the transition on a smaller overlap splits as a sum
+of restrictions from the two patches, the period vanishes on their
+union. To get a global cut, it suffices at every point to obtain
+such a splitting after a shrinking and a generic-point-preserving
+deletion, or a finite recovery with error strictly below one on
+both signs as specified in **linkFit**. This constructs a closed
+$D'\subseteq Z$ of codimension at least $k+1$ with
+
+$$
+v|_{X\setminus(A\cup D')}=0,\qquad
+\dim I(A\cup D')+1\le\dim I(A).
+$$
+
+At the last step the support contains a component with nonzero
+period on the original unit. The missing input is a construction
+from the filtered representatives. The collision concerns induced
+homology maps. It leaves open transfers using additional information
+and does not equate a period to a sum of point evaluations.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -2335,6 +2430,14 @@ arithmetic benchmarks use the same files as the parent revision.
 | [CarrierPowers](CarrierPowers.lean) | `power_price`, `momentCost`, `inverse_price` | `3a675a7b63554656bb048cedef862da261ed031b8444b7ac63bb704d2884d7ba` |
 | [CarrierObserver](CarrierObserver.lean) | `nearImage`, `fixed_observer` | `431740f248e4e276fbe4c73ee947aa9e7649e02370e7f92aec9de417e9f0ae9e` |
 | [CarrierDescent](CarrierDescent.lean) | `carrierPrices`, `carrier_prices`, `localizedObserver`, `obstruction_at_point`, `forcedCarrier`, `carrier_of_failed_class`, `hodge_failure_at_point` | `c762da956b14efb19298ce5e3ee3a64e6a90b9648f2be89040b8d550e730a410` |
+| [JointLocalization](JointLocalization.lean) | `genericPatch`, `genericPatch.neighborhood`, `genericPatch.inter`, `genericPatch.hit`, `jointLift`, `observer_after_deletions` | `dd9b147ce6cd8bcb9e4aec7d42f00ddf23222d39eaa59109d6c4a560225d65f9` |
+| [LocalExcision](LocalExcision.lean) | `linkLift`, `transition_exists`, `read_link`, `excise_link` | `67c8ab2751a02f899425e0e6bfeafa16fd0b6337c50529037f03abf4c977f392` |
+| [PoleReadings](PoleReadings.lean) | `blindAfter`, `common_invisible`, `link_collision` | `35bdab0234cf099d4c78dd24c2548e429db98d119582791b8eb9003fb6d6066c` |
+| [SectionLinks](SectionLinks.lean) | `sectionLink`, `section_link_blind` | `2cb3c88eaa0420747e15e72de49a0517df3d2bcbad520ef22c028dfd381b43fd` |
+| [TransitionClass](TransitionClass.lean) | `linkClass`, `linkDual`, `linkRestrict`, `link_pairing`, `readsTransition`, `transition_class`, `splitOnPatch`, `split_kills_link`, `quiet_of_split` | `95608b1567dd7eaba8fb535c4b0ccb1b8e9105af1d63210e64b921c73fe8ebbd` |
+| [TransitionCut](TransitionCut.lean) | `linkFit`, `linkRepair`, `full_no_split`, `full_no_repair`, `support_from_local_transitions` | `85985ad6f627981cf3b9503016d642660ae9ce15aac44e831fb7e71e52e53f22` |
+| [JointObstruction](JointObstruction.lean) | `linkTests`, `link_tests_at`, `coversByTransitions`, `forcedLinks`, `links_of_failed_class`, `hodge_failure_on_links` | `50b3c778358ca58d655e309cadedceddc00d5fda19258c5ca92f063039e308e3` |
+| [LinkRecovery](LinkRecovery.lean) | `finiteControl`, `recoveryFloor`, `recovery_floor`, `control_of_certificate`, `sectionFloor`, `section_floor`, `hodge_recovery_obstruction` | `6d628cdb5ccec11da07400253ddcffdea1189ccbfbec93d43ec8c34c5dd94c28` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

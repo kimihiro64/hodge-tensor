@@ -2359,6 +2359,32 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Excision and simultaneous link measurements
+
+[JointLocalization](HodgeBridge/JointLocalization.lean) adapts the
+minimum rank argument of [CarrierObserver](HodgeBridge/CarrierObserver.lean).
+The excision proof retains the smaller cycle from
+[LevelTests](HodgeBridge/LevelTests.lean), with
+[RelativeCut](HodgeBridge/RelativeCut.lean) and
+[OverlapBoundary](HodgeBridge/OverlapBoundary.lean) supplying projection
+and naturality. For the topology of the exception and comparison with
+the earlier tests we used [ThinCarrier](HodgeBridge/ThinCarrier.lean),
+[LocalMeasurements](HodgeBridge/LocalMeasurements.lean) and
+[MeasuredSupport](HodgeBridge/MeasuredSupport.lean).
+
+The section test uses the level sets of
+[CoordinateProbe](HodgeBridge/CoordinateProbe.lean) and the punctured
+target of [ExteriorTests](HodgeBridge/ExteriorTests.lean).
+For the cohomology comparison we followed
+[LocalReadings](HodgeBridge/LocalReadings.lean) and the pinned singular
+cohomology duality interface. The application uses
+[CarrierCut](HodgeBridge/CarrierCut.lean),
+[ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean) and the filtered
+and intermediate-degree reductions of
+[CarrierDescent](HodgeBridge/CarrierDescent.lean).
+The decoder estimates are proved directly using the triangle
+inequality and the real part of a complex number.
+
 ## Localizing a hypothetical failure
 
 The argument from [QuietCarrier](HodgeBridge/QuietCarrier.lean) to
