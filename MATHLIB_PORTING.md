@@ -134,6 +134,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankDivisor` | `Mathlib/LinearAlgebra/Matrix/RankDivisor.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankProduct` | `Mathlib/LinearAlgebra/Matrix/RankProduct.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector` | `Mathlib/LinearAlgebra/Matrix/RankSelector.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ResponseSlots` | `Mathlib/LinearAlgebra/Matrix/ResponseSlots.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RowLabels` | `Mathlib/LinearAlgebra/Matrix/RowLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.SignedTrace` | `Mathlib/LinearAlgebra/Matrix/SignedTrace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TemplateDimension` | `Mathlib/LinearAlgebra/Matrix/TemplateDimension.lean` | project-verified | None |
@@ -251,6 +252,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Regrouping` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Regrouping.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.RestrictedSpectrum` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/RestrictedSpectrum.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Restriction` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Restriction.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.RetainedPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/RetainedPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SegmentPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SegmentPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SelectedPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SelectedPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Semiring` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Semiring.lean` | project-verified | None |

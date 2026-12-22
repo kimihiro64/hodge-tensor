@@ -2086,6 +2086,33 @@ injectivity for the specific coefficients in the exchange. The
 [gap comparison](HodgeBridge/README.md#distance-to-the-hodge-implication)
 records the missing geometric upper bound separately from this optimum.
 
+## Filtered representatives and agreement at positive error
+
+[ResponseSlots](LegendreTensor/Mathlib/LinearAlgebra/Matrix/ResponseSlots.lean)
+uses products of affine operators to separate distinct joint eigenvectors.
+It counts independent directions inside a permitted type. A direct
+approximation with common error codimension strictly below memory has
+at least one such direction per input. The argument applies separately
+to the dual operators for a quotient readout.
+
+[RetainedPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/RetainedPrice.lean)
+counts messages using these directions at the negated point cells.
+The line cells need only a single permitted coordinate each. This gives
+a lower bound on the same weighted union used by the joint cost test.
+Repeating one unit type per residue attains the direct lower bound.
+
+[FilteredSlots](HodgeBridge/FilteredSlots.lean) uses the pinned
+[definition of the Hodge filtration](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean).
+The proof splits the rational coefficient map on constant sheaves
+using a rational-linear retraction and then applies the complex
+comparison equivalence. The retraction is only additive on coefficients.
+For a nonzero output pair, a separating functional detects one copy
+in the direct sum. Conversely, a nonzero left eigenvector gives a
+readout by multiplying the pair by its value. Stability of the Hodge
+filtration under complex scalars supplies representatives in both
+coordinates. The [gap comparison](HodgeBridge/README.md#distance-to-the-hodge-implication)
+keeps arbitrary limits separate from direct approximations.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

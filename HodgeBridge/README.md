@@ -556,6 +556,12 @@ lake -d HodgeBridge build
   compatible weight at zero error and minimizes the joint weight
   over valid support choices at fixed memory and error. The minimizer
   keeps all responses simultaneously in Zariski closure.
+- [FilteredSlots](FilteredSlots.lean) retains the two actual filtered
+  representatives of every divided class in the period comparison.
+  A linear map from a permitted sum that recovers the pair and
+  respects every response exists precisely when a permitted block
+  has a nonzero common left eigenvector for that response.
+  Clearing the denominator preserves this condition.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -599,14 +605,16 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [fc9dcb0](https://github.com/kimihiro64/hodge-tensor/commit/fc9dcb07bd08a3a797c8653d1fa742831fdf64bd),
-the full gap remains **unmeasured**. This change rules out zero
-error for the support threshold. It closes no geometric hypothesis.
+Compared with [41a4013](https://github.com/kimihiro64/hodge-tensor/commit/41a4013f03d960e618e656d4b6efecd04a9c4cbe),
+the full gap remains **unmeasured**. The best exhibited weight
+is unchanged. The obstruction now covers all direct approximations
+with a nonzero space of simultaneous agreement.
 
-For the period family forced by a counterexample, fix a positive
-depth $t$, the chosen prime $8t<q\le16t$, $M=tq^2$, and $C=q^2+8tq$.
-One sufficient contradiction at $M\ge21840$ needs a spectral
-placement and one simultaneous representation satisfying
+For the period family forced by a counterexample, take $t>0$, the
+chosen prime $8t<q\le16t$, $M=tq^2$ and $C=q^2+8tq$. A sufficient
+contradiction requires a spectral placement at $M\ge21840$ and a
+single representation of memory $m>0$, common error codimension
+allowance $r$ and compatible weight $s$ satisfying
 
 $$
 t^{10}r\le m,\qquad
@@ -614,25 +622,32 @@ t^{10}r\le m,\qquad
 s^{28}\le 2^M.
 $$
 
-Here $m>0$ is memory, $r$ is the common error codimension allowance,
-and $s$ is the sum of dimensions over compatible tuples.
-[SelectedPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/SelectedPrice.lean)
-proves the following comparison on that same family.
-
 | Quantity | Parent | This revision |
 | --- | --- | --- |
 | Sufficient support threshold | $s^{28}\le2^M$ | Unchanged |
-| Optimal weight at $r=0$ | Unmeasured | $s=2^M$ |
-| Excess in the exponent of $s^{28}$ at $r=0$ | Unmeasured | $27M$ bits |
-| Construction from Hodge type meeting all three inequalities | Missing | Missing |
+| Optimal weight for zero error in closure | $2^M$ | $2^M$ |
+| Optimal weight for direct approximations with $0<r<m$ | Unmeasured | $2^M$ |
+| Excess in the exponent of the exhibited $s^{28}$ | $27M$ bits | $27M$ bits |
+| Weight attainable from Hodge type in a genuine positive-error limit below the threshold | Unknown | Unknown |
 | Spectral placement without additional hypotheses | Missing | Missing |
 
-One block of dimension one per residue attains this optimum with
-$m=1$. Its rank bill passes at every $t\ge1024$. At every positive
-$t$, a successful saving would require $r\ge1$ and $m\ge t^{10}$,
-even before the spectral comparison. The exact benchmark applies
-to the scalar responses for any class with this test. The filtration
-representatives in [FilteredReadings](FilteredReadings.lean)
-supply no proved upper bound below that benchmark at positive error.
-The geometric goal remains [the dyadic drop](PrimeProducts.lean)
-for every integral period basis.
+[RetainedPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/RetainedPrice.lean)
+proves the exact direct cost. Repeating the unit blocks works at
+every $r<m$. In particular $m=t^{10}$ and $r=1$ meet the first
+two tests for $t\ge2^{23}$. This sufficient depth comes from the
+existing memory bound. The construction uses no error and still
+misses the support test by the full $27M$ bits.
+
+[FilteredSlots](FilteredSlots.lean) also applies to approximations
+in Zariski closure. Let $g$ be the number of residues for which
+some permitted sum has a linear readout into both filtered images
+that intertwines all the responses and recovers a nonzero multiple
+of the specified pair. Then $s\ge g^{q^2}$, so a saving requires
+$g^{28}\le2^t$. The count is unchanged by clearing any positive
+denominator. The existence of such readouts is tested on the allowed
+sums, independently of the approximating matrices.
+
+The remaining step is to construct a sufficiently cheap limiting
+family from the geometry, with the same rank budget. The unconditional
+geometric target remains [dyadic drop](PrimeProducts.lean) for every
+basis on which the input periods are integral.
