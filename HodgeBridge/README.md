@@ -704,6 +704,11 @@ lake -d HodgeBridge build
   the overlap to choose one level before any observer.
 - [TubeCost](TubeCost.lean) constructs the support, prices the component
   and compares the resulting class with the remaining Hodge rank.
+- [TubeSlice](TubeSlice.lean) and [SphereTest](SphereTest.lean)
+  move a matched boundary to one normal sphere and test shifts there.
+- [SphereCut](SphereCut.lean) rules out Zariski lifts of a surviving
+  unit. [SphereCost](SphereCost.lean) builds the support and applies
+  the rank bound under the weaker approximation condition.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -747,10 +752,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [111825f](https://github.com/kimihiro64/hodge-tensor/commit/111825f97e84ca2457a22cec8d9a7874d0d6e3f3),
-the new construction gives one algebraic level for a whole
-transition on a tube. Under the stronger support and unit
-hypotheses below, it improves the surviving rank bound by one.
+Compared with [62af629](https://github.com/kimihiro64/hodge-tensor/commit/62af6291e822e02cd3480fb98e02e8456a7c7166),
+the approximation test now runs on one normal sphere. Separation
+from zero still holds over the whole overlap. The one-rank gain
+extends to the tube geometry described below. Existence of those
+tubes on the remaining pairs is open.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1444,6 +1450,69 @@ one, and the approximation above. The tube and sections may depend
 on the pair. Their existence for arbitrary pairs remains open.
 This criterion uses all strata, including the generic one.
 
+### Testing one normal sphere
+
+[TubeSlice](TubeSlice.lean) moves a matched boundary in degree
+$2p-1$ onto the image of **one** prescribed sphere over **one**
+base point. In the notation above, write $j$ for the continuous
+left inverse on the exterior product. Choose $c\in B$ and $R>r$.
+The map sending an overlap point $y$ to
+
+$$
+j\big(c,Rt(y)/\|t(y)\|\big)
+$$
+
+fixes the matched boundary in homology. The proof first keeps
+the base coordinate and moves radially to radius $R$. Changing
+the base point preserves the normal projection. Both base
+readings vanish, so joint injectivity proves equality. The proof
+needs no contraction of $B$.
+
+[SphereTest](SphereTest.lean) compares $q$ with $t$ only on that
+image. The two requirements on the analytic approximation are
+
+$$
+\begin{aligned}
+\|q(y)\|&\ge\epsilon>0 &&(y\in U\cap V),\\
+\|q(y)-t(y)\|+\epsilon&\le\|t(y)\|
+   &&(y=j(c,z),\;\|z\|=R).
+\end{aligned}
+$$
+
+Thus only separation from zero is required elsewhere on the
+overlap. In **sphereFit.of_slack** the old estimate implies both
+inequalities by the triangle inequality. For each coordinate of
+$q$, its level sets on $V$ must be restrictions of Zariski closed
+sets. Regular sections still suffice. A single shift of norm less
+than $\epsilon$ gives a proper level $Z$ for all nonzero
+transition readings in **sphere_charges**.
+
+**Which lifts can still exist?** Let $x$ survive both earlier
+tests and have period $1$ on an ambient class $v$ vanishing on
+the two patches separately. [SphereCut](SphereCut.lean) proves
+that **no** Zariski open inside $U\cup V$ can carry $x$. Such a
+lift would give an exterior measurement at zero, contradicting
+survival. This includes the previous whole-overlap criterion.
+
+Take any algebraic closed $D$ with $X\setminus D\subseteq U\cup V$.
+If its codimension is at least $p$, **excluded_component** finds
+a codimension-$p$ component inside $D$ that reads nonzero on $x$.
+In particular codimension at least $p+1$ is impossible for such a
+unit. In [SphereCost](SphereCost.lean) the support $D\cup Z$
+carries the entire class. When $v$ is Hodge, **sphere_rank_drop**
+gives $g+1\le\mathrm{rank}(\mathrm{silentPeriods})$. This needs
+neither a product trivialization of $V$ nor a lift of $x$ on the
+union. The reciprocal period costs one scalar and leaves rank
+zero with margin $\log 2$. There is no degree or height estimate.
+
+**Remaining construction.** For $0<p<\dim X$, **hodge_of_spheres**
+requires such analytic patches, vanishing restrictions, normal
+coordinates and a tuple for each surviving unit. If $D$ has
+codimension between $1$ and $p-1$, a lift to the analytic union
+is still required and the scalar comes from $Z$ outside $D$.
+The old supply implies this one by **tubeFor.sphere**. Neither
+supply is known for arbitrary surviving pairs.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -1903,6 +1972,10 @@ arithmetic benchmarks use the same files as the parent revision.
 | [TubeBoundary](TubeBoundary.lean) | `outerRegion`, `normalTube`, `tube_gap`, `tube_boundary` | `f42426d520b1f94c10e82931d288dbf5f0814c8481ed2c13c7143bf8c0b5fe6b` |
 | [TubeTransition](TubeTransition.lean) | `transitionOnly`, `transitionOnly.zero`, `product_tube`, `normalSlack`, `tube_level` | `c854479f838db6f272bcbdc31f465ebb1002649f0a05d79df6cfba89f9225d2d` |
 | [TubeCost](TubeCost.lean) | `tube_charges`, `product_support`, `silent_rank_drop`, `product_rank_drop`, `tubeFor`, `tubeFor.saving`, `hodge_of_tubes` | `aee17c9e35faff862dea31e18f31667015341b17324246757a8e16133f9c447f` |
+| [TubeSlice](TubeSlice.lean) | `one_fiber`, `spherePoint`, `spherePoint_norm`, `move_to_sphere` | `4ec677633bdd41fb65bc1c283c6b681c0375759e5cd8bc2f4e6e706523b92209` |
+| [SphereTest](SphereTest.lean) | `sphereFit`, `sphereFit.of_slack`, `sphereFit.tube`, `sphereFit.gap`, `sphere_detects` | `3eefd7543a3ceddd529553753516a76d1d77d28657a1f580b7e6514eba687c31` |
+| [SphereCut](SphereCut.lean) | `sphere_excludes`, `tube_excludes`, `excluded_component`, `sphere_charges` | `6691ca727194c4b1ef2680723abb083aaf0c3dd81a94937430af8c41217d3c01` |
+| [SphereCost](SphereCost.lean) | `sphere_support`, `sphere_rank_drop`, `sphereFor`, `tubeFor.sphere`, `sphereFor.saving`, `hodge_of_spheres` | `9b2f50ce7e4abf1cc370a7a4c6be08723cc19342d23a9b271a9c2aefbbb4fc16` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

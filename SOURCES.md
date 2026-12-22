@@ -2359,6 +2359,21 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Testing one normal sphere
+
+[TubeSlice](HodgeBridge/TubeSlice.lean) uses the joint projection
+lemma in [RoundLink](HodgeBridge/RoundLink.lean) and the exterior
+retraction in [TubeBoundary](HodgeBridge/TubeBoundary.lean).
+[SphereTest](HodgeBridge/SphereTest.lean) applies
+[link stability](HodgeBridge/LinkBoundary.lean) on the returned
+sphere. [SphereCut](HodgeBridge/SphereCut.lean) and
+[SphereCost](HodgeBridge/SphereCost.lean) use the definitions in
+[MeasuredSupport](HodgeBridge/MeasuredSupport.lean), the level
+selection in [ProperLevels](HodgeBridge/ProperLevels.lean) and
+the rank argument in [TubeCost](HodgeBridge/TubeCost.lean).
+The one-sphere comparison and the exclusion of Zariski lifts
+were developed here with the pinned dependencies below.
+
 ## Normal measurements on a product neighborhood
 
 [CutRetraction](HodgeBridge/CutRetraction.lean) and

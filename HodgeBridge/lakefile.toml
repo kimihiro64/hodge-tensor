@@ -2,7 +2,7 @@ name = "HodgeBridge"
 version = "0.1.0"
 reservoir = false
 packagesDir = "../.lake/packages"
-defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement", "SplitPeriods", "SharedPeriods", "PeriodTemplates", "PeriodDimension", "PlanePeriods", "PlaneOperators", "PeriodExchange", "PeriodBlocks", "PeriodWires", "PeriodSpectrum", "PeriodCorrection", "PeriodWidth", "PeriodRectangle", "PeriodTradeoff", "PeriodSupport", "PeriodSelection", "FilteredSlots", "CurvePeriods", "BoundaryPeriods", "OpenRefinement", "LocalReadings", "CoherentPeriods", "ConiveauStep", "CleanBoundary", "ConiveauPeriods", "RelativeCut", "LocalPurity", "NeighborhoodPeriods", "FiniteCarrier", "OverlapBoundary", "FiniteOverlapPeriods", "ConstrainedOverlap", "PointChains", "PointPeriods", "RationalFiltration", "PeriodDetector", "DetectorPeriods", "AnalyticSequence", "LowerForms", "DelignePeriods", "DeligneFrame", "ReducedPeriods", "TransitionFibers", "TransitionSelection", "TransitionSaving", "ChartSupport", "TopChart", "TopCycles", "TopPush", "OpenFiber", "OpenPush", "OpenKernel", "MovingLevels", "LinkBoundary", "LinkSupport", "ExteriorTests", "LevelTests", "MeasuredSupport", "CoordinateProbe", "ProbeTransition", "DenseOverlap", "AnalyticMovement", "AnalyticRefinement", "ProperLevels", "LocalMeasurements", "WitnessSupport", "LocalCrossing", "ChartEscape", "BarrierTest", "CutRetraction", "LocalRetraction", "FiberSlices", "RoundLink", "TubeBoundary", "TubeTransition", "TubeCost"]
+defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement", "SplitPeriods", "SharedPeriods", "PeriodTemplates", "PeriodDimension", "PlanePeriods", "PlaneOperators", "PeriodExchange", "PeriodBlocks", "PeriodWires", "PeriodSpectrum", "PeriodCorrection", "PeriodWidth", "PeriodRectangle", "PeriodTradeoff", "PeriodSupport", "PeriodSelection", "FilteredSlots", "CurvePeriods", "BoundaryPeriods", "OpenRefinement", "LocalReadings", "CoherentPeriods", "ConiveauStep", "CleanBoundary", "ConiveauPeriods", "RelativeCut", "LocalPurity", "NeighborhoodPeriods", "FiniteCarrier", "OverlapBoundary", "FiniteOverlapPeriods", "ConstrainedOverlap", "PointChains", "PointPeriods", "RationalFiltration", "PeriodDetector", "DetectorPeriods", "AnalyticSequence", "LowerForms", "DelignePeriods", "DeligneFrame", "ReducedPeriods", "TransitionFibers", "TransitionSelection", "TransitionSaving", "ChartSupport", "TopChart", "TopCycles", "TopPush", "OpenFiber", "OpenPush", "OpenKernel", "MovingLevels", "LinkBoundary", "LinkSupport", "ExteriorTests", "LevelTests", "MeasuredSupport", "CoordinateProbe", "ProbeTransition", "DenseOverlap", "AnalyticMovement", "AnalyticRefinement", "ProperLevels", "LocalMeasurements", "WitnessSupport", "LocalCrossing", "ChartEscape", "BarrierTest", "CutRetraction", "LocalRetraction", "FiberSlices", "RoundLink", "TubeBoundary", "TubeTransition", "TubeCost", "TubeSlice", "SphereTest", "SphereCut", "SphereCost"]
 
 [[require]]
 name = "LegendreTensor"
@@ -373,3 +373,15 @@ name = "TubeTransition"
 
 [[lean_lib]]
 name = "TubeCost"
+
+[[lean_lib]]
+name = "TubeSlice"
+
+[[lean_lib]]
+name = "SphereTest"
+
+[[lean_lib]]
+name = "SphereCut"
+
+[[lean_lib]]
+name = "SphereCost"
