@@ -2359,6 +2359,34 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Localizing a hypothetical failure
+
+The argument from [QuietCarrier](HodgeBridge/QuietCarrier.lean) to
+[CarrierDescent](HodgeBridge/CarrierDescent.lean) uses the existing
+[finite carrier](HodgeBridge/FiniteCarrier.lean),
+[local purity](HodgeBridge/LocalPurity.lean) and
+[relative cut](HodgeBridge/RelativeCut.lean) results.
+The transfer of a vanishing condition uses the relative duality
+argument in [LocalCrossing](HodgeBridge/LocalCrossing.lean) and the
+projection in [AnalyticMovement](HodgeBridge/AnalyticMovement.lean).
+The rank and component argument adapts
+[SliceSupport](HodgeBridge/SliceSupport.lean). The interpolation
+products use [affine separation](HodgeBridge/BoundaryPair.lean),
+[regular combinations](HodgeBridge/SliceRank.lean) and
+[closed points](HodgeBridge/TransitionFibers.lean). The minimum
+image argument follows [CleanBoundary](HodgeBridge/CleanBoundary.lean)
+on analytic neighborhoods. The last implication uses
+[TopCycles](HodgeBridge/TopCycles.lean),
+[ReducedPeriods](HodgeBridge/ReducedPeriods.lean),
+[FilteredReadings](HodgeBridge/FilteredReadings.lean) and
+[ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean).
+
+We checked the pinned Mathlib interfaces for Zorn's lemma, directed
+families, the affine open basis, finite subcovers, the coordinate
+basis and norm estimates in Lean. The local inverse estimate
+uses the complex absolute value. It does not assume a product
+formula for the sampled values.
+
 ## The cost of an interior level
 
 The homotopy in [MovingPatch](HodgeBridge/MovingPatch.lean) uses

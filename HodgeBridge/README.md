@@ -737,6 +737,22 @@ lake -d HodgeBridge build
   from a cheaper decoder on just one interior level.
 - [SliceDescent](SliceDescent.lean) proves the exact cost of every
   level on a surviving unit and applies it in the Hodge descent.
+- [QuietCarrier](QuietCarrier.lean) constructs a maximal analytic open
+  on which the period vanishes.
+- [ThinCarrier](ThinCarrier.lean) proves that the remaining set has
+  empty relative interior in the stratum.
+- [CarrierCut](CarrierCut.lean) combines local algebraic cuts into
+  a global support and removes the original unit.
+- [CarrierPrice](CarrierPrice.lean) computes exact local evaluation
+  costs for arbitrary regular sections at a common point.
+- [CarrierProducts](CarrierProducts.lean) constructs interpolation
+  products in an affine chart at that point.
+- [CarrierPowers](CarrierPowers.lean) proves the rank and inverse
+  coefficient bounds for their powers.
+- [CarrierObserver](CarrierObserver.lean) chooses one normalized
+  rational observer represented at every scale.
+- [CarrierDescent](CarrierDescent.lean) derives all these obstructions
+  from a hypothetical failure of the pinned Hodge conjecture.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -780,11 +796,12 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [1871c61](https://github.com/kimihiro64/hodge-tensor/commit/1871c61ede44647ca65f2140c391d59b5065a557),
-the disk motion now proves vanishing on the second patch. A loss
-of one evaluation dimension on any interior level constructs an
-algebraic support and removes at least one rational rank from the
-image of the open under the hypotheses below.
+Compared with [9439890](https://github.com/kimihiro64/hodge-tensor/commit/94398907851d1444ea55f80ae4d1e159ebb6a966),
+a hypothetical failure now yields a relatively closed exception
+in the analytic topology with empty relative interior, one point of full local
+evaluation rank and a fixed rational observer at all scales.
+Local equations covering the exception give a strict rank drop
+on the open. Their existence on arbitrary Hodge inputs remains open.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1749,6 +1766,88 @@ The complex evaluation cost and the rational rank of the image
 from the open are distinct. The construction proves an implication
 between their strict drops. It supplies no general height bound.
 
+### A local obstruction forced by a Hodge failure
+
+[CarrierDescent](CarrierDescent.lean) proves **hodge_failure_at_point**
+directly from failure of the pinned conjecture. It produces a smooth
+projective integral $X$, $0<p<\dim X$, a rational Hodge class $v$ with
+its two filtered representatives and a clean stratum $Z$ of codimension
+$k<p$ outside a closed omission $A$. This construction requires no disk
+motion, chosen cover or approximation hypothesis.
+
+**Constructing the analytic set.** Write $W=X\setminus A$ on complex
+points. [QuietCarrier](QuietCarrier.lean) constructs a maximal analytic
+open $U$ with $W\setminus Z\subseteq U\subseteq W$ on which the period of
+$v$ vanishes. Directed unions work because a singular homology class
+needs only finitely many patches. Put $E=W\setminus U$.
+[ThinCarrier](ThinCarrier.lean) proves that adjoining any neighborhood
+in $W$ of a point of $E$ restores a nonzero period. Local purity forces
+$E$ to have empty interior relative to $Z\cap W$.
+
+**When local equations suffice.** Suppose each point of $X$ has an
+analytic neighborhood $N$ with $E\cap N$ contained in some closed
+algebraic set missing the generic point of $Z$. Different neighborhoods
+may use different equations. [CarrierCut](CarrierCut.lean) takes a
+finite subcover of $X$, including the limit points in $A$, and intersects
+the union of its cuts with $Z$. On the clean unit input this constructs
+a closed algebraic $D$ with
+
+$$
+D\subseteq Z,\qquad \mathrm{codim}(D)\ge k+1,\qquad
+v|_{X\setminus(A\cup D)}=0,\qquad
+\dim I(A\cup D)+1\le\dim I(A).
+$$
+
+At $k+1=p$ a component of $D$ detects the original observer and gives
+the scalar repair. This uses containment of the exception in the cuts.
+No bound for the size of the subcover or degrees of the cuts is known.
+
+**One point and one observer.** On a surviving unit there must instead
+be a common point $x$ where $E\cap N$ is Zariski dense in $Z$ for
+every analytic neighborhood $N$ of $x$. The point may lie in $A$.
+[CarrierObserver](CarrierObserver.lean) minimizes the dimension of the
+ambient image from $U\cup(N\cap W)$. Intersecting the minimizing
+neighborhood with any other one preserves this image. Thus a single
+rational observer $b$ with period one has representatives in
+$U\cup(N\cap W)$ for all $N$. The same $b$ has the integral period
+and deeper lift tests of [ConiveauPeriods](ConiveauPeriods.lean).
+Representatives for different neighborhoods or deletions may differ.
+
+**Exact cost versus size.** Let $V$ be an analytic neighborhood of $x$
+inside a Zariski open carrying the sections.
+[CarrierPrice](CarrierPrice.lean) proves for every finite section
+family and every neighborhood $N$ of $x$ that
+
+$$
+R(E\cap V\cap N)=R(Z\cap V).
+$$
+
+[CarrierProducts](CarrierProducts.lean) constructs an affine chart
+and, for every $n$, a fixed family of $n$ regular products $s_i$
+vanishing at $x$ and evaluating to the identity matrix at $n$ chosen
+points of $E\cap V$. [CarrierPowers](CarrierPowers.lean) proves that
+the family $(s_i^d)_i$ still costs exactly $n$ linear coordinates
+on $E\cap V\cap N$ for every $d\ge 1$ and every $N$.
+
+For any real $B>1$, one can choose $N$ so that $|s_i(y)|<1/B$
+throughout $V\cap N$ simultaneously for all $i$. For any one
+coordinate, integer $d\ge 1$, and any finite list of points
+$y_j\in E\cap V\cap N$ with complex coefficients $c_j$,
+
+$$
+\sum_{j=1}^{m} c_j s_i(y_j)^d=1
+\quad\Longrightarrow\quad
+\sum_{j=1}^{m}|c_j|\ge B^d .
+$$
+
+This is a lower bound on a linear reconstruction. Analytic smallness
+by itself supplies no exact rank saving. The proof has no upper bound
+on reconstruction weights from the filtered representatives or the
+integral periods. In particular, localization of $b$ does not identify
+its period with a bounded sum of these point evaluations. Deriving such
+a comparison or producing a local algebraic cut at every point remains
+open.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -2228,6 +2327,14 @@ arithmetic benchmarks use the same files as the parent revision.
 | [SliceRank](SliceRank.lean) | `sectionRow`, `rowSpan`, `rowCode`, `row_price`, `row_attained`, `row_equation` | `e58808d73417ba2db2800e61b5d1bb832a2434a87a4e684406c0491d983781d4` |
 | [SliceSupport](SliceSupport.lean) | `markedLevel`, `level_equation`, `level_drop` | `7b7a6b2e2f3616955fff0ce9f06a0f3a1f0114abf45124f052731287b6a76e84` |
 | [SliceDescent](SliceDescent.lean) | `level_price`, `sliceSystem`, `slice_unstable`, `hodge_of_slices` | `65618fa278ae6c8ac0db5ee5f56dfb4eca6c5cd6e6539e404d06166b68bb2966` |
+| [QuietCarrier](QuietCarrier.lean) | `quietOn`, `quietOn.shrink`, `maximalQuiet`, `maximal_quiet` | `bd143c72779201688b26d6028a76e20d221e39faaa357c13eb2b64b888757faa` |
+| [ThinCarrier](ThinCarrier.lean) | `exceptionSet`, `exception_inside`, `exception_charge`, `thinCarrier`, `thin_carrier` | `b1091165074e13bb59cb56f843452fd0879a65526641fc2b5395a42ac6690af5` |
+| [CarrierCut](CarrierCut.lean) | `fullGerm`, `carrier_drop` | `f5a0fa159e249c63837f96cdb9daa12e72fb4bdf6203cb3730eff414247a2f72` |
+| [CarrierPrice](CarrierPrice.lean) | `stratumRows`, `localRows`, `local_span`, `local_price` | `958869ca362c07495a73ad3a2c43ddbd4d827f3351515432ef9d92e114965645` |
+| [CarrierProducts](CarrierProducts.lean) | `anchorTable`, `anchor_products` | `c5be912930673b9bbbd77e78d20c39a9dd4d34c715a94c56a34f322664066012` |
+| [CarrierPowers](CarrierPowers.lean) | `power_price`, `momentCost`, `inverse_price` | `3a675a7b63554656bb048cedef862da261ed031b8444b7ac63bb704d2884d7ba` |
+| [CarrierObserver](CarrierObserver.lean) | `nearImage`, `fixed_observer` | `431740f248e4e276fbe4c73ee947aa9e7649e02370e7f92aec9de417e9f0ae9e` |
+| [CarrierDescent](CarrierDescent.lean) | `carrierPrices`, `carrier_prices`, `localizedObserver`, `obstruction_at_point`, `forcedCarrier`, `carrier_of_failed_class`, `hodge_failure_at_point` | `c762da956b14efb19298ce5e3ee3a64e6a90b9648f2be89040b8d550e730a410` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
