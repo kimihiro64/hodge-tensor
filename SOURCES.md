@@ -2214,6 +2214,31 @@ The Hodge equivalence uses
 lifts are constructed for each nested sequence separately.
 No coherent choice over an arbitrary diagram is asserted.
 
+## Increasing the codimension of support
+
+[ConiveauStep](HodgeBridge/ConiveauStep.lean) uses the finite
+irreducible decomposition of a Noetherian closed set and
+[the support criterion](HodgeBridge/ClosedSupports.lean).
+[CleanBoundary](HodgeBridge/CleanBoundary.lean) uses the pinned
+[image of the component inclusion](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Support.lean#L45),
+[density of the smooth locus](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/NormalGeometry.lean#L48)
+and [singular filtration at index zero](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Cycle/Component/SingularClosedFiltration.lean#L48).
+Removing this boundary costs at least one more unit of codimension.
+The construction takes relative singular cohomology of the pair of
+opens before and after deleting the smooth piece. Its comparison with
+absolute periods uses the kernel description in
+[SupportPairing](HodgeBridge/SupportPairing.lean).
+
+[ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean) adapts the
+basis splitting in [PrimeProducts](HodgeBridge/PrimeProducts.lean)
+to keep the period-one observer chosen on that open. The same vector
+goes into the local matrix test and
+[the plane cost comparison](HodgeBridge/BoundaryPeriods.lean).
+The remaining implication asks the two
+[filtered representatives](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L906-L920)
+to force a drop after a deeper exclusion. No geometric construction
+of that exclusion is assumed.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

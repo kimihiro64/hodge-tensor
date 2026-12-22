@@ -2,7 +2,7 @@ name = "HodgeBridge"
 version = "0.1.0"
 reservoir = false
 packagesDir = "../.lake/packages"
-defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement", "SplitPeriods", "SharedPeriods", "PeriodTemplates", "PeriodDimension", "PlanePeriods", "PlaneOperators", "PeriodExchange", "PeriodBlocks", "PeriodWires", "PeriodSpectrum", "PeriodCorrection", "PeriodWidth", "PeriodRectangle", "PeriodTradeoff", "PeriodSupport", "PeriodSelection", "FilteredSlots", "CurvePeriods", "BoundaryPeriods", "OpenRefinement", "LocalReadings", "CoherentPeriods"]
+defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement", "SplitPeriods", "SharedPeriods", "PeriodTemplates", "PeriodDimension", "PlanePeriods", "PlaneOperators", "PeriodExchange", "PeriodBlocks", "PeriodWires", "PeriodSpectrum", "PeriodCorrection", "PeriodWidth", "PeriodRectangle", "PeriodTradeoff", "PeriodSupport", "PeriodSelection", "FilteredSlots", "CurvePeriods", "BoundaryPeriods", "OpenRefinement", "LocalReadings", "CoherentPeriods", "ConiveauStep", "CleanBoundary", "ConiveauPeriods"]
 
 [[require]]
 name = "LegendreTensor"
@@ -211,3 +211,12 @@ name = "LocalReadings"
 
 [[lean_lib]]
 name = "CoherentPeriods"
+
+[[lean_lib]]
+name = "ConiveauStep"
+
+[[lean_lib]]
+name = "CleanBoundary"
+
+[[lean_lib]]
+name = "ConiveauPeriods"

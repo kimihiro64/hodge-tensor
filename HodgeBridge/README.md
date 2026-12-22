@@ -588,6 +588,12 @@ lake -d HodgeBridge build
   nested sequence after a fixed initial exclusion. The arithmetic
   comparison permits a different local correction in every entry.
   The theorem `hodge_iff_repair` uses the full Hodge statement.
+- [ConiveauStep](ConiveauStep.lean) isolates the last irreducible
+  component needed at a failed increase of support codimension.
+- [CleanBoundary](CleanBoundary.lean) removes its singular locus and
+  produces a relative cohomology class reading the ambient periods.
+- [ConiveauPeriods](ConiveauPeriods.lean) proves `hodge_iff_deeper_drop`
+  and prices the same observer at every tensor depth.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -631,11 +637,45 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [dfb5e1a](https://github.com/kimihiro64/hodge-tensor/commit/dfb5e1adb56bde4feef149496bfb3ebb763aefe2),
-the best exhibited plane cost is **unchanged**. The new calculation
-allows each matrix entry to choose its own open complement, homology
-lift and local correction. The identity attains equality. We still
-need a strict saving on each odd integral observer.
+Compared with [f2f91c7](https://github.com/kimihiro64/hodge-tensor/commit/f2f91c77f9534b00524424c751c95ee948af4282),
+the new reduction isolates one smooth piece. The plane and local
+matrix margins are unchanged. All three tests now refer to the same
+period-one homology class, in a basis chosen with this class first.
+
+### What a dimension drop would prove
+
+Let $v$ be a rational class of degree $2p$ with both filtered
+representatives. Write $I(A)$ for the image of rational homology in
+degree $2p$ from the complement of a closed algebraic subset $A$
+into the homology of $X$. Fix $0\le k<p$. On that complement suppose
+the restriction of $v$ is supported on one smooth piece of codimension
+$k$ and evaluates to one on some homology class there. Here $A$ has
+codimension at least $k$ and contains the singular locus of the
+component. [ConiveauPeriods](ConiveauPeriods.lean) proves that the full
+Hodge statement is equivalent to finding a closed $D$ of codimension
+at least $k+1$ with
+
+$$
+\dim I(A)-\dim I(A\cup D)\ge 1.
+$$
+
+The lost direction may be unrelated to the specified period.
+In a counterexample, the first failed increase in support codimension
+gives one $A$ for which this difference is **zero for every such $D$**.
+This includes the possibility $k=0$. At $k=p-1$ even a prescribed
+lift on the open survives. At earlier steps the representative may
+change. The relative class still reads one in each case.
+
+| Test on the same input | Parent | This revision | Needed |
+| --- | --- | --- | --- |
+| Available lower bound for the dimension lost | Unmeasured | 0 by inclusion | At least 1 for some $D$ |
+| Guaranteed decrease in the matrix rank at the identity threshold | 0 | 0 | At least 1 |
+| Excess in the exhibited plane weight exponent | $27M$ bits | $27M$ bits | At most 0 |
+
+The first row measures a new equivalent target. Constructing a
+deletion from the filtered representatives is open.
+
+### Plane comparison
 
 For a counterexample the period comparison fixes a prime
 $8t<q\le16t$. Set $M=tq^2$ and $C=q^2+8tq$. At $M\ge21840$ the
@@ -685,9 +725,9 @@ $$
 
 | Local comparison | Parent | This revision |
 | --- | --- | --- |
-| Full set of allowed entry values | Unmeasured | Exactly the rational cycle periods |
-| Identity with $a=2$, $b=0$, $q=1$, $e=0$ and $C=G=0$ | Unmeasured here | Both sides equal $n\log 2$ |
-| Required rank at these parameters | Unmeasured here | At most $n-1$ |
+| Full set of allowed entry values | Rational cycle periods | Same |
+| Identity with $a=2$, $b=0$, $q=1$, $e=0$ and $C=G=0$ | Equality | Both sides equal $n\log 2$ |
+| Required rank at these parameters | At most $n-1$ | At most $n-1$ |
 | Construction for every odd period | Missing | Missing |
 
 [LocalReadings](LocalReadings.lean) explains the obstruction.
