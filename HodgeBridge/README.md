@@ -650,6 +650,14 @@ lake -d HodgeBridge build
   Zariski open and proves independence of the chosen lift.
 - [OpenKernel](OpenKernel.lean) bounds the rank remaining after all
   available lifts have been tested.
+- [MovingLevels](MovingLevels.lean) chooses independent level shifts to
+  obtain codimension at least $p$ on the original variety.
+- [LinkBoundary](LinkBoundary.lean) preserves a measurement on the
+  overlap under a pointwise approximation and proves it vanishes
+  when the measuring map extends over the smaller second patch.
+- [LinkSupport](LinkSupport.lean) builds a support for the entire class
+  and saves one rank even for a retained observer, under the explicit
+  approximation and overlap conditions.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -693,9 +701,10 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [251f891](https://github.com/kimihiro64/hodge-tensor/commit/251f891e9e242bb664bb4d08f1bc24b790a62f82),
-the test applies to arbitrary morphisms on Zariski opens.
-A nonzero push of a lift saves one rank on the original observer.
+Compared with [9b4d0fc](https://github.com/kimihiro64/hodge-tensor/commit/9b4d0fc069fa0de9200ee65946a4d92fb85c5e9f),
+an overlap reading through punctured space with a sufficiently close
+approximation now yields an algebraic support. For a retained unit
+observer this lowers the residual rank bound by one.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
 
@@ -953,6 +962,74 @@ motion for all normalized transitions. The reverse direction of
 **hodge_iff_unobserved** still requires a saving for every retained
 unit observer in strictly intermediate codimension. The new bound can
 still equal the old one.
+
+### Constructing support from a map on the overlap
+
+Take a normalized pair $v=\partial e$, $x$ with $\langle v,x\rangle=1$.
+This construction applies even if $x$ passes every open pushforward
+test above. It uses the following additional analytic data.
+
+* Two analytic opens $U,V$ cover the complement of an algebraic set
+  of codimension at least $p+1$.
+* A continuous map $g$ from the overlap into punctured complex
+  $p$-space gives the transition reading. More precisely, a single
+  rational functional $L$ on the degree $2p-1$ homology of that
+  punctured space satisfies $L(g_*z)=\langle v,d\rangle$ for every
+  matched overlap cycle $z$ and union class $d$ mapped into $X$.
+* A continuous tuple $r$ on $V$ has algebraic scalar levels. For
+  each coordinate and value, its level set on $V$ is the trace of
+  some closed algebraic set of $X$. The inputs include no
+  codimension estimate on those sets.
+
+For each coordinate choose an infinite set of allowed complex
+shifts. The precision required by **linkApprox** is
+
+$$
+\lVert r(y)-a-g(y)\rVert < \lVert g(y)\rVert
+$$
+
+for every overlap point $y$ and every tuple $a$ from those sets.
+The norm is the maximum of the coordinate norms. A straight line
+between $g$ and $r-a$ misses zero, preserving the homology reading.
+
+[MovingLevels](MovingLevels.lean) selects one tuple $a$ and a closed
+algebraic set $Z$ of codimension at least $p$ containing the level
+$r=a$ on $V$. At each step an irreducible piece meeting $V$ can
+be contained in a scalar level for at most one value. The proof
+excludes finitely many values at that step. It imposes no bound
+on the number of components or the degree of $Z$.
+
+On the part of $V$ outside $Z$, the shifted tuple gives a map
+to punctured space. [LinkBoundary](LinkBoundary.lean) cuts a class
+carried off $Z$ down to a relative cycle on this smaller patch.
+Its boundary dies on that patch, so the extended map reads zero.
+The codimension $p+1$ exception can be avoided at the same time
+as $Z$. Thus **link_support** produces a rational class supported
+on $Z$ mapping to the original $v$.
+
+[LinkSupport](LinkSupport.lean) takes a component with period
+$b\ne0$ on $x$ and uses coefficient $1/b$. If $x$ was retained,
+its unit period also witnesses a strict increase from the kernel
+of $R_S$ to the kernel of the map from $H$ to $V_{\mathrm{Betti}}/A$,
+where $A$ denotes the cycle span. For $g_{\mathrm{rank}}$ the signed
+rank difference above, the new inequality is
+
+$$
+g_{\mathrm{rank}}+1\le\mathrm{rank}(R_S).
+$$
+
+| Same retained pair with these data | At 9b4d0fc | Link construction |
+| --- | --- | --- |
+| Upper bound on the signed gap from the residual test | $\mathrm{rank}(R_S)$ | $\mathrm{rank}(R_S)-1$ |
+| Paid rank for this observer at size one | 1 for the identity | 0 |
+| Arithmetic errors | Both zero | Both zero |
+| Margin at size one | 0 | $\log 2$ |
+
+The one-component correction recovers the scalar reading. The
+full support can have several components. The construction gives
+no height bound on $1/b$. The open input to **hodge_of_links** is
+to produce these data for every retained unit pair in strictly
+intermediate codimension. No uniform supply is proved.
 
 ### Analytic lifts of all missing directions
 
@@ -1389,6 +1466,9 @@ arithmetic benchmarks use the same files as the parent revision.
 | [OpenFiber](OpenFiber.lean) | `mapDomain`, `closeOnX`, `close_depth`, `exact_in_domain` | `7cb7d857450ff3bb66f829c1efdbfa4cf8d88986de38a7c0ae345d8771ec1353` |
 | [OpenPush](OpenPush.lean) | `omitPoint`, `move_to_every_point`, `full_depth_point`, `openPush`, `openPush_avoids`, `openRepairAt`, `openRepair`, `shared_open_fiber`, `open_push_repair`, `open_push_zero`, `open_push_unique` | `6e5968f788137a4c0e8f2d28f628d1bcb206c7e0984fdc92ba9e9557b0052a97` |
 | [OpenKernel](OpenKernel.lean) | `unobserved`, `open_saving`, `openResidual`, `residual_le`, `residualPeriods`, `restricted_kernel`, `open_gap`, `residual_zero_algebraic`, `deep_domain`, `transition_cut`, `hodge_iff_unobserved` | `4b52777f27d2952ffd47ad7f152ec695b9d689177ed8fb942c12d4349fcab52d` |
+| [MovingLevels](MovingLevels.lean) | `closedLevels`, `select_levels` | `13feb02cc240280474fa5807dca0e1fa655eb48605d1f6c8763728c2a0aa8dfa` |
+| [LinkBoundary](LinkBoundary.lean) | `LinkSpace`, `LinkMap`, `linkTest`, `link_vanish`, `link_stable` | `81b5ce44b0c34876f68a122afc532c9b2c9827d9795da6c4e66a12d6d77d7a97` |
+| [LinkSupport](LinkSupport.lean) | `linkApprox`, `link_support`, `hasLink`, `link_repair`, `hodge_of_links` | `47319b4fa2166057c53ac29040fa77b4440b7a0ef0799054d3f4e52209068aa9` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

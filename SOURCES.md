@@ -2359,6 +2359,24 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Approximating a transition on an overlap
+
+[MovingLevels](HodgeBridge/MovingLevels.lean) uses the specialization
+step in [ClosedSupports](HodgeBridge/ClosedSupports.lean) and the
+Noetherian induction in [CommonLifts](HodgeBridge/CommonLifts.lean).
+[LinkBoundary](HodgeBridge/LinkBoundary.lean) uses upstream
+[composition in relative homology](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean#L212) and the
+[map of open pairs](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainOpenConeNaturality.lean#L25), with the cut and boundary maps in
+[RelativeCut](HodgeBridge/RelativeCut.lean) and
+[OverlapBoundary](HodgeBridge/OverlapBoundary.lean).
+[LinkSupport](HodgeBridge/LinkSupport.lean) uses the lift refinement
+in [OpenRefinement](HodgeBridge/OpenRefinement.lean) and compares
+the kernels of the maps defined in
+[DeligneFrame](HodgeBridge/DeligneFrame.lean) and
+[OpenKernel](HodgeBridge/OpenKernel.lean). The construction and
+its estimates were developed here. Existence of the analytic inputs
+for arbitrary Hodge classes remains open.
+
 ## Maps defined on an open
 
 [OpenFiber](HodgeBridge/OpenFiber.lean) uses the pinned
