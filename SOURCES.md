@@ -2293,6 +2293,23 @@ The [neighborhood criterion](HodgeBridge/NeighborhoodPeriods.lean)
 and [arithmetic comparison](HodgeBridge/ConiveauPeriods.lean)
 apply to this observer. The required strict saving remains open.
 
+## Descent to signed points
+
+[ConstrainedOverlap](HodgeBridge/ConstrainedOverlap.lean) uses the
+[positive-degree exactness for contractible spaces](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Contractible.lean#L93)
+and the [short exact sequence of relative and absolute chains](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean#L251-L280)
+in the pinned dependency. It constructs the constrained space of
+compatible lifts and proves exact transfer of the functional.
+
+[PointChains](HodgeBridge/PointChains.lean) uses the
+[degree-zero cycle isomorphism and natural augmentation](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/HomologyZeroNaturality.lean#L33-L92)
+to prove that point classes span and the terminal coefficients
+balance. [PointPeriods](HodgeBridge/PointPeriods.lean) applies
+the [contractible neighborhood basis](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Manifold.lean#L227)
+to the actual opens of the complex manifold. The recursion, the
+common clearing and the comparison with the minimum family are
+proved in this repository.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

@@ -608,6 +608,12 @@ lake -d HodgeBridge build
 - [FiniteOverlapPeriods](FiniteOverlapPeriods.lean) proves
   `hodge_iff_finite_overlap` with one shared class across all choices
   of the last patch of a minimum family.
+- [ConstrainedOverlap](ConstrainedOverlap.lean) transfers a reading
+  on all compatible lifts to the next overlap.
+- [PointChains](PointChains.lean) represents a degree-zero class by
+  finitely many point classes with one common denominator.
+- [PointPeriods](PointPeriods.lean) proves `hodge_iff_point_descent`
+  for the same observer and every choice of last patch.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -651,10 +657,47 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [2f085b6](https://github.com/kimihiro64/hodge-tensor/commit/2f085b669072176cfa0cdf7c30e468eeaf0a7408),
-the global gluing problem now has a finite witness whenever a unit
-period survives. The reduction lowers the homology degree of the
-test by one. The arithmetic margins are unchanged.
+Compared with [350e057](https://github.com/kimihiro64/hodge-tensor/commit/350e057f4be17cf249861de54dad35d75df051c4),
+the overlap test now reaches degree zero for every positive $p$.
+The original observer stays fixed. The rank gap is still one at the
+identity parameters and the plane excess is still $27M$ bits.
+
+### From the last overlap to signed points
+
+[PointPeriods](PointPeriods.lean) takes each specified degree
+$2p-1$ overlap class below all the way to a finite combination of
+points. The construction works for **every** choice of last patch.
+It preserves the same unit period and all the required lifts.
+The choices at later steps can depend on the last patch.
+
+[ConstrainedOverlap](ConstrainedOverlap.lean) keeps the entire
+linear space of compatible lifts at each step. Only its image
+under the connecting map is eligible at the next step. The new
+functional reads exactly the parent value on this image. To fix
+the initial vector, start with its line and require value one.
+
+At the final overlap let $a$ be the degree-zero class and $F$ the
+transferred functional. [PointChains](PointChains.lean) gives a
+finite set $I$, points $y_i$, integers $z_i$ and a positive integer
+$D$ with
+
+$$
+\sum_{i\in I} z_i=0,\qquad
+\sum_{i\in I} z_i [y_i]=D a,\qquad
+\sum_{i\in I} z_i F([y_i])=D.
+$$
+
+The first equality uses the map to the patch in degree zero.
+The point classes are distinct in rational singular homology.
+No uniform bound on $|I|$, $D$ or the sizes of the $z_i$ is known
+from this argument.
+
+This descent works for arbitrary normalized rational readings.
+It supplies no codimension-$p$ algebraic cycle on the original
+variety. In `hodge_iff_point_descent` the open step is to use
+both filtered representatives to obtain a strict saving for **one**
+such observer whenever a witness exists. The arithmetic comparisons
+below use the same observer before and after descent.
 
 ### A finite family and one shared period
 
@@ -692,8 +735,8 @@ fail the arithmetic comparison.
 
 | Test | Parent | This revision | Required |
 | --- | --- | --- | --- |
-| Location of a unit reading | Covering neighborhood | Each last overlap of one finite family | One witness with a strict saving |
-| Reading on the stated kernel if gluing fails | Unmeasured here | 1 | 0 for an extension from $W$ |
+| Location of a unit reading | Each last overlap in degree $2p-1$ | Signed points in degree zero for each last overlap | One witness with a strict saving |
+| Reading on the stated kernel if gluing fails | 1 | 1 | 0 for an extension from $W$ |
 | Guaranteed matrix rank decrease at the identity threshold | 0 | 0 | At least 1 |
 
 ### What must glue
