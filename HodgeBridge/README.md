@@ -453,6 +453,15 @@ lake -d HodgeBridge build
   stored cell contributes once per center, across all guesses and
   frequencies. This controls the error. The cost of the block
   computation and its geometric construction remain open.
+- [PeriodExchange](PeriodExchange.lean) puts all message values in a
+  single block diagonal operator and uses it three times to exchange
+  the two messages. In the one-sided version a pair of local Fourier
+  transforms reverses the middle addition. All memory stays with
+  the original controller. The relative rank allowance in the closure
+  is at most $294912/t^6$, below one for $t \ge 9$. This still requires
+  the local approximation of the previous step. Bounding the number
+  and size of the resulting blocks and proving the geometric
+  obstruction to exchange remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

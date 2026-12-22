@@ -110,11 +110,14 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.LatticeRetraction` | `Mathlib/LinearAlgebra/LatticeRetraction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix` | `Mathlib/LinearAlgebra/Matrix.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.Agreement` | `Mathlib/LinearAlgebra/Matrix/Agreement.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.BlockClosure` | `Mathlib/LinearAlgebra/Matrix/BlockClosure.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace` | `Mathlib/LinearAlgebra/Matrix/ChainTrace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ClearedReadout` | `Mathlib/LinearAlgebra/Matrix/ClearedReadout.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.DisjointClosure` | `Mathlib/LinearAlgebra/Matrix/DisjointClosure.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.DisjointLayers` | `Mathlib/LinearAlgebra/Matrix/DisjointLayers.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ExchangeAction` | `Mathlib/LinearAlgebra/Matrix/ExchangeAction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FormalArc` | `Mathlib/LinearAlgebra/Matrix/FormalArc.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FourierExchange` | `Mathlib/LinearAlgebra/Matrix/FourierExchange.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FrobeniusRank` | `Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.JointTemplates` | `Mathlib/LinearAlgebra/Matrix/JointTemplates.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.MixedRecovery` | `Mathlib/LinearAlgebra/Matrix/MixedRecovery.lean` | project-verified | None |

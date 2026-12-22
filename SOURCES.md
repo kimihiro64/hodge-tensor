@@ -1839,6 +1839,28 @@ statement for the actual dyadic comparison. This calculation gives
 a rank allowance for the full register. It gives no saving in the
 number of scalar terms in an exact separated expansion.
 
+## From addition to exchange
+
+The proof of Theorem 2.7 in the
+[Tate divisors manuscript, Section 2.3, pp. 11-13](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=12)
+conjugates a controlled addition by local Fourier transforms.
+[BlockClosure](LegendreTensor/Mathlib/LinearAlgebra/Matrix/BlockClosure.lean)
+first assembles the separate approximations without increasing
+relative rank loss. [ExchangeAction](LegendreTensor/Mathlib/LinearAlgebra/Matrix/ExchangeAction.lean)
+allows each side to control a step using its own auxiliary memory.
+
+[FourierExchange](LegendreTensor/Mathlib/LinearAlgebra/Matrix/FourierExchange.lean)
+uses the character of the coordinate pairing on a product of finite
+cyclic groups. In our convention rows index the starting state.
+Both character matrices act locally, and only the original controller
+needs auxiliary memory. The same block diagonal operator is used in
+all three steps. [PeriodExchange](HodgeBridge/PeriodExchange.lean)
+applies both comparisons to the actual message group and one common
+family of period coefficients. The rank allowance concerns the
+closure of corrected computations. Neither the size bounds for the
+block decomposition nor the obstruction of Lemma 2.12 is assumed as
+a theorem here.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
