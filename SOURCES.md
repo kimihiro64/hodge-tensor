@@ -2359,6 +2359,31 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Cutting one analytic lift by algebraic levels
+
+[AnalyticMovement](HodgeBridge/AnalyticMovement.lean) and
+[AnalyticRefinement](HodgeBridge/AnalyticRefinement.lean) use the pinned
+[local purity theorem](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SmoothSupportPurity.lean#L39)
+and [relative homology and duality](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean).
+The proof of [LocalMeasurements](HodgeBridge/LocalMeasurements.lean)
+uses the comparison of short exact sequences also used in
+[point excision](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativePairExcision.lean).
+The open cover here uses [OpenChains](HodgeBridge/OpenChains.lean),
+[RelativeCut](HodgeBridge/RelativeCut.lean) and Mathlib's
+[cokernel isomorphism for a pushout](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Kernels.lean).
+We also checked the [open cover construction](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Excision/OpenCover.lean)
+and its [field case](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Excision/Field.lean)
+when locating the excision results.
+
+[ProperLevels](HodgeBridge/ProperLevels.lean) extends the exceptional
+value argument of [MovingLevels](HodgeBridge/MovingLevels.lean) to two
+simultaneous closed sets and controls their closures at the patch boundary.
+[WitnessSupport](HodgeBridge/WitnessSupport.lean) combines that construction
+with [ExteriorTests](HodgeBridge/ExteriorTests.lean) and the component
+normalization of [TransitionSaving](HodgeBridge/TransitionSaving.lean).
+The selection of levels by a strict drop of the surviving homology
+dimension is developed here.
+
 ## Testing the unmodified overlap
 
 [DenseOverlap](HodgeBridge/DenseOverlap.lean) uses the pinned

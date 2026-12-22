@@ -672,6 +672,17 @@ lake -d HodgeBridge build
   witnesses in positive stratum codimension. It also determines
   when the earlier open can be shrunk to separate an obstacle
   without losing the unit period.
+- [AnalyticMovement](AnalyticMovement.lean) moves homology classes
+  inside an analytic open using local relative vanishing.
+- [AnalyticRefinement](AnalyticRefinement.lean) preserves a specified
+  lift when an algebraic cut meets the omitted set in sufficient codimension.
+- [ProperLevels](ProperLevels.lean) chooses a tuple level satisfying both
+  codimension bounds on the projective variety.
+- [LocalMeasurements](LocalMeasurements.lean) proves that the lift
+  determines its overlap boundary uniquely by excision.
+- [WitnessSupport](WitnessSupport.lean) extracts an algebraic component
+  from a nonzero exterior reading. A finite selection of levels covers
+  every observer with such a reading in a given homology subspace.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -715,11 +726,12 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [d44501b](https://github.com/kimihiro64/hodge-tensor/commit/d44501b151952c51c34f41b54d57030309195a21),
-the signed bounds are unchanged. The unmodified finite witnesses
-at positive stratum codimension give a unit period and zero
-separated exterior readings simultaneously. Shrinking a patch
-preserves that period under the precise condition below.
+Compared with [62b040b](https://github.com/kimihiro64/hodge-tensor/commit/62b040b10e4b4cfc5ffe7652cf7a067e7ae3c653),
+the signed Hodge bounds are unchanged. A single nonzero reading
+now pays for an observer whose lift lives on the analytic union.
+The finite selection bound below charges one or more homology
+dimensions per chosen level. The unrestricted guarantee is still
+zero of the one required rank on a missing observer.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
 
@@ -1219,6 +1231,72 @@ not supply a proof that its analytic union contains a Zariski open
 carrying the lift required by **joint_measure**. Neither a uniform rank saving nor
 a failure of the Hodge conjecture follows.
 
+### What one reading buys
+
+Let $T$ and $R$ be analytic opens. Suppose $T\cup R$ contains
+$X\setminus D$ for a closed algebraic set $D$ of codimension at
+least one. The specified lift $d$ lives on $T\cup R$. Write $x$
+for its image on $X$. By **matched_unique**, the lift determines
+its boundary $b$ on $T\cap R$.
+
+Take a continuous tuple $q:T\to\mathbb C^p$ from regular sections
+and a compact $K$ disjoint from $\overline{q(T\cap R)}$.
+The test is whether the image of $b$ in
+$H_{2p-1}(\mathbb C^p\setminus K,\mathbb Q)$ is nonzero.
+If the restriction of $q$ to the overlap extends to a continuous
+map on $R$ avoiding $K$, **earlier_zero** proves that the test
+vanishes.
+
+For a nonzero test, **pay_reading** selects a single level with
+Zariski closure $Z$ satisfying
+
+$$
+\mathrm{codim}_X Z\ge p,\qquad
+\mathrm{codim}_X(D\cap Z)\ge p+1,\qquad
+x\notin\mathrm{im}\big(H_{2p}(X\setminus Z)\to H_{2p}(X)\big).
+$$
+
+The shifts avoid exceptional values on two closed sets at each
+step. Before adjoining the separate cover of the trace in $D$,
+the construction drops components contained in $D$. This controls
+the *closed* level at the boundary of $T$. The second inequality
+lets **analytic_refine** preserve $d$ if $x$ can avoid the level.
+Excision then forces vanishing on the original $b$ at that
+puncture. The finite puncture test gives the contradiction.
+
+There is a codimension-$p$ component inside $Z$ with generic point
+outside $D$ and nonzero rational period on $x$. Its reciprocal
+normalizes the period to $1$. On this observer the scalar identity
+has residual rank $1$ before correction and $0$ afterwards, both
+error matrices vanish, and the signed margin rises from $0$ to
+$\log 2$. This prices the scalar correction. The proof gives
+no degree bound for the component or height bound for its coefficient.
+
+For a rational subspace $W$ of degree-$2p$ homology, **finite_levels**
+chooses a finite set $S$ of these levels. Write $Z_S$ for their
+union and $I_S$ for the image from its complement. Then
+
+$$
+|S|+\dim_{\mathbb Q}(W\cap I_S)\le\dim_{\mathbb Q}W.
+$$
+
+Every observer in $W$ with a nonzero test lies outside $I_S$.
+The patch pair and tuple may vary with the observer. Each selected
+level removes a survivor, so repeated readings cost no extra levels.
+The empty selection is possible. If the tests cover every nonzero
+period of a class, **support_by_levels** places that class on $Z_S$.
+
+For $k>0$, **witness_levels** supplies the required open containment
+on the replacement overlap above, with $D$ the union of the old
+exclusion and the stratum closure. The lift need only exist on
+the analytic union. For $k=0$ this containment needs a separate
+construction. The conditional implication **hodge_of_one_reading**
+requires a visible observer among the finite witnesses whenever
+that family is nonempty, in every stratum. Existence of such a
+reading remains open. The dimension in the selection bound counts
+homology directions. Its decrease alone gives no numerical decrease
+in the missing Hodge rank.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -1663,6 +1741,11 @@ arithmetic benchmarks use the same files as the parent revision.
 | [CoordinateProbe](CoordinateProbe.lean) | `LocalSection`, `section_levels`, `sectionTuple`, `fromSections`, `sectionTuple_levels`, `chart_sections`, `chart_tests` | `903baefb52ad0d5e23ef2c3e2309699633df1cac9ee428454663f9a32c940d12` |
 | [ProbeTransition](ProbeTransition.lean) | `probeSupport`, `joint_measure`, `joint_support`, `nonlinear_reading`, `hasProbes`, `probes_of_sum`, `probe_support`, `probeSpan`, `probe_gap`, `probe_repair`, `hodge_of_probes` | `5a61390e8f0ce652313bc5ee73f2be2de1ba3cad9eb58e788ae10347f1e00e5f` |
 | [DenseOverlap](DenseOverlap.lean) | `away_meets`, `overlap_adherent`, `raw_exterior_zero`, `confined`, `shrink_iff`, `finite_witness_collision` | `21bcccb6c4c554791497fed803568126ddb12cdd867aaab7d5a9fe9f5792d3f5` |
+| [AnalyticMovement](AnalyticMovement.lean) | `localRange`, `localRange.move` | `3128711d0beb64b1312f7578a10f47e4ff35ba566a5df24fdb6f5bf6fdd56ab6` |
+| [AnalyticRefinement](AnalyticRefinement.lean) | `analytic_move`, `analytic_injective`, `analytic_refine` | `1fc9d3cc322fb8ff20c76efd23415883c91dcd3e83aca34e09af96fdbe0343b8` |
+| [ProperLevels](ProperLevels.lean) | `dense_proper_levels` | `6aec5dbe0defe096ad63b486c1e4f771cfd9683435d0f891364b7da60be38342` |
+| [LocalMeasurements](LocalMeasurements.lean) | `matched_unique` | `42d6e5294c93e5cb44c9d0f1998ffcf9b06aacd80ff374a8999321b637d73a79` |
+| [WitnessSupport](WitnessSupport.lean) | `earlier_zero`, `puncture_zero`, `chargedCut`, `paidLevel`, `pay_reading`, `paidLevel.saving`, `witness_levels`, `readsLift`, `visibleBoundary`, `selectedLevel`, `finite_levels`, `support_by_levels`, `hodge_of_one_reading` | `6291aaf0cc98fb7d82a13e9cc41d3f04840f20b84bcd11be9af3716f810d2b3a` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
