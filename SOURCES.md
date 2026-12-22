@@ -2345,6 +2345,20 @@ The simultaneous pairing argument combines the lift above with
 The construction gives analytic classes and rational tests. The
 existence of algebraic representatives remains open.
 
+## Removing the rational constants
+
+[ReducedPeriods](HodgeBridge/ReducedPeriods.lean) uses the pinned
+[coefficient comparison](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L80-L114)
+and [holomorphic de Rham quasi-isomorphism](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/HolomorphicDeRham.lean#L599-L613).
+Injectivity in degree zero follows by
+[naturality of the homology projection](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.lean#L424)
+and a rational linear retraction of the scalar embedding.
+The connecting map uses the
+[inverse rotation of a triangle](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Rotate.lean#L70)
+and [composition of shifts](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Shift/Basic.lean#L182).
+The proof of the image equality and the application to the same unit
+observer use the previous local exactness and frame results.
+
 ## Descent to signed points
 
 [ConstrainedOverlap](HodgeBridge/ConstrainedOverlap.lean) uses the

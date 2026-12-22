@@ -628,6 +628,8 @@ lake -d HodgeBridge build
   to the mapping fiber of the comparison with that quotient.
 - [DeligneFrame](DeligneFrame.lean) computes the maximum size of an
   identity matrix of periods of these lifts modulo algebraic cycles.
+- [ReducedPeriods](ReducedPeriods.lean) recovers the same Betti class
+  from a class in degree $2p-1$ after quotienting by rational constants.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -671,10 +673,10 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [4d5f9ed](https://github.com/kimihiro64/hodge-tensor/commit/4d5f9ed20d15252e6f0aaeda7b87df980d1a565b),
-the **full gap remains unmeasured**. It now has an interpretation as
-the maximum size of a matrix of analytic lifts paired with rational
-homology classes. The verified arithmetic margins are unchanged.
+Compared with [9ce57d8](https://github.com/kimihiro64/hodge-tensor/commit/9ce57d885694fc4dca8351fefb45314411bc6a4d),
+the **full gap remains unmeasured**. A new construction lowers the
+degree of the analytic witness by one. The target, maximum matrix
+size formula and verified arithmetic margins are unchanged.
 
 ### One complex value and the rational rank still needed
 
@@ -784,6 +786,31 @@ reason for the observer to detect a cycle, or an arithmetic construction
 forcing a strict saving for that observer. The projection theorem gives
 no such construction. The analytic lift is unconditional. A uniform
 upper bound of zero on the size was open in the parent and remains open.
+
+### One degree lower
+
+The map from the rational constant complex to $L_p$ is injective for
+$p>0$. Let $R_p$ be its cokernel. Thus degree zero is the quotient
+of the holomorphic functions by the rational constants. The terms
+in every nonzero degree agree with those of $L_p$. For $p=1$ only
+degree zero remains.
+
+[ReducedPeriods](ReducedPeriods.lean) uses the boundary map
+
+$$
+\partial:\mathbb H^{2p-1}(X,R_p)\longrightarrow H^{2p}(X,\mathbb Q).
+$$
+
+Its image is exactly $H$. In particular each lift used in a maximal
+period matrix admits a representative one degree lower with the same
+Betti class. The observer and its unit reading are unchanged.
+
+The theorem **hodge_iff_reduced** asks for a strict local saving for
+every rational observer $x$ with $\langle\partial e,x\rangle=1$.
+This still requires a construction. A degree decrease of one in
+hypercohomology guarantees **no decrease** in the rank bound. Even in
+degree one the quotient has yet to supply an algebraic representative
+for the boundary.
 
 ### From the last overlap to signed points
 
@@ -1012,6 +1039,7 @@ arithmetic benchmarks use the same files as the parent revision.
 | [LowerForms](LowerForms.lean) | `low_projection_iso`, `lower_one`, `lower_kernel_iff` | `10785961e088e099a84116aff1d2b1d8d4f12eb3d0aa9afa8003fb4d089507d0` |
 | [DelignePeriods](DelignePeriods.lean) | `forget_zero_iso`, `formTerm`, `deligne_outside`, `deligne_image` | `888205944ca9c957efca5f00b766655fe19cdea211b6df0084e42babb7d4de86` |
 | [DeligneFrame](DeligneFrame.lean) | `missing_rank_eq`, `maximal_deligne_frame`, `deligne_frame_bound`, `frame_gap`, `hodge_iff_no_frame` | `8e4d38d0aae0bb200729cc4ab085eee2930452b0ee7ebd3b3778dc5be6a5a73a` |
+| [ReducedPeriods](ReducedPeriods.lean) | `compareLow_mono`, `reduced_one`, `reduce_lift`, `reduced_image`, `hodge_iff_reduced` | `2c0df40c43af352fd7271d0b0919c96c31d4285b4478f25b8c1f45786d516f07` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
