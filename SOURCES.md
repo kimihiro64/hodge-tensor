@@ -1784,6 +1784,25 @@ shorter than $2^t$. The bound permits blocks with other eigenvalues or
 nontrivial Jordan structure. It does not establish an obstruction for
 arbitrary operator tests or realize the comparison by algebraic cycles.
 
+## Total dimension of a list of templates
+
+[TemplateDimension](LegendreTensor/Mathlib/LinearAlgebra/Matrix/TemplateDimension.lean)
+uses the same determinant argument with a larger finite alphabet.
+Over an algebraically closed field, choose one eigenvalue for each
+letter of each positive-dimensional type. This uses
+`Module.End.exists_eigenvalue` in
+`Mathlib.LinearAlgebra.Eigenspace.Triangularizable`. The letters
+need not have a common eigenvector. Each type now specifies one word.
+
+If these words miss a target, each nonempty type has a letter with a
+wrong eigenvalue. All its copies contribute to the same forbidden
+eigenspace for that letter. A single permitted selection satisfies all
+of the resulting copy bounds, so summing their dimension costs counts
+the whole memory. [PeriodDimension](HodgeBridge/PeriodDimension.lean)
+uses frequency one to separate the actual Fourier response tuples at
+every positive length. The proof applies to the scalar realization of
+this comparison and gives no general upper bound on the geometric cost.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

@@ -8,6 +8,7 @@ import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ClearedReadout
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RowLabels
+import LegendreTensor.Mathlib.LinearAlgebra.Matrix.TemplateDimension
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.TemplatePacking
 
 /-!

@@ -424,6 +424,15 @@ lake -d HodgeBridge build
   the ordinary eigenspaces for the alphabet, counted across the $8t$
   choices. The permitted sums may depend on the input. This leaves open
   templates with that deficit and other realizations of the test.
+- [PeriodDimension](PeriodDimension.lean) allows completely arbitrary
+  complex templates, including operators with other eigenvalues and
+  long Jordan blocks. At every positive length, if the list has fewer
+  than $2^t$ types, one allowed sum uses each positive-dimensional type
+  at most $r$ times. Thus $m$ is at most $r$ times the sum of the listed
+  dimensions. With zero error the list must have at least $2^t$ types.
+  With positive relative error at most $t^{-10}$, a shorter list must
+  have total dimension at least $t^{10}$. This polynomial lower bound
+  still allows subexponential lists of subexponential dimensions.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

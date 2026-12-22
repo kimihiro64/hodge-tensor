@@ -123,6 +123,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector` | `Mathlib/LinearAlgebra/Matrix/RankSelector.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RowLabels` | `Mathlib/LinearAlgebra/Matrix/RowLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.SignedTrace` | `Mathlib/LinearAlgebra/Matrix/SignedTrace.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TemplateDimension` | `Mathlib/LinearAlgebra/Matrix/TemplateDimension.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TemplatePacking` | `Mathlib/LinearAlgebra/Matrix/TemplatePacking.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ThickReadings` | `Mathlib/LinearAlgebra/Matrix/ThickReadings.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TraceQuotient` | `Mathlib/LinearAlgebra/Matrix/TraceQuotient.lean` | project-verified | None |
