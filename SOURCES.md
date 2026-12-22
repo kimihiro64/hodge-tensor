@@ -2359,6 +2359,18 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Testing the unmodified overlap
+
+[DenseOverlap](HodgeBridge/DenseOverlap.lean) uses the pinned
+[neighborhood pair](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/LocalHomology/FundamentalClass.lean#L52) and [vanishing for smooth support](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SmoothSupportPurity.lean#L39)
+at degree zero. The mass test uses
+[PointChains](HodgeBridge/PointChains.lean). The comparison uses
+the actual minimum family, lift and overlap theorem from
+[FiniteOverlapPeriods](HodgeBridge/FiniteOverlapPeriods.lean) and
+the exterior reading from [LevelTests](HodgeBridge/LevelTests.lean).
+The collision test and the condition for shrinking the earlier open
+were developed here.
+
 ## Joint measurements on an analytic overlap
 
 [ExteriorTests](HodgeBridge/ExteriorTests.lean) uses the pinned

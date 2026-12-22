@@ -668,6 +668,10 @@ lake -d HodgeBridge build
   regular sections and the coordinates in the upstream analytic atlas.
 - [ProbeTransition](ProbeTransition.lean) uses a finite family of
   tuples jointly and counts the independent recovered directions.
+- [DenseOverlap](DenseOverlap.lean) tests the original finite
+  witnesses in positive stratum codimension. It also determines
+  when the earlier open can be shrunk to separate an obstacle
+  without losing the unit period.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -711,10 +715,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [d0d0b0e](https://github.com/kimihiro64/hodge-tensor/commit/d0d0b0e274d380d91585a40e5dc57d11b6d073f8),
-a joint measurement of the transition can now give a support without
-an approximation to a single link. The residual upper bound drops
-by the dimension of the recovered directions.
+Compared with [d44501b](https://github.com/kimihiro64/hodge-tensor/commit/d44501b151952c51c34f41b54d57030309195a21),
+the signed bounds are unchanged. The unmodified finite witnesses
+at positive stratum codimension give a unit period and zero
+separated exterior readings simultaneously. Shrinking a patch
+preserves that period under the precise condition below.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
 
@@ -1160,6 +1165,60 @@ for each such class. The chart construction supplies coordinates.
 Whether they or other regular sections detect the required homology
 classes remains open.
 
+### A collision on the original finite witnesses
+
+[DenseOverlap](DenseOverlap.lean) tests the preceding construction
+on the minimum families from **finiteWitness** below. Let the
+smooth piece have codimension $0<k<p$. For every choice of the
+last patch $T$, the earlier open $W$ contains the complement of
+this piece in the current domain. There is a matched pair $(z,d)$
+on this overlap with the following simultaneous values.
+
+| Measurement on the original boundary | Required for joint detection | Proved on this pair |
+| --- | --- | --- |
+| Period of the given class on the union cycle | 1 | 1 |
+| Number of nonzero exterior readings in any proposed finite family | At least 1 | 0 |
+
+The statement holds for every continuous tuple
+$q:T\to\mathbb C^p$ and every set $K$ disjoint from
+$\overline{q(T\cap W)}$. It does not require regularity or
+compactness of $K$. The overlap is dense in $T$. Indeed, the
+degree-zero local relative group vanishes on arbitrarily small
+neighborhoods of the smooth piece, since $0<2k$. A nonempty
+neighborhood entirely inside the piece would give a point
+of total mass one in that group. Hence the whole image $q(T)$
+lies in the closure of the overlap image. The map to the exterior
+therefore extends over $T$ and kills the matched boundary.
+
+**When can the obstacle be separated?** Fix $q$ and $K$. The
+theorem **shrink_iff** determines exactly when some smaller open
+$W'\subseteq W$ satisfies
+
+$$
+T\cup W'=T\cup W,\qquad
+K\cap\overline{q(T\cap W')}=\varnothing.
+$$
+
+There must be an open neighborhood $D$ of $K$ such that
+
+$$
+(T\cup W)\cap\overline{q^{-1}(D)}\subseteq T.
+$$
+
+Here the preimage is a subset of $T$ and the closure is in
+the ambient complex variety. Removing this closure from $W$
+gives the required open. The theorem **finite_witness_collision**
+then supplies a new matched boundary with a unit reading and
+the same original lift. It does not prove a nonzero exterior
+measurement on that new boundary.
+
+The zero-measurement result uses $k>0$. It does not apply to
+the generic stratum $k=0$, arbitrary other covers, or obstacles
+meeting the closure of the overlap image. A minimum family does
+not supply a proof that its analytic union contains a Zariski open
+carrying the lift required by **joint_measure**. Neither a uniform rank saving nor
+a failure of the Hodge conjecture follows.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -1603,6 +1662,7 @@ arithmetic benchmarks use the same files as the parent revision.
 | [MeasuredSupport](MeasuredSupport.lean) | `level_lifts`, `measured_support`, `measured`, `measured_repair`, `silentObserver`, `silentSpan`, `silentPeriods`, `silent_algebraic`, `measured_gap`, `measured_cut`, `hodge_iff_silent` | `33c9f33b424edc33e114a0310cc53cf260a39ef23801c6e47087553716a73a5c` |
 | [CoordinateProbe](CoordinateProbe.lean) | `LocalSection`, `section_levels`, `sectionTuple`, `fromSections`, `sectionTuple_levels`, `chart_sections`, `chart_tests` | `903baefb52ad0d5e23ef2c3e2309699633df1cac9ee428454663f9a32c940d12` |
 | [ProbeTransition](ProbeTransition.lean) | `probeSupport`, `joint_measure`, `joint_support`, `nonlinear_reading`, `hasProbes`, `probes_of_sum`, `probe_support`, `probeSpan`, `probe_gap`, `probe_repair`, `hodge_of_probes` | `5a61390e8f0ce652313bc5ee73f2be2de1ba3cad9eb58e788ae10347f1e00e5f` |
+| [DenseOverlap](DenseOverlap.lean) | `away_meets`, `overlap_adherent`, `raw_exterior_zero`, `confined`, `shrink_iff`, `finite_witness_collision` | `21bcccb6c4c554791497fed803568126ddb12cdd867aaab7d5a9fe9f5792d3f5` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
