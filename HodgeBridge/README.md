@@ -638,6 +638,10 @@ lake -d HodgeBridge build
   for a rank-one saving and bounds the remaining Hodge rank.
 - [ChartSupport](ChartSupport.lean) moves a cycle in normal coordinates
   to detect one fiber even for connected exceptional regions.
+- [TopChart](TopChart.lean) proves the vanishing and injectivity
+  needed to glue lifts across the charts of a compact manifold.
+- [TopCycles](TopCycles.lean) detects nonzero top-degree observers
+  by points and leaves only strictly intermediate codimension.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -681,11 +685,10 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [d05ee9a](https://github.com/kimihiro64/hodge-tensor/commit/d05ee9adb4af37c32f1aa21128296fc782bf59ce),
-the **full gap remains unmeasured**. One product chart now suffices
-to support a transition on a single fiber even when the exceptional
-image has interior. A uniform construction of such charts or other
-algebraic supports is open.
+Compared with [01ee270](https://github.com/kimihiro64/hodge-tensor/commit/01ee270e2b587701fcbe300e2a2f912842d8d24a),
+the signed gap is now zero in every positive codimension at least
+the dimension of the variety. The **full gap remains unmeasured**
+in strictly intermediate codimension.
 
 ### One complex value and the rational rank still needed
 
@@ -757,6 +760,58 @@ One complex value can carry many rationally independent coordinates.
 Neither the number of complex outputs nor a choice of section
 supplies a rank saving. The local and plane comparisons below are
 separate sufficient tests, with their own hypotheses.
+
+### Unconditional support in top degree
+
+Let $D=\dim X$. For every $p>0$ with $D\le p$ the exact signed rank
+difference above is **zero**. This part of the reduction requires no
+chosen projection, chart cover, overlap functional or support.
+For the full statement, [TopCycles](TopCycles.lean) proves
+**hodge_iff_interior**. Its remaining task is to prove the same
+strict local saving for every normalized reduced pair with
+
+$$
+0<p<D.
+$$
+
+At $p=D>0$, take any nonzero rational homology class $x$ in degree
+$2D$. The proof finds an actual complex point and a component of
+the identity fiber over it whose period $a$ on $x$ is nonzero.
+The correction with coefficient $1/a$ has paid rank zero, no
+approximation error and margin $\log 2$. Applying the lift test to
+every observer proves that **all** rational Betti classes in this
+degree are in the cycle span. For $p>D$ the observer itself must
+be zero, so there are no normalized pairs.
+
+| Fixed input with $p>0$ | At 01ee270 | This revision |
+| --- | --- | --- |
+| $p=D$, given only a normalized pair | Point construction required a chart condition | One point suffices |
+| Paid rank for this pair at size one | 1 for the identity | 0 |
+| $p>D$, existence of a unit observer | No exclusion from the chart test alone | Impossible |
+| Signed gap for $p\ge D$ | Chart test conditional | Exactly 0 |
+| Uniform bound of 0 for $0<p<D$ | Open | Open |
+
+[TopChart](TopChart.lean) proves that the complement of any compact
+subset of real $n$-space has zero rational homology in every positive
+degree at least $n$. The proof first expands radially about a point of
+a compact convex set. The motion stays in the complement and ends
+in a map factoring through punctured space. Mayer–Vietoris then handles
+finite unions of compact convex sets. Finite carriers of singular
+homology classes pass the result to arbitrary compact sets.
+
+On a compact manifold this vanishing makes inclusion of an open set
+injective on top homology if the omitted set fits in a chart. Choose
+a finite cover by interiors of closed chart neighborhoods. If $x$
+could avoid every one of the closed neighborhoods, the lifts would
+glue to a lift on the empty open. Thus at least one neighborhood
+blocks $x$. The radial motion of [ChartSupport](ChartSupport.lean)
+now detects a point in this chart. In higher degrees the connecting
+class on the overlap vanishes too, contradicting the obstruction.
+
+For $p<D$ the chart argument would need vanishing in degree $2p$,
+while the Euclidean estimate starts at $2D$. The difference is
+$2(D-p)$ degrees. This is a limitation of this argument. The general
+algebraicity question remains open.
 
 ### Analytic lifts of all missing directions
 
@@ -948,7 +1003,7 @@ of $X$ serves as the algebraic map. For $p\le\dim X$ the unit reading
 then forces $p=\dim X$ and the class is algebraic. This case assumes
 that the exceptional set lies in the chart.
 
-| Same normalized transition with a single chart | Parent | This revision |
+| Same normalized transition with a single chart | Identity or projection test | Chart test |
 | --- | --- | --- |
 | Full support when $f(K)$ can be connected with interior | No general bound from the projection test | One fiber |
 | Paid rank in the identity or constructed correction | 1 for the identity | 0 |
@@ -1187,6 +1242,8 @@ arithmetic benchmarks use the same files as the parent revision.
 | [TransitionSelection](TransitionSelection.lean) | `connected_defect`, `step_fiber`, `select_fibers` | `027f72dd0f512e9f72287ec36bd289ab9c0532fb0f8dca62e72e112a2462e523` |
 | [TransitionSaving](TransitionSaving.lean) | `scalarRepair`, `price_component`, `scalarRepair.saving`, `transition_saving`, `transition_gap`, `contractible_saving`, `finite_transition_saving` | `7b49ca7978cd569053c1a46e2217f8f63fcae57783f61d81e3826e41ab8e3b6c` |
 | [ChartSupport](ChartSupport.lean) | `chart_move`, `centralFiber`, `displace_fiber`, `centralRepair`, `repair_missed`, `chart_support`, `chartPieces`, `pieces_save`, `chart_transition_saving`, `point_chart_support` | `6027496d73ed7fbd4bf96de5750fcbf2bcc1e44222d7a36785cc38712c074000` |
+| [TopChart](TopChart.lean) | `compact_exterior_zero`, `chart_intersection_zero`, `chart_injective` | `e35cd3bd10bf40eae0bd9ac9b987604e46ff5f1200a3cb74002e02cc1b81505d` |
+| [TopCycles](TopCycles.lean) | `missed_chart`, `top_repair`, `top_transition`, `top_span`, `top_inclusion`, `high_observer_zero`, `upper_span`, `upper_gap`, `hodge_iff_interior` | `8f0095280047e7ff3c09151482fd4a723e14039e46497d70aa1a6e8f9bd3ba1d` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

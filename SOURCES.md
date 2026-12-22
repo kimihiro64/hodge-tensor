@@ -2359,6 +2359,42 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## The point construction in top degree
+
+[TopChart](HodgeBridge/TopChart.lean) starts with
+[vanishing on punctured Euclidean space](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/EuclideanVanishing.lean#L70)
+from the pinned Hodge library. The compact convex case uses a radial
+homotopy and the same homotopy invariance as ChartSupport. Finite unions
+use [intersection detection](HodgeBridge/CommonLifts.lean).
+The passage to arbitrary compact sets uses
+[finite carriers](HodgeBridge/FiniteCarrier.lean).
+
+[TopCycles](HodgeBridge/TopCycles.lean) obtains the actual charts from
+the pinned [local complex chart](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Manifold.lean),
+[compressed embedding](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/ChartFundamentalClass.lean#L64) and
+[real coordinate identification](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/LocalHomology/ComplexClass.lean#L43).
+The empty-open calculation follows [CompactImage](HodgeBridge/CompactImage.lean).
+The finite-cover gluing, the chart test and the point correction use
+[CommonLifts](HodgeBridge/CommonLifts.lean),
+[ChartSupport](HodgeBridge/ChartSupport.lean) and
+[TransitionSaving](HodgeBridge/TransitionSaving.lean).
+[OverlapBoundary](HodgeBridge/OverlapBoundary.lean) provides the
+connecting map in higher degrees. The consumers are the period tests
+in [DetectorPeriods](HodgeBridge/DetectorPeriods.lean) and the full
+criterion in [ReducedPeriods](HodgeBridge/ReducedPeriods.lean).
+
+We also examined
+[Euclidean local homology](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/Euclidean.lean),
+[punctured spaces](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/PuncturedEuclidean.lean),
+[chart generators](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/ChartFundamentalClassGenerator.lean),
+[flattened supports](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/FlattenedSupport.lean),
+[normal slices](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/NormalSlicePurity.lean),
+[chain stalks](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/ChainStalk.lean)
+and [point excision](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativePairExcision.lean)
+when choosing the proof. The top-degree case is classical. This
+formalization uses no external assumption that Hodge classes are
+algebraic.
+
 ## Moving observers in normal coordinates
 
 [ChartSupport](HodgeBridge/ChartSupport.lean) uses Mathlib's pinned
