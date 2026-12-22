@@ -2359,6 +2359,42 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Selecting algebraic fibers from analytic transitions
+
+[TransitionFibers](HodgeBridge/TransitionFibers.lean) uses the pinned
+[underlying point of a complex point](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean#L68-L110),
+[coheight at a closed point](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/NormalCoordinates.lean#L68-L81)
+and [analytic preimage of an algebraic closed set](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Support.lean#L174-L184).
+Closedness of the individual points follows by the
+[section argument](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/AlgClosed/Basic.lean#L66-L75)
+and [closed immersion criterion](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.lean#L425).
+The support and component computations specialize
+[flat pullback](HodgeBridge/FlatMaps.lean), [simultaneous avoidance](HodgeBridge/CommonLifts.lean),
+[dimension bounds on complements](HodgeBridge/OpenRefinement.lean) and
+[the supported pairing](HodgeBridge/ClosedSupports.lean).
+
+[TransitionSelection](HodgeBridge/TransitionSelection.lean) uses
+[Zorn's lemma](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Order/Zorn.lean#L126-L135) with
+[finite carriers of singular homology classes](HodgeBridge/FiniteCarrier.lean).
+The maximal open argument, connectedness of its complement and the
+decreasing image dimension calculation are proved here.
+[TransitionSaving](HodgeBridge/TransitionSaving.lean) uses
+[total disconnectedness of countable subsets](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Separation/CompletelyRegular.lean#L319),
+[rank-nullity and the detector gap](HodgeBridge/DetectorPeriods.lean),
+[the analytic boundary](HodgeBridge/ReducedPeriods.lean),
+[the finite overlap witnesses](HodgeBridge/FiniteOverlapPeriods.lean)
+and [the local comparison](HodgeBridge/CoherentPeriods.lean).
+The construction requires a flat map on which the exceptional values
+are totally disconnected. No external algebraicity assertion is used.
+
+The search for a direct local description also inspected the upstream
+[analytic zero-form quotient](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/AnalyticDifferentialForms.lean#L812-L841),
+[holomorphic functions](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/AnalyticSheaf.lean),
+[local constants calculation](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/HolomorphicPoincare.lean#L690-L713)
+and [point excision](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativePairExcision.lean).
+These checks do not establish a general construction of divisors from
+multiplicative transitions.
+
 ## Descent to signed points
 
 [ConstrainedOverlap](HodgeBridge/ConstrainedOverlap.lean) uses the

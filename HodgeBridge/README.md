@@ -630,6 +630,12 @@ lake -d HodgeBridge build
   identity matrix of periods of these lifts modulo algebraic cycles.
 - [ReducedPeriods](ReducedPeriods.lean) recovers the same Betti class
   from a class in degree $2p-1$ after quotienting by rational constants.
+- [TransitionFibers](TransitionFibers.lean) builds a closed support
+  from exceptional values and selects a component detected on it.
+- [TransitionSelection](TransitionSelection.lean) bounds the number of
+  fibers needed by the codimension of a rational homology image.
+- [TransitionSaving](TransitionSaving.lean) uses the selected component
+  for a rank-one saving and bounds the remaining Hodge rank.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -673,10 +679,10 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [9ce57d8](https://github.com/kimihiro64/hodge-tensor/commit/9ce57d885694fc4dca8351fefb45314411bc6a4d),
-the **full gap remains unmeasured**. A new construction lowers the
-degree of the analytic witness by one. The target, maximum matrix
-size formula and verified arithmetic margins are unchanged.
+Compared with [6339510](https://github.com/kimihiro64/hodge-tensor/commit/6339510242216eeb3c5cffc3d7677e060ed35795),
+the **full gap remains unmeasured**. There is now a strict saving
+under a projection condition on an analytic patch. No uniform map
+or patch of this kind has been constructed.
 
 ### One complex value and the rational rank still needed
 
@@ -783,9 +789,9 @@ The empty matrix covers $g=0$.
 The theorem **hodge_iff_no_frame** requires ruling out every positive
 size on every input. Even for one unit entry we still need a geometric
 reason for the observer to detect a cycle, or an arithmetic construction
-forcing a strict saving for that observer. The projection theorem gives
-no such construction. The analytic lift is unconditional. A uniform
-upper bound of zero on the size was open in the parent and remains open.
+forcing a strict saving for that observer. The Deligne lift is
+unconditional. A uniform upper bound of zero on the size was open in
+the parent and remains open.
 
 ### One degree lower
 
@@ -807,10 +813,92 @@ Betti class. The observer and its unit reading are unchanged.
 
 The theorem **hodge_iff_reduced** asks for a strict local saving for
 every rational observer $x$ with $\langle\partial e,x\rangle=1$.
-This still requires a construction. A degree decrease of one in
-hypercohomology guarantees **no decrease** in the rank bound. Even in
-degree one the quotient has yet to supply an algebraic representative
-for the boundary.
+The degree change alone gives no rank bound. The construction below
+handles readings satisfying additional geometric conditions. Producing
+an algebraic representative directly from arbitrary degree-one
+transition functions remains open.
+
+### A support construction that saves one rank
+
+Fix $X,p,e,x$ as in **hodge_iff_reduced**, so $p>0$ and $x$ reads
+one on $v=\partial e$. Take analytic opens $U,V$. The transition
+input is a rational functional on $H_{2p-1}(U\cap V;\mathbb Q)$.
+For each matched overlap cycle and union class, its value is the
+period of $v$ on that class mapped into $X$. This is the existing
+[overlap reading](OverlapBoundary.lean). In particular a class
+from $U$ matches zero and has period zero.
+
+Suppose a flat algebraic map $f:X\to Y$ to another smooth projective
+integral complex variety has $\dim Y\ge p$, and the set
+
+$$
+f\bigl(X(\mathbb C)\setminus U\bigr)
+$$
+
+is totally disconnected. Countability suffices. This is a condition
+on the **image** of the exceptional set. An individual fiber can
+have positive dimension.
+
+[TransitionSelection](TransitionSelection.lean) constructs a larger
+analytic open $D$ with the same homology image as $U$. Write
+$I(U)$ for the image of rational homology in degree $2p$ from $U$
+in $X$, and $B$ for the dimension of the ambient homology in degree
+$2p$. The exceptional values of $D$ form a finite set $S$ satisfying
+
+$$
+|S|+\dim I(U)\le B.
+$$
+
+To see how the selection works, take an observer still present on
+the current open but absent on $U$. Enlarge $U$ maximally while
+keeping that observer absent. Finite carriers justify unions of
+chains. The remaining closed set is connected. A separation would
+give two larger opens carrying the observer, and their union would
+be the full space, so the two lifts would glue. The image of this
+remaining set under $f$ contains at most one point. Intersecting
+with the current open therefore costs at most one exceptional
+value and removes at least one dimension. The selection uses
+classical choice and gives no time bound for an algorithm.
+
+[TransitionFibers](TransitionFibers.lean) takes the inverse image
+of the corresponding closed scheme points. This supplies a closed
+algebraic support $Z$ of codimension at least $p$ and a rational
+class supported on $Z$ mapping to $v$. The proof finds a point
+$z\in Z$ of codimension exactly $p$ whose component period $a$
+on $x$ is nonzero. This also forces $\dim Y=p$.
+
+[TransitionSaving](TransitionSaving.lean) uses the single component
+with coefficient $1/a$. This counts one component for the correction
+and at most $B-\dim I(U)$ fibers for the full support. The scaled
+component recovers the unit reading on $x$. Its class may differ
+from $v$. The proof gives no bound on the degrees of those fibers
+or the height of $1/a$.
+
+| Same normalized pair under the stated conditions | Parent identity | Constructed correction |
+| --- | --- | --- |
+| Size, base, denominator exponent, precision exponent | $1,2,0,1$ | $1,2,0,1$ |
+| Local matrix $C$ | $0$ | $1$ |
+| Residual $Z$ in the matrix test | $1$ | $0$ |
+| Divisible error and real error | $0,0$ | $0,0$ |
+| Paid rank | 1 | 0 |
+| Right side minus left side | $0$ | $\log 2$ |
+
+The parent already had a conditional saving given a detectable cycle.
+The new result constructs such a cycle from the stated analytic and
+geometric data. For $h=\dim H$, the signed rank difference is at most
+$h-1$ on this branch. Thus $h=1$ closes the inclusion on that input.
+We have no proof supplying the required patches and maps on every
+input. No uniform rank improvement is claimed.
+
+The transition test uses rational homology on analytic opens. An
+arbitrary class in the reduced complex does not come with the
+required overlap reading. The theorem **finite_transition_saving**
+uses the readings already constructed by **finiteWitness**. Each
+choice of the last label gives a candidate $U$ formed by erasing that
+label. One successful projection for one such $U$ suffices for that
+observer. The separate theorem **contractible_saving** works on a
+contractible first patch with countably many exceptional values and
+requires no overlap reading.
 
 ### From the last overlap to signed points
 
@@ -1040,6 +1128,9 @@ arithmetic benchmarks use the same files as the parent revision.
 | [DelignePeriods](DelignePeriods.lean) | `forget_zero_iso`, `formTerm`, `deligne_outside`, `deligne_image` | `888205944ca9c957efca5f00b766655fe19cdea211b6df0084e42babb7d4de86` |
 | [DeligneFrame](DeligneFrame.lean) | `missing_rank_eq`, `maximal_deligne_frame`, `deligne_frame_bound`, `frame_gap`, `hodge_iff_no_frame` | `8e4d38d0aae0bb200729cc4ab085eee2930452b0ee7ebd3b3778dc5be6a5a73a` |
 | [ReducedPeriods](ReducedPeriods.lean) | `compareLow_mono`, `reduced_one`, `reduce_lift`, `reduced_image`, `hodge_iff_reduced` | `2c0df40c43af352fd7271d0b0919c96c31d4285b4478f25b8c1f45786d516f07` |
+| [TransitionFibers](TransitionFibers.lean) | `defect_depth`, `detect_inside`, `from_first_zero`, `fibers_carry`, `fiber_witness` | `1fd1c3a3ebb52724be55b30a77226e6d82916347cf67d4bf478de8b589c01d8f` |
+| [TransitionSelection](TransitionSelection.lean) | `connected_defect`, `step_fiber`, `select_fibers` | `027f72dd0f512e9f72287ec36bd289ab9c0532fb0f8dca62e72e112a2462e523` |
+| [TransitionSaving](TransitionSaving.lean) | `scalarRepair`, `price_component`, `scalarRepair.saving`, `transition_saving`, `transition_gap`, `contractible_saving`, `finite_transition_saving` | `7b49ca7978cd569053c1a46e2217f8f63fcae57783f61d81e3826e41ab8e3b6c` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
