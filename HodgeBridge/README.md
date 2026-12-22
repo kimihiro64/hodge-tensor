@@ -614,6 +614,12 @@ lake -d HodgeBridge build
   finitely many point classes with one common denominator.
 - [PointPeriods](PointPeriods.lean) proves `hodge_iff_point_descent`
   for the same observer and every choice of last patch.
+- [RationalFiltration](RationalFiltration.lean) identifies the images
+  of the two filtered representatives over the rationals.
+- [PeriodDetector](PeriodDetector.lean) finds one complex functional
+  for the full rational domain in a fixed degree.
+- [DetectorPeriods](DetectorPeriods.lean) proves the signed rank formula
+  and `hodge_iff_joint_rank` through the point descent criterion.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -657,10 +663,80 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [350e057](https://github.com/kimihiro64/hodge-tensor/commit/350e057f4be17cf249861de54dad35d75df051c4),
-the overlap test now reaches degree zero for every positive $p$.
-The original observer stays fixed. The rank gap is still one at the
-identity parameters and the plane excess is still $27M$ bits.
+Compared with [8dc0114](https://github.com/kimihiro64/hodge-tensor/commit/8dc011478662401965a147e2a2131a1ca763f18c),
+the **full gap remains unmeasured**. We now have a formula for it
+over the rationals. The best verified arithmetic margins are unchanged.
+
+### One complex value and the rational rank still needed
+
+Fix a smooth projective integral complex variety and $p>0$. Let
+$V$ be its rational Betti cohomology in degree $2p$, $H$ the Hodge
+subspace and $A$ the span of algebraic cycle classes in $V$.
+
+[RationalFiltration](RationalFiltration.lean) proves that conjugation
+fixes the comparison image of every rational class. Thus the two
+filtered lifts have equal images. [PeriodDetector](PeriodDetector.lean)
+constructs a single complex linear form on de Rham cohomology that
+vanishes on the entire filtration step $F^p$. Its restriction $P$
+along the rational comparison satisfies
+
+$$
+P:V\to\mathbb C,\qquad \ker P=H.
+$$
+
+### A finite choice for each merge
+
+Write $d=\dim_{\mathbb Q} V$. For any two rational-linear readings
+$f,g:V\to\mathbb C$, the new
+[coefficient theorem](../LegendreTensor/Mathlib/LinearAlgebra/CyclotomicSeparation.lean)
+gives an index $0\le j<\max(1,2d)$ such that, simultaneously for all
+$v\in V$,
+
+$$
+f(v)+\zeta_j g(v)=0\quad\Longleftrightarrow\quad f(v)=g(v)=0,
+\qquad \zeta_j=\exp(2\pi i/2^{j+2}).
+$$
+
+The theorem gives the forward implication. The reverse follows by
+substitution. A failed coefficient adds an independent
+condition on pairs of readings. A linear map over the preceding
+field preserves all earlier cancellations and breaks the new one.
+The original nonzero pair still satisfies every condition. This
+bounds the number of failures in a space of complex dimension $2d$.
+
+The detector proof uses this finite list when shrinking the rational
+kernel. The field degree of $\zeta_j$ is $2^{j+1}$. The proof gives
+no height bound on the starting forms or effective test for exact
+cancellation. It still uses linear separation and a minimum kernel.
+
+### What remains after the merge
+
+Define $J(v)=(P(v),v+A)$. [DetectorPeriods](DetectorPeriods.lean)
+proves the signed identity `detector_gap`
+
+$$
+\dim_{\mathbb Q} J(V)-\dim_{\mathbb Q} P(V)
+=\dim_{\mathbb Q} H-\dim_{\mathbb Q}(H\cap A).
+$$
+
+`hodge_iff_joint_rank` requires the left side to be at most
+zero for one such form in every positive codimension on every
+variety. A rational-linear section on the image of $P$ exists
+unconditionally. The residual lies in $H$. Showing that one section
+recovers every period with no strict local saving remains open.
+This is where the proof needs algebraicity of the residual. The
+reverse implication uses the same unit observer from point descent.
+
+| Test on the same inputs | Parent | This revision | Required |
+| --- | --- | --- | --- |
+| Uniform proof of a nonpositive signed rank difference | Open | Open | Required for all inputs |
+| Strict rank units saved in the identity construction | 0 | 0 | At least 1 |
+| Excess for the exhibited plane weight | $27M$ bits | $27M$ bits | At most 0 |
+
+One complex value can carry many rationally independent coordinates.
+Neither the number of complex outputs nor a choice of section
+supplies a rank saving. The local and plane comparisons below are
+separate sufficient tests, with their own hypotheses.
 
 ### From the last overlap to signed points
 
@@ -735,7 +811,7 @@ fail the arithmetic comparison.
 
 | Test | Parent | This revision | Required |
 | --- | --- | --- | --- |
-| Location of a unit reading | Each last overlap in degree $2p-1$ | Signed points in degree zero for each last overlap | One witness with a strict saving |
+| Location of a unit reading | Signed points in degree zero | Signed points in degree zero | One witness with a strict saving |
 | Reading on the stated kernel if gluing fails | 1 | 1 | 0 for an extension from $W$ |
 | Guaranteed matrix rank decrease at the identity threshold | 0 | 0 | At least 1 |
 
@@ -872,3 +948,27 @@ is a separate measurement from the $27M$ bits of the plane comparison.
 [BoundaryPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/BoundaryPrice.lean)
 retain the earlier bound for $t\ge8$. The optimum for unrestricted
 matrix limits remains unmeasured.
+
+<details>
+<summary>Lean declarations and source hashes for this comparison</summary>
+
+The hashes below are SHA-256 digests of the Lean sources. The unchanged
+arithmetic benchmarks use the same files as the parent revision.
+
+| Module | Declarations | SHA-256 |
+| --- | --- | --- |
+| [CyclotomicSeparation](../LegendreTensor/Mathlib/LinearAlgebra/CyclotomicSeparation.lean) | `binaryField_dimension`, `exists_binaryRoot_kernel` | `2a82480600a075016ce50a9afafecf3cab0828c12eec2f0e8109a4c8ad9c1da7` |
+| [RationalFiltration](RationalFiltration.lean) | `comparison_fixed`, `hodge_mem_iff_single` | `94f6375a6add1de4325ed38a135d947d25da8326a7e2991aed8696686fad318e` |
+| [PeriodDetector](PeriodDetector.lean) | `combine_forms`, `detector_exists` | `2423d2c48d788011079580c990e899b9d326c4896f3b5e4ec64fc6cae23a6520` |
+| [DetectorPeriods](DetectorPeriods.lean) | `detector_gap`, `hodge_iff_joint_rank` | `89ede34aaa6e3a02a4eaf0967393e054f06d46f7282c0cbc40d887db42e22111` |
+| [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
+| [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
+| [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
+| [PointPeriods](PointPeriods.lean) | `hodge_iff_point_descent` | `8dc243db5c1f6ab3ffb42dfe4e714c36ccd348cc238ca1d90cacdbb1b644785e` |
+| [JointPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/JointPrice.lean) | `rankBill` | `cdd39f955965d1e388cf5d503087b5d8a5e2a226be908a1a6c26b3ed2c9687c7` |
+| [SupportPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/SupportPrice.lean) | `support_price` | `bae7edbd73b865039e0c4e1914754c9e6045c7997de898bba76dc9874b62d762` |
+| [SelectedPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/SelectedPrice.lean) | `exact_cost`, `selected_price` | `dec13ab9758bf75a8ae6267d25276d92b74587db0dc24c3a48d03987963669e2` |
+| [CurvePrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/CurvePrice.lean) | `curve_price` | `e4a474701fe10935a297ce701cc7d964d9c54d48b9f6a1a1bcc367e824a9af8c` |
+| [BoundaryPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/BoundaryPrice.lean) | `boundary_price` | `8fff9257315545be8f6d455abcab267cc42053e59b13f3bc4abc493d838b9b35` |
+
+</details>

@@ -102,6 +102,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.BaseLocusObstruction` | `Mathlib/LinearAlgebra/BaseLocusObstruction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ContactMinors` | `Mathlib/LinearAlgebra/ContactMinors.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.ContactRelations` | `Mathlib/LinearAlgebra/ContactRelations.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.CyclotomicSeparation` | `Mathlib/LinearAlgebra/CyclotomicSeparation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.CliffordRecovery` | `Mathlib/LinearAlgebra/CliffordRecovery.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DeterminantDescent` | `Mathlib/LinearAlgebra/DeterminantDescent.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples` | `Mathlib/LinearAlgebra/DistinctSamples.lean` | project-verified | None |

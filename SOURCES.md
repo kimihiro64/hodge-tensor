@@ -2293,6 +2293,30 @@ The [neighborhood criterion](HodgeBridge/NeighborhoodPeriods.lean)
 and [arithmetic comparison](HodgeBridge/ConiveauPeriods.lean)
 apply to this observer. The required strict saving remains open.
 
+## Testing the filtration with one complex form
+
+[RationalFiltration](HodgeBridge/RationalFiltration.lean) uses the pinned
+[constant sheaf coefficient map](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L80-L106),
+the [conjugation map of complexes](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/HolomorphicDeRham.lean#L541-L557)
+and [transport of conjugation and definition of Hodge classes](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L864-L921).
+The proof follows the [upstream scalar compatibility calculation](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L193-L251)
+for the functorial passage from sheaves to complexes, with the identity
+that complex conjugation fixes rational scalars.
+
+[PeriodDetector](HodgeBridge/PeriodDetector.lean) uses
+[the complex filtration submodule](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L803-L809),
+finite rational dimension from [ComparisonRelations](HodgeBridge/ComparisonRelations.lean),
+and [the finite choice of coefficients](LegendreTensor/Mathlib/LinearAlgebra/CyclotomicSeparation.lean).
+The latter uses Mathlib's primitive complex roots, the cyclotomic
+minimal polynomial, the degree of a simple extension, and linear
+separation over an intermediate field. The proof that each new
+failure imposes an independent equation on pairs of readings and
+the application to the minimum rational kernel are local.
+[DetectorPeriods](HodgeBridge/DetectorPeriods.lean) uses rank-nullity
+on the rational comparison and its product with the cycle quotient.
+The signed rank test is equivalent to the full conjecture. No general
+proof that the rank difference vanishes is asserted.
+
 ## Descent to signed points
 
 [ConstrainedOverlap](HodgeBridge/ConstrainedOverlap.lean) uses the

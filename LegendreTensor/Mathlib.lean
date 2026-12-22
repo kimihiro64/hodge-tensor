@@ -3,6 +3,7 @@ import LegendreTensor.Mathlib.Analysis.MatrixEstimates
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory
 import LegendreTensor.Mathlib.LinearAlgebra
 import LegendreTensor.Mathlib.LinearAlgebra.AlternatingInterpolation
+import LegendreTensor.Mathlib.LinearAlgebra.CyclotomicSeparation
 import LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples
 import LegendreTensor.Mathlib.LinearAlgebra.LatticeRetraction
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix

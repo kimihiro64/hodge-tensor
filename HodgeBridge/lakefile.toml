@@ -2,7 +2,7 @@ name = "HodgeBridge"
 version = "0.1.0"
 reservoir = false
 packagesDir = "../.lake/packages"
-defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement", "SplitPeriods", "SharedPeriods", "PeriodTemplates", "PeriodDimension", "PlanePeriods", "PlaneOperators", "PeriodExchange", "PeriodBlocks", "PeriodWires", "PeriodSpectrum", "PeriodCorrection", "PeriodWidth", "PeriodRectangle", "PeriodTradeoff", "PeriodSupport", "PeriodSelection", "FilteredSlots", "CurvePeriods", "BoundaryPeriods", "OpenRefinement", "LocalReadings", "CoherentPeriods", "ConiveauStep", "CleanBoundary", "ConiveauPeriods", "RelativeCut", "LocalPurity", "NeighborhoodPeriods", "FiniteCarrier", "OverlapBoundary", "FiniteOverlapPeriods", "ConstrainedOverlap", "PointChains", "PointPeriods"]
+defaultTargets = ["CycleObserver", "SignedSlot", "SignedPowers", "PowerPeriods", "CompactImage", "OpenChains", "BettiSlot", "BettiContraction", "UniformContraction", "ContractionSpecialization", "BaireSpecialization", "CapRecovery", "ComponentPurity", "ConjugateCycles", "ComparisonRelations", "GeometricReduction", "FiniteRecovery", "SupportDescent", "SupportPairing", "SupportRestriction", "SupportNaturality", "SupportTransfer", "PeriodRecovery", "PeriodSpecialization", "AdelicSpecialization", "CommonLifts", "ClosedSupports", "UniformSupport", "FlatMaps", "FiberSection", "FlatPullback", "FiberSelection", "ProductDifference", "JointPeriods", "PeriodPowers", "PeriodLabels", "PeriodFrame", "FrameArithmetic", "FrameCosts", "PeriodLattice", "IntegralSamples", "PrimeProjection", "PrimeProducts", "FilteredReadings", "PeriodCharacters", "PeriodAgreement", "SplitPeriods", "SharedPeriods", "PeriodTemplates", "PeriodDimension", "PlanePeriods", "PlaneOperators", "PeriodExchange", "PeriodBlocks", "PeriodWires", "PeriodSpectrum", "PeriodCorrection", "PeriodWidth", "PeriodRectangle", "PeriodTradeoff", "PeriodSupport", "PeriodSelection", "FilteredSlots", "CurvePeriods", "BoundaryPeriods", "OpenRefinement", "LocalReadings", "CoherentPeriods", "ConiveauStep", "CleanBoundary", "ConiveauPeriods", "RelativeCut", "LocalPurity", "NeighborhoodPeriods", "FiniteCarrier", "OverlapBoundary", "FiniteOverlapPeriods", "ConstrainedOverlap", "PointChains", "PointPeriods", "RationalFiltration", "PeriodDetector", "DetectorPeriods"]
 
 [[require]]
 name = "LegendreTensor"
@@ -247,3 +247,12 @@ name = "PointChains"
 
 [[lean_lib]]
 name = "PointPeriods"
+
+[[lean_lib]]
+name = "RationalFiltration"
+
+[[lean_lib]]
+name = "PeriodDetector"
+
+[[lean_lib]]
+name = "DetectorPeriods"
