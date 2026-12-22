@@ -528,6 +528,22 @@ lake -d HodgeBridge build
   separate assumptions on the scale or the paths. The construction
   of a system in the local tensor semiring and the geometric source
   of cheap local representations remain open.
+- [PeriodTradeoff](PeriodTradeoff.lean) strengthens the conditional
+  dimension bound to $D^{56}>2^t$. It prices the product and rank
+  correction separately at one point and adds their values before
+  taking logs. The two paths meet at all three tables. Restricting
+  to the sites on these paths gives $w\le 21/10$ for $M\ge780$.
+  The new estimate uses the original placement hypothesis with
+  $M\ge21840$. A Euclidean spectral system supplies this placement
+  for the chosen prime at every $t\ge7$.
+
+  Let $A=m^C2^M$ be the full controller dimension. The dimension
+  bound holds for the same local approximation whenever
+  $39\log A\le M\log(t^6/294912)$. The previous depth and memory
+  bounds imply this test. The full comparison keeps every positive
+  packing parameter and still applies when this sufficient memory
+  test fails. A spectral realization and the geometric construction
+  of small operator lists remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

@@ -169,6 +169,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyRestriction` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyRestriction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyWeight` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyWeight.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CorrectionCost` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CorrectionCost.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CostFrontier` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CostFrontier.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutCorrection` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutCorrection.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutInterpolation` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutInterpolation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutMaximum` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutMaximum.lean` | project-verified | None |
@@ -182,6 +183,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ErrorOrder` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ErrorOrder.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangePrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangePrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangeRectangle` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangeRectangle.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangeTradeoff` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangeTradeoff.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExtensionTest` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExtensionTest.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExteriorCharge` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExteriorCharge.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExteriorDegree` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExteriorDegree.lean` | project-verified | None |
@@ -199,6 +201,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.IndexTransport` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/IndexTransport.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Interpolation` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Interpolation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.JointCaps` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/JointCaps.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.JointPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/JointPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.LabelGeometry` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/LabelGeometry.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.LabelHull` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/LabelHull.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.LabelNetwork` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/LabelNetwork.lean` | project-verified | None |
@@ -223,6 +226,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.OrderGaps` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/OrderGaps.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.OrderOptimum` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/OrderOptimum.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.OrderPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/OrderPrices.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PackedPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PackedPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PartitionDiagonal` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PartitionDiagonal.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PartitionPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PartitionPrices.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PassPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PassPrice.lean` | project-verified | None |
@@ -249,6 +253,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Semiring` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Semiring.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SharedCut` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SharedCut.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SharedProduct` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SharedProduct.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SharpRectangle` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SharpRectangle.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SiteContraction` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SiteContraction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SitePrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SitePrices.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SpectralComparison` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SpectralComparison.lean` | project-verified | None |

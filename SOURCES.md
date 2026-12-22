@@ -1998,6 +1998,43 @@ one monotone point and a positive scale realizing the distances on
 the occupied set. We have not imported the upstream proofs or verified
 the comparison between the two tensor semirings.
 
+## Keeping both costs in the exchange
+
+The following refinement is local to this project. It starts from
+[the interpolated exchange](LegendreTensor/Mathlib/LinearAlgebra/Matrix/WireExchange.lean),
+before the two summands are bounded by the same cap. For $M=tq^2$,
+$C=8tq+q^2$, total listed dimension $D$ and full controller dimension
+$A=m^C2^M$, define the two log costs at each integer $h>0$ by
+
+$$
+P_h=\log\frac{h+1}{h}+\frac{78}{M}\log((h+1)D^C),
+\qquad
+R=\frac{13}{M}\log A-\frac13\log\frac{t^6}{294912}.
+$$
+
+[PackedPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/PackedPrice.lean)
+charges row padding once and short-wire detours at the padded width.
+[JointPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/JointPrice.lean)
+uses the rank allowance on the middle third. Both network values
+are bounded relative to the same straight transport. Interpolation
+then gives the necessary inequality
+
+$$
+\exp(4\log(2)/w)\le \exp(P_h/w)+\exp(R/w).
+$$
+
+[SharpRectangle](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/SharpRectangle.lean)
+regroups to the occupied sites. The external and short paths share
+the tables, so their union gives a scale at most $2+78/M$.
+[CostFrontier](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/CostFrontier.lean)
+shows that $w\le21/10$ and $R\le0$ force $P_h>3\log 2$.
+[ExchangeTradeoff](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangeTradeoff.lean)
+selects the scale before the local list and packing parameter.
+At $h=8$ the full bound gives $2^t<D^{56}$ for $M\ge21840$.
+[PeriodTradeoff](HodgeBridge/PeriodTradeoff.lean) uses the original
+period coefficients. The comparison retains the local approximation
+and spectral inputs.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
