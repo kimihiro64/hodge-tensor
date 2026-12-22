@@ -2359,6 +2359,22 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Pulling a detected point back to its fiber
+
+[TopPush](HodgeBridge/TopPush.lean) uses
+[TopCycles](HodgeBridge/TopCycles.lean) for the point detected by
+the singular pushforward and [FlatMaps](HodgeBridge/FlatMaps.lean)
+for the supported pullback, its period and the codimension bound.
+The support comparison on the target uses
+[ClosedSupports](HodgeBridge/ClosedSupports.lean) and the component
+period test. The component on the source comes from
+[TransitionFibers](HodgeBridge/TransitionFibers.lean) and is priced by
+[TransitionSaving](HodgeBridge/TransitionSaving.lean).
+The restriction rank argument applies the dual-coordinate proof of
+[DeligneFrame](HodgeBridge/DeligneFrame.lean) on the common kernel.
+[DetectorPeriods](HodgeBridge/DetectorPeriods.lean) supplies the signed
+comparison. This step uses the same pinned libraries as those files.
+
 ## The point construction in top degree
 
 [TopChart](HodgeBridge/TopChart.lean) starts with

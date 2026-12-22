@@ -642,6 +642,8 @@ lake -d HodgeBridge build
   needed to glue lifts across the charts of a compact manifold.
 - [TopCycles](TopCycles.lean) detects nonzero top-degree observers
   by points and leaves only strictly intermediate codimension.
+- [TopPush](TopPush.lean) constructs a detected fiber and restricts
+  the remaining Hodge periods to the common kernel of top pushforwards.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -685,10 +687,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [01ee270](https://github.com/kimihiro64/hodge-tensor/commit/01ee270e2b587701fcbe300e2a2f912842d8d24a),
-the signed gap is now zero in every positive codimension at least
-the dimension of the variety. The **full gap remains unmeasured**
-in strictly intermediate codimension.
+Compared with [9e1d767](https://github.com/kimihiro64/hodge-tensor/commit/9e1d767aa6f8ac5666d92245beac0ca77c1943de),
+a nonzero pushforward along a flat map to a target of dimension $p$
+now gives one detected fiber without a chart hypothesis. The **full
+gap remains unmeasured** on the common kernel in intermediate
+codimension. The gap is still zero for positive $p\ge\dim X$.
 
 ### One complex value and the rational rank still needed
 
@@ -812,6 +815,54 @@ For $p<D$ the chart argument would need vanishing in degree $2p$,
 while the Euclidean estimate starts at $2D$. The difference is
 $2(D-p)$ degrees. This is a limitation of this argument. The general
 algebraicity question remains open.
+
+### Top-degree detection in intermediate codimension
+
+[TopPush](TopPush.lean) applies the point construction to the same
+observer in any strictly intermediate codimension. For $0<p<D$, let
+
+$$
+W=\bigcap_{f:X\to Y}\ker\left(f_*:H_{2p}(X,\mathbb Q)\to H_{2p}(Y,\mathbb Q)\right),
+$$
+
+where $f$ ranges over flat algebraic maps to smooth projective
+integral complex varieties of dimension $p$. No choice of analytic
+patch enters the test.
+
+If $x$ is outside $W$, choose a map with $f_*x\ne0$. The top-degree
+theorem supplies a point $y$ whose class detects $f_*x$. Pulling its
+supported class back gives a nonzero reading on $x$ supported on the
+actual fiber over $y$. Flatness gives codimension at least $p$.
+The proof finds a codimension-$p$ component in this fiber with period
+$a\ne0$ on $x$. Its coefficient $1/a$ realizes the unit correction,
+independently of how many other maps could detect the same observer.
+
+| Normalized observer in intermediate codimension | At 9e1d767 | This revision |
+| --- | --- | --- |
+| Nonzero top pushforward, no chart supplied | Identity costs rank 1 | One fiber, one component, rank 0 |
+| Margin at size one in this case | 0 for the identity | $\log 2$ |
+| Uniform strict saving in the common kernel | Open | Open |
+
+For the full signed comparison, restrict the periods of $H$ to $W$
+and call the resulting linear map $R:H\to W^*$. For $h=\dim H$ and
+$g=\dim J(V)-\dim P(V)$, the theorem **push_gap** gives
+
+$$
+g\le\mathrm{rank}(R),\qquad
+\mathrm{rank}(R)+\dim\ker R=h.
+$$
+
+Every observer in a Deligne frame belongs to $W$. The restricted
+periods still pair as the identity with those observers, so the size
+of the frame is bounded by this single rank. The proof requires no
+independence among the maps $f$. We have no uniform positive lower
+bound on $\dim\ker R$. In particular this estimate can still give
+$g\le h$.
+
+The remaining implication in **hodge_iff_push_kernel** asks for a
+strict saving on every normalized reduced pair with $0<p<D$ and
+$x\in W$. The fiber construction makes no assertion that such an
+observer is absent.
 
 ### Analytic lifts of all missing directions
 
@@ -1244,6 +1295,7 @@ arithmetic benchmarks use the same files as the parent revision.
 | [ChartSupport](ChartSupport.lean) | `chart_move`, `centralFiber`, `displace_fiber`, `centralRepair`, `repair_missed`, `chart_support`, `chartPieces`, `pieces_save`, `chart_transition_saving`, `point_chart_support` | `6027496d73ed7fbd4bf96de5750fcbf2bcc1e44222d7a36785cc38712c074000` |
 | [TopChart](TopChart.lean) | `compact_exterior_zero`, `chart_intersection_zero`, `chart_injective` | `e35cd3bd10bf40eae0bd9ac9b987604e46ff5f1200a3cb74002e02cc1b81505d` |
 | [TopCycles](TopCycles.lean) | `missed_chart`, `top_repair`, `top_transition`, `top_span`, `top_inclusion`, `high_observer_zero`, `upper_span`, `upper_gap`, `hodge_iff_interior` | `8f0095280047e7ff3c09151482fd4a723e14039e46497d70aa1a6e8f9bd3ba1d` |
+| [TopPush](TopPush.lean) | `push_repair`, `pushKernel`, `save_outside_kernel`, `restrictedPeriods`, `restricted_frame`, `push_gap`, `hodge_iff_push_kernel` | `a62d0c1b827ce06302738148d572e92a4e7910afc03f569e1fb4d6c448e92403` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
