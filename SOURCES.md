@@ -2265,6 +2265,34 @@ of [ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean). The missing
 input is the construction of a common correction from the filtered
 representatives.
 
+## The finite overlap calculation
+
+[FiniteCarrier](HodgeBridge/FiniteCarrier.lean) uses compactness of the
+image of a standard simplex, the coproduct description of the chain
+groups and injectivity of the chain map for a subspace. The pinned
+[singular simplex lift](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/SubsetChains.lean#L117)
+and [naturality of simplex generators](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicTopology/Singular/Cap/Simplicial.lean#L375)
+were consulted for the maps. The proof constructs the lift directly
+for nested opens. It needs no finite subcover of a noncompact open.
+
+[OverlapBoundary](HodgeBridge/OverlapBoundary.lean) uses the
+[short exact sequence of singular chains](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean#L251-L280),
+[naturality of relative projection](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativeHomotopyInvariance.lean#L197)
+and [positive-degree vanishing on a contractible space](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Contractible.lean#L93).
+The homology boundary identifies the relative group of the last patch
+with the homology of the overlap one degree lower. Exactness and the
+chain projection in [RelativeCut](HodgeBridge/RelativeCut.lean)
+determine which overlap cycles can carry an absolute period.
+
+[FiniteOverlapPeriods](HodgeBridge/FiniteOverlapPeriods.lean)
+uses [contractible neighborhoods](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Manifold.lean#L227)
+inside the neighborhoods supplied by [LocalPurity](HodgeBridge/LocalPurity.lean).
+The proof minimizes the number of added patches carrying a unit reading,
+then varies the last patch while preserving the same homology class.
+The [neighborhood criterion](HodgeBridge/NeighborhoodPeriods.lean)
+and [arithmetic comparison](HodgeBridge/ConiveauPeriods.lean)
+apply to this observer. The required strict saving remains open.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

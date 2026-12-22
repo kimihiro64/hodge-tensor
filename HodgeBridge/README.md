@@ -601,6 +601,13 @@ lake -d HodgeBridge build
 - [NeighborhoodPeriods](NeighborhoodPeriods.lean) proves
   `hodge_iff_neighborhood_gluing` and tests the same observer against
   all covering neighborhoods after every deeper deletion.
+- [FiniteCarrier](FiniteCarrier.lean) lifts a homology class to a
+  finite part of an arbitrary cover.
+- [OverlapBoundary](OverlapBoundary.lean) identifies the exact
+  kernel on the overlap with a contractible patch.
+- [FiniteOverlapPeriods](FiniteOverlapPeriods.lean) proves
+  `hodge_iff_finite_overlap` with one shared class across all choices
+  of the last patch of a minimum family.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -644,9 +651,50 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [5f9062d](https://github.com/kimihiro64/hodge-tensor/commit/5f9062d5bee15463ebe765bab5827a01c2ea6417),
-the local vanishing step is proved. Gluing those local results
-remains open. The dimension, matrix and plane margins are unchanged.
+Compared with [2f085b6](https://github.com/kimihiro64/hodge-tensor/commit/2f085b669072176cfa0cdf7c30e468eeaf0a7408),
+the global gluing problem now has a finite witness whenever a unit
+period survives. The reduction lowers the homology degree of the
+test by one. The arithmetic margins are unchanged.
+
+### A finite family and one shared period
+
+Start with the open $U$ off the selected smooth piece inside $R$,
+as defined below. Add contractible open patches, each contained in
+a neighborhood where the relative class vanishes. If a unit period
+exists on $R$, [FiniteOverlapPeriods](FiniteOverlapPeriods.lean)
+finds a family of minimum cardinality $m$ carrying such a period.
+Every family of fewer eligible patches gives zero, including
+every single patch. Thus $2\le m<\infty$. There is no uniform
+upper bound on $m$ in the proof.
+
+Fix the resulting degree $2p$ class on $R$. Pick **any** of the
+$m$ patches as the last patch $T$. Let $W$ be $U$ together with
+the other patches. There is a cycle class $z$ in degree $2p-1$ on
+the overlap and a rational functional $b$ there with
+
+$$
+z\in\ker\big(H_{2p-1}(T\cap W)\to H_{2p-1}(W)\big),
+\qquad b(z)=1.
+$$
+
+Each choice of last patch recovers the same class on $R$, and thus
+the same ambient observer. The corresponding $b$ cannot come from
+$W$, since every functional from $W$ reads zero on $z$. These $m$
+tests give one period. Counting them as $m$ independent tensor
+coordinates would require a separate argument.
+
+The theorem `hodge_iff_finite_overlap` requires one witness with a
+strict local matrix saving whenever witnesses exist for an input.
+The proof quantifies over all varieties, both filtered representatives,
+all eligible smooth pieces and every relative reading. A failure of
+gluing yields an exclusion after which **all** minimum-size witnesses
+fail the arithmetic comparison.
+
+| Test | Parent | This revision | Required |
+| --- | --- | --- | --- |
+| Location of a unit reading | Covering neighborhood | Each last overlap of one finite family | One witness with a strict saving |
+| Reading on the stated kernel if gluing fails | Unmeasured here | 1 | 0 for an extension from $W$ |
+| Guaranteed matrix rank decrease at the identity threshold | 0 | 0 | At least 1 |
 
 ### What must glue
 
