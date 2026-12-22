@@ -2359,6 +2359,38 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Maps defined on an open
+
+[OpenFiber](HodgeBridge/OpenFiber.lean) uses the pinned
+[scheme of the open and its inclusion](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Open.lean#L43-L51)
+and [coheight under a strictly monotone map](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Order/KrullDimension.lean#L325).
+The specialization argument uses the Noetherian induction of
+[CommonLifts](HodgeBridge/CommonLifts.lean).
+
+[OpenPush](HodgeBridge/OpenPush.lean) uses the upstream
+[underlying point of an image](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean#L202),
+[continuity on complex points](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean#L368),
+[openness of the analytic locus](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Basic.lean#L95)
+and [homeomorphism for an open subscheme](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Open.lean#L173).
+[OpenRefinement](HodgeBridge/OpenRefinement.lean) preserves the specified
+lift on a further complement. We combine the radial argument of
+[ChartSupport](HodgeBridge/ChartSupport.lean) with the pinned
+[connectedness of the complex points](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicGeometry/ComplexPoint/SmoothConnected.lean#L36)
+to move the target point detected by [TopCycles](HodgeBridge/TopCycles.lean).
+[FiberSelection](HodgeBridge/FiberSelection.lean#L163) supplies a closed
+point with the required dimension bound. Mathlib provides the
+[closed point section](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/AlgClosed/Basic.lean#L52-L63)
+and [uniqueness on complex points](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicGeometry/AlgClosed/Basic.lean#L89).
+[TransitionFibers](HodgeBridge/TransitionFibers.lean) detects a component
+of the closed inverse image.
+
+[OpenKernel](HodgeBridge/OpenKernel.lean) applies the same
+[frame argument](HodgeBridge/DeligneFrame.lean) as
+[TopPush](HodgeBridge/TopPush.lean) to the span of surviving observers.
+It uses [ReducedPeriods](HodgeBridge/ReducedPeriods.lean) and
+[TransitionSaving](HodgeBridge/TransitionSaving.lean) for the strict
+comparison on a normalized transition.
+
 ## Pulling a detected point back to its fiber
 
 [TopPush](HodgeBridge/TopPush.lean) uses

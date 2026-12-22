@@ -644,6 +644,12 @@ lake -d HodgeBridge build
   by points and leaves only strictly intermediate codimension.
 - [TopPush](TopPush.lean) constructs a detected fiber and restricts
   the remaining Hodge periods to the common kernel of top pushforwards.
+- [OpenFiber](OpenFiber.lean) controls the closure of a fiber without
+  adding components from the base locus.
+- [OpenPush](OpenPush.lean) detects a component using a map on a
+  Zariski open and proves independence of the chosen lift.
+- [OpenKernel](OpenKernel.lean) bounds the rank remaining after all
+  available lifts have been tested.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -687,11 +693,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [9e1d767](https://github.com/kimihiro64/hodge-tensor/commit/9e1d767aa6f8ac5666d92245beac0ca77c1943de),
-a nonzero pushforward along a flat map to a target of dimension $p$
-now gives one detected fiber without a chart hypothesis. The **full
-gap remains unmeasured** on the common kernel in intermediate
-codimension. The gap is still zero for positive $p\ge\dim X$.
+Compared with [251f891](https://github.com/kimihiro64/hodge-tensor/commit/251f891e9e242bb664bb4d08f1bc24b790a62f82),
+the test applies to arbitrary morphisms on Zariski opens.
+A nonzero push of a lift saves one rank on the original observer.
+The **full gap remains unmeasured** in intermediate codimension.
+The gap is still zero for positive $p\ge\dim X$.
 
 ### One complex value and the rational rank still needed
 
@@ -859,10 +865,94 @@ independence among the maps $f$. We have no uniform positive lower
 bound on $\dim\ker R$. In particular this estimate can still give
 $g\le h$.
 
-The remaining implication in **hodge_iff_push_kernel** asks for a
+The parent criterion **hodge_iff_push_kernel** asks for a
 strict saving on every normalized reduced pair with $0<p<D$ and
 $x\in W$. The fiber construction makes no assertion that such an
 observer is absent.
+
+### Detection on a Zariski open
+
+Take an observer $x\in W$, so every global flat map in the previous
+test sends it to zero. We can now use any morphism on a Zariski open.
+The target $Y$ is again smooth, projective and integral of dimension $p$.
+
+Write $O=X\setminus A$ for a Zariski open, $j:O\to X$ for the inclusion
+and $f:O\to Y$ for the map. Suppose there is a class $u$ in rational
+homology of degree $2p$ on $O$ satisfying
+
+$$
+j_*u=x,\qquad f_*u\ne0.
+$$
+
+[OpenPush](OpenPush.lean) selects one point $t$ **before choosing
+any observer**. The fiber over $t$ has codimension at least $p$ on
+$O$. For every lift satisfying the test, the proof finds a detecting
+component of codimension $p$ in the algebraic closure of $f^{-1}(t)$.
+The component may depend on the lift.
+[OpenFiber](OpenFiber.lean) proves that every point of that exact
+codimension in the closure comes from the original fiber, so the
+component meets $O$. The proof imposes no codimension bound on
+$A$ when the lift is available. It works even when the map is
+undefined on a divisor.
+
+The reason one fiber suffices is that the set of points an observer
+can avoid in the target is both open and closed. A radial motion
+inside a chart transports avoidance in both directions. The target
+is connected, and a nonzero top-degree observer must detect at least
+one point. It therefore detects every point. We can use the point
+selected by the dimension argument even if other fibers have excess
+dimension.
+
+If $x$ could avoid the closure of this fiber, the refinement theorem
+would move the specified $u$ off the fiber while preserving its class
+on $O$. Then $f_*u$ could avoid $t$, contradicting the point test.
+In particular two lifts of $x$ on $O$ give the same pushforward.
+The construction takes one component with coefficient $1/a$, where
+$a$ is its period on $x$. There is no height or degree bound.
+
+| Same input in $W$ | At 251f891 | With a nonzero open push |
+| --- | --- | --- |
+| Paid rank at size one | 1 for the identity | 0 |
+| Approximation error | 0 | 0 |
+| Margin at size one | 0 | $\log 2$ |
+| Additional support taken from the base locus | No such test | None |
+
+[OpenKernel](OpenKernel.lean) retains those $x\in W$ for which every
+available lift has zero pushforward on every such open. An open with
+no lift gives no information about $x$. Since the domains vary, take
+the rational span $S$ of the retained observers. Write $R_S$ for the
+Hodge periods restricted to $S$. The theorem **open_gap** proves
+
+$$
+g\le\mathrm{rank}(R_S)\le\mathrm{rank}(R).
+$$
+
+Here $R$ is the previous restriction to $W$. The first inequality
+uses the same observers in the maximal Deligne frame. The second
+uses $S\subseteq W$.
+
+The theorem **transition_cut** gives a sufficient condition for a
+strict improvement. Take an overlap reading as below for $v=\partial e$,
+and an $x\in W$ reading one on $v$. Suppose that all of $W$ lifts to
+$O$, and that for each lift with $j_*u\in W$,
+
+$$
+f_*u=0\quad\Longrightarrow\quad j_*u\in I(U),
+$$
+
+where $U$ is the first analytic patch. The lifting condition holds
+automatically for $\mathrm{codim}(A)\ge p+1$. Under these conditions
+the full class $v$ is algebraic, one component corrects $x$, and
+
+$$
+\mathrm{rank}(R_S)+1\le\mathrm{rank}(R).
+$$
+
+The improvement is conditional. No proof supplies such a map and
+motion for all normalized transitions. The reverse direction of
+**hodge_iff_unobserved** still requires a saving for every retained
+unit observer in strictly intermediate codimension. The new bound can
+still equal the old one.
 
 ### Analytic lifts of all missing directions
 
@@ -1296,6 +1386,9 @@ arithmetic benchmarks use the same files as the parent revision.
 | [TopChart](TopChart.lean) | `compact_exterior_zero`, `chart_intersection_zero`, `chart_injective` | `e35cd3bd10bf40eae0bd9ac9b987604e46ff5f1200a3cb74002e02cc1b81505d` |
 | [TopCycles](TopCycles.lean) | `missed_chart`, `top_repair`, `top_transition`, `top_span`, `top_inclusion`, `high_observer_zero`, `upper_span`, `upper_gap`, `hodge_iff_interior` | `8f0095280047e7ff3c09151482fd4a723e14039e46497d70aa1a6e8f9bd3ba1d` |
 | [TopPush](TopPush.lean) | `push_repair`, `pushKernel`, `save_outside_kernel`, `restrictedPeriods`, `restricted_frame`, `push_gap`, `hodge_iff_push_kernel` | `a62d0c1b827ce06302738148d572e92a4e7910afc03f569e1fb4d6c448e92403` |
+| [OpenFiber](OpenFiber.lean) | `mapDomain`, `closeOnX`, `close_depth`, `exact_in_domain` | `7cb7d857450ff3bb66f829c1efdbfa4cf8d88986de38a7c0ae345d8771ec1353` |
+| [OpenPush](OpenPush.lean) | `omitPoint`, `move_to_every_point`, `full_depth_point`, `openPush`, `openPush_avoids`, `openRepairAt`, `openRepair`, `shared_open_fiber`, `open_push_repair`, `open_push_zero`, `open_push_unique` | `6e5968f788137a4c0e8f2d28f628d1bcb206c7e0984fdc92ba9e9557b0052a97` |
+| [OpenKernel](OpenKernel.lean) | `unobserved`, `open_saving`, `openResidual`, `residual_le`, `residualPeriods`, `restricted_kernel`, `open_gap`, `residual_zero_algebraic`, `deep_domain`, `transition_cut`, `hodge_iff_unobserved` | `4b52777f27d2952ffd47ad7f152ec695b9d689177ed8fb942c12d4349fcab52d` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
