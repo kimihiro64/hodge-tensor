@@ -1823,6 +1823,22 @@ and [NonTreePlane](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e
 sources. This checkout uses them only as references. The proof here
 does not rely on a spectral plane or import that development.
 
+## Joint error in the plane computation
+
+[DisjointLayers](LegendreTensor/Mathlib/LinearAlgebra/Matrix/DisjointLayers.lean),
+[DisjointClosure](LegendreTensor/Mathlib/LinearAlgebra/Matrix/DisjointClosure.lean)
+and [PlaneAction](LegendreTensor/Mathlib/LinearAlgebra/Matrix/PlaneAction.lean)
+formalize the propagation of a common rank error in the
+[Tate divisors manuscript, Section 2.3](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=11).
+For each layer the product of the good column spaces works at once
+for all terms, including every guess. A rank estimate for a difference
+of ordered products handles reuse between layers. Substituting one
+tuple at a time in a polynomial identity preserves simultaneous closure.
+[PlaneOperators](HodgeBridge/PlaneOperators.lean) obtains the resulting
+statement for the actual dyadic comparison. This calculation gives
+a rank allowance for the full register. It gives no saving in the
+number of scalar terms in an exact separated expansion.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

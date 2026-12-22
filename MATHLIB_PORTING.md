@@ -112,12 +112,15 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.Agreement` | `Mathlib/LinearAlgebra/Matrix/Agreement.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace` | `Mathlib/LinearAlgebra/Matrix/ChainTrace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ClearedReadout` | `Mathlib/LinearAlgebra/Matrix/ClearedReadout.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.DisjointClosure` | `Mathlib/LinearAlgebra/Matrix/DisjointClosure.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.DisjointLayers` | `Mathlib/LinearAlgebra/Matrix/DisjointLayers.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FormalArc` | `Mathlib/LinearAlgebra/Matrix/FormalArc.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FrobeniusRank` | `Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.JointTemplates` | `Mathlib/LinearAlgebra/Matrix/JointTemplates.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.MixedRecovery` | `Mathlib/LinearAlgebra/Matrix/MixedRecovery.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.OrbitColumns` | `Mathlib/LinearAlgebra/Matrix/OrbitColumns.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ParameterPrecision` | `Mathlib/LinearAlgebra/Matrix/ParameterPrecision.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.PlaneAction` | `Mathlib/LinearAlgebra/Matrix/PlaneAction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.QuotientPairing` | `Mathlib/LinearAlgebra/Matrix/QuotientPairing.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankDivisor` | `Mathlib/LinearAlgebra/Matrix/RankDivisor.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankProduct` | `Mathlib/LinearAlgebra/Matrix/RankProduct.lean` | project-verified | None |

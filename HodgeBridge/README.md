@@ -444,6 +444,15 @@ lake -d HodgeBridge build
   $(8q+1)^{8t}$ choices before simplification. The local count excludes
   the $2^t$ guesses in each shift. Deriving an affordable geometric
   implementation remains open.
+- [PlaneOperators](PlaneOperators.lean) uses these same coefficients
+  to compare a matrix translation with exact blocks and one output
+  correction in Zariski closure. Suppose all local responses at each
+  residue can be approximated simultaneously at relative rank error
+  at most $t^{-10}$. For the full addition operation the relative
+  correction is at most $98304/t^6$, below one for $t \ge 7$. Each
+  stored cell contributes once per center, across all guesses and
+  frequencies. This controls the error. The cost of the block
+  computation and its geometric construction remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
