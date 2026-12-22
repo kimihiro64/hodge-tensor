@@ -395,6 +395,14 @@ lake -d HodgeBridge build
   leaves total false score at most $2^{-t}$ per row, but the powered
   scalar table has rank $2^t$ again. The code acts on full labels.
   Its existence gives no geometric bound on access to their digits.
+- [SplitPeriods](SplitPeriods.lean) gives the first label as a sum of
+  at least $t^2$ dyadic residues and the other label in full. Each
+  summand sends a message using independent randomness. To reproduce
+  the agreement score in expectation with any decoder valued in
+  $[0,1]$, the common alphabet must have more than $2^{t-1}$ symbols
+  for $t$ at least 65. Even uniform error at most $1/8$ requires this
+  many for $t$ at least 257. A shared random choice of comparison
+  lies outside this bound.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

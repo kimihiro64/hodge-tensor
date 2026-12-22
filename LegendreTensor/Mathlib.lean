@@ -1,7 +1,6 @@
 import LegendreTensor.Mathlib.Algebra
 import LegendreTensor.Mathlib.Analysis.MatrixEstimates
-import LegendreTensor.Mathlib.Combinatorics.InformationTheory.FiberCode
-import LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders
+import LegendreTensor.Mathlib.Combinatorics.InformationTheory
 import LegendreTensor.Mathlib.LinearAlgebra
 import LegendreTensor.Mathlib.LinearAlgebra.AlternatingInterpolation
 import LegendreTensor.Mathlib.LinearAlgebra.DistinctSamples

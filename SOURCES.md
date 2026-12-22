@@ -1697,6 +1697,26 @@ The scalar approximation and the diagonal rank test do not supply the
 simultaneous local operator approximations in Definition 2.3 of the
 [Tate manuscript](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=8).
 
+## Independent messages for a distributed sum
+
+[FiniteEntropy](LegendreTensor/Mathlib/Combinatorics/InformationTheory/FiniteEntropy.lean)
+and [SumChannels](LegendreTensor/Mathlib/Combinatorics/InformationTheory/SumChannels.lean)
+derive a finite information bound from the logarithm inequality in
+Mathlib. After a message, resample its addend twice from the conditional
+law. Their difference tests the score gap. The conditional entropy of
+the running sum can increase by at most the logarithm of the group size
+over all steps. The proof allows zero message probabilities and a
+different encoder at every position.
+
+[SplitPeriods](HodgeBridge/SplitPeriods.lean) applies this argument to the
+same matrix used for full label access. The comparison with quadratic
+length is motivated by Definitions 2.3 and 2.5 through 2.7 of the
+[Tate divisors manuscript, pp. 8–9](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=8).
+The independent channel model and the entropy proof are developed here.
+The bound does not cover coordinated sampling, arbitrary operator tuples
+or limits in the Zariski closure. No obstruction to the full construction
+in the manuscript or to the Hodge conjecture follows.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
