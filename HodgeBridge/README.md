@@ -716,6 +716,19 @@ lake -d HodgeBridge build
   construct the equation by convex separation.
 - [CircleDescent](CircleDescent.lean) proves the strict rank drop and
   identifies the convex obstruction for a surviving unit.
+- [BoundaryRatios](BoundaryRatios.lean) forms the algebra of bounded
+  regular quotients on the marked circles.
+- [CompactReadings](CompactReadings.lean) recovers the phase from
+  pairwise separation on the compactification.
+- [ProductCut](ProductCut.lean) extends a quotient across the patch
+  with the zero set of a single regular product.
+- [RatioCollision](RatioCollision.lean) converts the quotient into a
+  deeper support or finds a pair invisible to all the readings.
+- [BoundaryPair](BoundaryPair.lean) realizes the pair on compact
+  boundaries and proves a positive conjugate approximation gap on
+  an affine chart.
+- [PhaseQuotient](PhaseQuotient.lean) combines these tests with the
+  original circle construction through the Hodge descent.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -759,11 +772,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [8614630](https://github.com/kimihiro64/hodge-tensor/commit/8614630a898eab1f9e3bba21973d5d7a9608cdf9),
-one scalar equation now gives a strict rank drop on an open
-under the marked circle and convex separation hypotheses below.
-This applies at every stalled support depth, including zero.
-The geometric and separation hypotheses remain open.
+Compared with [43f7364](https://github.com/kimihiro64/hodge-tensor/commit/43f736463f9aff26b8e8781295dcbc183112a296),
+an equation for the support can now be constructed from pairwise
+distinctions of boundary phases by regular quotients with accessible
+conjugates. It gives a strict rank drop on the open under the
+geometric and separation hypotheses below.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1605,6 +1618,68 @@ a family excluding zero. This includes the generic case $k=0$.
 The criterion quantifies over all marked points, even for a finite
 section family.
 
+### Cutting with a quotient on the marked circles
+
+Keep the same two patches, motion and unit. Put
+$K=\{y\in V:w(y)=0,\ |t(y)|=r\}$. On a Zariski open $O$ containing
+$V$, use regular sections $f,g$ with $g$ nonzero on $K$. The ratio
+$h=f/g$ must be bounded on $K$. Poles elsewhere in $V$ are allowed.
+
+**Cost and gain.** [ProductCut](ProductCut.lean) extends $h$ to
+a continuous function on all of $V$ by
+
+$$
+q=\frac{f\overline g}{|g|^2+|w|+\bigl||t|-r\bigr|}.
+$$
+
+The denominator is positive. A single regular equation $fg=0$
+cuts out exactly the zeros of $q$. Take $D$ to be the Zariski
+closure of the marked zeros. [RatioCollision](RatioCollision.lean)
+proves that the pointwise test $|h(y)-t(y)|<r$ for every $y\in K$
+suffices for
+
+$$
+D\subseteq Z,\qquad \mathrm{codim}(D)\ge k+1,\qquad
+v|_{X\setminus(A\cup D)}=0,\qquad
+\dim I(A\cup D)+1\le\dim I(A).
+$$
+
+At $k+1=p$ the proof extracts a codimension-$p$ component in $D$
+with nonzero period on the original observer. Its scalar repair
+takes rank one to zero with margin $\log 2$. The equation count
+does not bound its degree, the coefficient heights or the number
+of sections required to find it.
+
+**Obtaining the quotient.** Let $P$ be the extension of $t|_K$ to
+the Stone–Čech compactification of $K$. Take the uniform closure
+$L$ of the extended bounded ratios on this compactification.
+For each pair $a,b$ with $P(a)\ne P(b)$, it suffices to find
+one $h$ with $h,\overline h\in L$ and $h(a)\ne h(b)$.
+[CompactReadings](CompactReadings.lean) descends $P$ to the compact
+image of all these readings. Complex Stone–Weierstrass there gives
+$P\in L$, hence a single quotient passing the test.
+[PhaseQuotient](PhaseQuotient.lean) allows different real-valued
+or unit-modulus ratios for different pairs. Their conjugates are
+obtained by keeping or reversing the quotient, respectively.
+
+**Obstruction still to overcome.** If $I(A)$ survives every further
+exclusion of codimension at least $k+1$, every allowed quotient
+incurs error at least $r$ at an actual point of $K$. The zero
+quotient attains error $r$ everywhere. One pair with distinct
+phases agrees on every reading whose value and conjugate lie in
+$L$. For noncompact $K$ this pair may consist of limiting points.
+For compact $K$ it is an actual pair, and on affine $O$,
+[BoundaryPair](BoundaryPair.lean) gives a regular section whose
+conjugate is at positive uniform distance from every allowed
+quotient. This distance has no explicit numerical bound.
+
+The caller **hodge_of_ratios** allows either the earlier convex
+test or the quotient construction on each surviving unit. It still
+needs a cover, motion and successful test from the filtered Hodge
+representatives at every depth, including $k=0$. In particular the
+drop in $\dim I(A)$ under these hypotheses gives no unconditional
+decrease of the missing Hodge rank $g$.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -2074,6 +2149,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [PhaseSection](PhaseSection.lean) | `phaseSamples`, `common_phase` | `325b0d29b92146cc0cd24b4cd0c5460680411ef7ba1473077e95f4ef8fcc4a77` |
 | [PhaseMargin](PhaseMargin.lean) | `phase_equation` | `f12c8e61778f77cb6a55bd9694a89ea9c772a9139a544d2b71ffd3d699277768` |
 | [CircleDescent](CircleDescent.lean) | `circleSystem`, `circle_support`, `circle_drop`, `stable_collision`, `hodge_of_circles` | `4ba0fd6cc9c435f740364482e6dfb133de2f9c9b744f897a8455bda2a480c7b1` |
+| [BoundaryRatios](BoundaryRatios.lean) | `markedRim`, `rimEnds`, `endPhase`, `endPhase_value`, `endPhase_norm`, `rimEval`, `rimEval_value`, `rimRatios` | `aff6fff03a47aac235c998b640fc249b5abec10c9bc733c00692a76622cf5d99` |
+| [CompactReadings](CompactReadings.lean) | `rimClosure`, `distinguishesPhase`, `phase_from_pairs` | `6e1b3a45601d57977bcd74535282d5674eebd29976e378fd470519ffb850a797` |
+| [ProductCut](ProductCut.lean) | `extend_ratio` | `833d7a63ef161f3363014b83c116e1d20b019244276bfdf9083736124394d6ad` |
+| [RatioCollision](RatioCollision.lean) | `ratio_drop`, `ratio_price`, `ratio_collision` | `06ea59fee80bffa43bf8dc77cf6353ff67dd2fc0b4f5c237e26dc9a2489b39e7` |
+| [BoundaryPair](BoundaryPair.lean) | `separate_section`, `compact_collision`, `conjugate_gap` | `670627c9dc96103fc2860fa5a707e9d6ea117c96928c5cd33ab930368f73de94` |
+| [PhaseQuotient](PhaseQuotient.lean) | `conjugate_ratio`, `simplePairs`, `simplePairs.distinguish`, `ratioSystem`, `ratio_unstable`, `hodge_of_ratios` | `fa23b1ac9dd484bebe709c364a694a2c23857fe483916684dbe346561dda76d4` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
