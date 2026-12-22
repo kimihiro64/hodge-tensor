@@ -1717,6 +1717,37 @@ The bound does not cover coordinated sampling, arbitrary operator tuples
 or limits in the Zariski closure. No obstruction to the full construction
 in the manuscript or to the Hodge conjecture follows.
 
+## A common test for a sum of dyadic labels
+
+[SharedSum](LegendreTensor/Mathlib/Combinatorics/InformationTheory/SharedSum.lean)
+selects multipliers simultaneously for all nonzero differences. A shift
+by an element of order two pairs the multipliers for each fixed difference.
+The potential sums two to the power of the number of near hits over
+nonzero differences. One more choice can increase the potential by a
+factor of at most three halves. This gives a list of $8t$ multipliers
+that works at every length. The proof is existential.
+
+With one multiplier fixed, each input gives a residue modulo $8s+1$
+by rounding down. The decoder sees their sum modulo the same integer
+and the proposed answer. Two labels compatible with this residue differ
+after multiplication by at most one eighth of a turn. The decoder is
+specified by an integer feasibility condition. Its Fourier expansion
+uses the standard additive character of the pinned Mathlib module
+`Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar`.
+[SharedPeriods](HodgeBridge/SharedPeriods.lean) counts the resulting
+products and uses the congruence equivalence from
+[PeriodCharacters](HodgeBridge/PeriodCharacters.lean) on the same labels.
+
+For every positive length, the table of symbols of a single input over
+all common choices is injective. To check this, keep that input and
+fill the other positions with zeros. Equal tables would give the same
+votes on a match and a mismatch.
+
+The comparison is over complex scalars. The factors depend on the
+common choice, and a sender may read its own whole residue. The count
+gives no height bound, no simultaneous approximation of a local operator
+tuple and no realization of the factors by algebraic correspondences.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

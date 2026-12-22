@@ -403,6 +403,18 @@ lake -d HodgeBridge build
   for $t$ at least 65. Even uniform error at most $1/8$ requires this
   many for $t$ at least 257. A shared random choice of comparison
   lies outside this bound.
+- [SharedPeriods](SharedPeriods.lean) uses one common index among $8t$
+  choices. Each sender rounds a multiple of its input to one of $8s+1$
+  symbols for $s$ summands. Correct sums receive all $8t$ votes.
+  Every wrong sum receives fewer than $6t$. Expanding the votes uses
+  at most $8t(8s+1)$ separated scalar products, including the common
+  index. At $s=t^2$ this beats $2^t$ for every $t$ at least 19.
+  For $t$ at least 257, independent messages with a gap of one quarter
+  require more than $2^{t-1}$ symbols. These bounds concern the same
+  test of equality, with different access to the choice of comparison.
+  At positive length, the list of answers across all common choices
+  determines each input. The geometric cost of supplying the selected
+  answers remains open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
