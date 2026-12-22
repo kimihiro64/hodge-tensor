@@ -459,9 +459,20 @@ lake -d HodgeBridge build
   transforms reverses the middle addition. All memory stays with
   the original controller. The relative rank allowance in the closure
   is at most $294912/t^6$, below one for $t \ge 9$. This still requires
-  the local approximation of the previous step. Bounding the number
-  and size of the resulting blocks and proving the geometric
-  obstruction to exchange remain open.
+  the local approximation of the previous step.
+- [PeriodBlocks](PeriodBlocks.lean) builds a common list for the
+  one-sided exchange. Write $C=8tq+q^2$ for the cell count, $m$ for
+  the memory dimension per cell, and $d_j$ for the listed local
+  dimensions. The controlling side has dimension
+  $a=m^C(2^t)^{q^2}$. The total listed dimension is
+  $S=(\sum_j d_j)^C$, with every copy retained in the action.
+  For each positive integer $h$, one row count $r$ works for all
+  permitted choices before taking closure. Each implementation uses
+  an interacting register of width $w<(h+1)S$. It satisfies
+  $a\le rw$ and $hrw<(h+1)a$. The row coordinate passes through
+  unchanged. The output rank allowance is still $294912/t^6$.
+  Proving a spectral obstruction to this implementation and obtaining
+  the relevant operators from geometry remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

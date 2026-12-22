@@ -1857,9 +1857,28 @@ needs auxiliary memory. The same block diagonal operator is used in
 all three steps. [PeriodExchange](HodgeBridge/PeriodExchange.lean)
 applies both comparisons to the actual message group and one common
 family of period coefficients. The rank allowance concerns the
-closure of corrected computations. Neither the size bounds for the
-block decomposition nor the obstruction of Lemma 2.12 is assumed as
-a theorem here.
+closure of corrected computations.
+
+## Packing repeated actions
+
+The proof of Theorem 2.7 and the discussion of Lemma 2.12 in the
+[Tate divisors manuscript, pp. 12 and 16-17](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=16)
+motivate separating repeated copies from the part of the memory
+that participates in the joint operation.
+
+[CellSplitting](LegendreTensor/Mathlib/LinearAlgebra/Matrix/CellSplitting.lean)
+and [LayerBlocks](LegendreTensor/Mathlib/LinearAlgebra/Matrix/LayerBlocks.lean)
+track the same local splittings through the entire product and the
+direct sum over control messages.
+[PackedBlocks](LegendreTensor/Mathlib/LinearAlgebra/Matrix/PackedBlocks.lean)
+gives a finite construction with integer rounding. Each copy gets a
+slot and a row. Local encoding and decoding preserve every copy, while
+the joint operation acts identically on every row.
+[ExchangeBlocks](LegendreTensor/Mathlib/LinearAlgebra/Matrix/ExchangeBlocks.lean)
+chooses the row count before polynomial closure.
+[PeriodBlocks](HodgeBridge/PeriodBlocks.lean) applies this to the
+period responses. A small list realizing those responses and a
+spectral lower bound for the corrected exchange remain open.
 
 ## Transport of the homology test
 

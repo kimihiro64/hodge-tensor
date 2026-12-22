@@ -6,6 +6,7 @@ Authors: LegendreTensor contributors
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.Agreement
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ChainTrace
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ClearedReadout
+import LegendreTensor.Mathlib.LinearAlgebra.Matrix.ExchangeBlocks
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.FourierExchange
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.PlaneAction
 import LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector
