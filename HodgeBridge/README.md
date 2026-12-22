@@ -769,6 +769,10 @@ lake -d HodgeBridge build
   obstruction on one observer from failure of the full conjecture.
 - [LinkRecovery](LinkRecovery.lean) prices recovery on arbitrary
   collections under finite control of the output at zero.
+- [CoordinateAction](CoordinateAction.lean) bounds the number of
+  exceptional levels from approximate coordinate multiplication.
+- [LinkSpectrum](LinkSpectrum.lean) uses those levels to construct
+  the support and prove the rank drop under the local estimate.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -812,12 +816,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [07fbd7e](https://github.com/kimihiro64/hodge-tensor/commit/07fbd7eb24da62867c9afc83b9e0cb5da90578b1),
-one normalized observer now survives shrinking and algebraic
-deletion simultaneously. Excision gives an exact unit error
-threshold for recovering the transition from regular section
-measurements on overlap homology. A local cohomology splitting
-suffices to construct a deeper support. Its existence remains open.
+Compared with [e29128a](https://github.com/kimihiro64/hodge-tensor/commit/e29128a0887b6acb7a886f6922c444eacaf59f95),
+an action on $m$ transition readings now gives an algebraic cut
+using at most $m$ coordinate levels per chart. The construction
+uses a relative error estimate and gives a strict rank drop.
+The estimate remains unproved from the filtered representatives.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1864,6 +1867,51 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### From coordinate multiplication to an algebraic support
+
+On a chart $V$ choose a regular function $f$ varying on the part of
+the stratum in the chart. Let $T$ be the transition functional.
+Fix $m$ rational-linear complex measurements $R$ of overlap homology
+and one complex endomorphism $L$ on their $m$ output coordinates.
+Both are fixed before the center and precision are chosen.
+
+The analytic test in [CoordinateAction](CoordinateAction.lean) is the
+following. For every $y\in V$ outside the old omission and every
+$B>0$, choose a smaller neighborhood of $y$. For boundaries on the
+smaller overlap dying in both patches, write $w$ for their image on
+the original overlap. Whenever $T(w)\ne0$, require
+
+$$
+ B\left\| L R(w)-f(y) R(w)\right\| < \left\|R(w)\right\|.
+$$
+
+At each exceptional center, excision supplies such a nonzero reading
+on every smaller neighborhood. If $L-f(y)I$ were invertible, the
+operator norm of its inverse plus one would be a forbidden $B$.
+Thus $f(y)$ is a root of the characteristic polynomial of $L$.
+The cost is at most $m$ distinct levels, including for nonnormal $L$.
+The proof needs no uniform estimate on the inverse across centers.
+
+[LinkSpectrum](LinkSpectrum.lean) forms the union of the algebraic
+level sets for these roots. Each misses the generic point since
+$f$ varies on the stratum. Allow a different chart and operator at
+each point, including limit points in the old omission. Charts
+missing the exceptional set need no measurements. A finite subcover
+and intersection with the stratum give a closed set $D$ satisfying
+
+$$
+ \mathrm{codim}(D)\ge k+1,\qquad
+ v|_{X\setminus(A\cup D)}=0,\qquad
+ \dim I(A\cup D)<\dim I(A).
+$$
+
+At $k+1=p$ a component of $D$ detects the original unit and gives
+the one-rank saving. The local charge counts levels. It does not
+bound their projective degrees or the number of charts. The open
+step is constructing $R,L$ with the stated relative estimate on
+the actual filtered input. In particular, a measurement vector
+that vanishes on a tested nonzero transition cannot pass.
+
 ### Excision with the observer fixed before the measurements
 
 [JointObstruction](JointObstruction.lean) strengthens the failure
@@ -2438,6 +2486,8 @@ arithmetic benchmarks use the same files as the parent revision.
 | [TransitionCut](TransitionCut.lean) | `linkFit`, `linkRepair`, `full_no_split`, `full_no_repair`, `support_from_local_transitions` | `85985ad6f627981cf3b9503016d642660ae9ce15aac44e831fb7e71e52e53f22` |
 | [JointObstruction](JointObstruction.lean) | `linkTests`, `link_tests_at`, `coversByTransitions`, `forcedLinks`, `links_of_failed_class`, `hodge_failure_on_links` | `50b3c778358ca58d655e309cadedceddc00d5fda19258c5ca92f063039e308e3` |
 | [LinkRecovery](LinkRecovery.lean) | `finiteControl`, `recoveryFloor`, `recovery_floor`, `control_of_certificate`, `sectionFloor`, `section_floor`, `hodge_recovery_obstruction` | `6d628cdb5ccec11da07400253ddcffdea1189ccbfbec93d43ec8c34c5dd94c28` |
+| [CoordinateAction](CoordinateAction.lean) | `actsOnLinks`, `transition_eigenvalue`, `transition_levels` | `139365c428fc26ee530b8530c2dacfe41b2d12acbd336bc98c10f436ff8bf0f7` |
+| [LinkSpectrum](LinkSpectrum.lean) | `coordinateChart`, `coordinate_cut`, `coordinateAtlas`, `support_from_coordinates`, `hodge_coordinate_obstruction` | `615fb69420c9aae267d1a3e5e1499e0ed5811dc1c5317ecf8b171a76763f515e` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

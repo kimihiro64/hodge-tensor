@@ -2359,6 +2359,27 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Multiplication on localized transitions
+
+[CoordinateAction](HodgeBridge/CoordinateAction.lean) uses
+[ThinCarrier](HodgeBridge/ThinCarrier.lean) for the nonzero local
+period, [LocalExcision](HodgeBridge/LocalExcision.lean) for the
+smaller boundary and [TransitionClass](HodgeBridge/TransitionClass.lean)
+for its cohomology pairing. The finite level bound uses the pinned
+Mathlib files LinearAlgebra/Eigenspace/{Basic,Charpoly}.lean and the
+characteristic polynomial root count. We also checked the finite
+spectrum result in Eigenspace/Minpoly.lean.
+
+[LinkSpectrum](HodgeBridge/LinkSpectrum.lean) uses the regular level
+construction of [CoordinateProbe](HodgeBridge/CoordinateProbe.lean)
+and the finite union argument in [SectionLinks](HodgeBridge/SectionLinks.lean).
+[CarrierCut](HodgeBridge/CarrierCut.lean) supplies the rank comparison
+and [ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean) the full Hodge
+caller. We compared the filtered data in
+[ReducedPeriods](HodgeBridge/ReducedPeriods.lean) and the limitations of
+the earlier measurements in [LinkRecovery](HodgeBridge/LinkRecovery.lean).
+The coordinate action is an open input.
+
 ## Excision and simultaneous link measurements
 
 [JointLocalization](HodgeBridge/JointLocalization.lean) adapts the
