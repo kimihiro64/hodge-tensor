@@ -1748,6 +1748,42 @@ common choice, and a sender may read its own whole residue. The count
 gives no height bound, no simultaneous approximation of a local operator
 tuple and no realization of the factors by algebraic correspondences.
 
+## Simultaneous approximation of the Fourier factors
+
+The model follows [Definition 2.3 of the Tate divisors manuscript, p. 8](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=8).
+That definition prompted the use of a single identification for the
+whole tuple, an error vanishing on a common subspace and a Zariski
+closure taken after fixing the bounds. The argument here treats a
+finite level over a field. It allows a separate restriction on the
+permitted direct sums for each input.
+
+[JointTemplates](LegendreTensor/Mathlib/LinearAlgebra/Matrix/JointTemplates.lean)
+uses one product of determinants for all wrong alphabet values.
+At the target it is nonzero. An approximant on which it stays nonzero
+gives a single selection of blocks for all tests. Each forbidden
+eigenspace of the selected sum injects into the quotient by the
+common subspace on which the errors vanish.
+
+[TemplatePacking](LegendreTensor/Mathlib/LinearAlgebra/Matrix/TemplatePacking.lean)
+uses independence of eigenspaces for distinct eigenvalues. For two
+words agreeing at fewer than $6t$ of the $8t$ positions, a block of
+dimension $d$ cannot assign more than $7td$ dimensions of eigenspaces
+to each word. A short list therefore misses a word. For that word,
+on a memory of dimension $m$ with error codimension bounded by $r$,
+the total ordinary eigenspace dimension of a permitted sum is at most
+$7tm+8t(8s+1)r$ over the full alphabet at frequency one.
+
+[PeriodTemplates](HodgeBridge/PeriodTemplates.lean) takes the precise
+local factors from `FiniteChannel.Dyadic.votes_response`. Padding with
+zeros converts the vote gap into the required word separation. The
+alphabet here is the image of the standard complex character on the
+residues modulo $8s+1$. For $t$ at least two and $s$ between one and
+$t^2+1$, the allowed error fraction $t^{-10}$ leaves at least one
+sixteenth of the total $8tm$ dimensions uncovered when the list is
+shorter than $2^t$. The bound permits blocks with other eigenvalues or
+nontrivial Jordan structure. It does not establish an obstruction for
+arbitrary operator tests or realize the comparison by algebraic cycles.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

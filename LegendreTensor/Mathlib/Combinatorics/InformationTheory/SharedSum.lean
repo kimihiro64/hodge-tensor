@@ -312,6 +312,32 @@ private theorem product (s : Nat) (a : ZMod N) (xs : List (ZMod N)) (k : Nat) :
     rw [List.map_cons, List.prod_cons, ih, List.map_cons, List.sum_cons,
       AddChar.map_add_eq_mul, mul_pow]
 
+/-- Local Fourier factor for a selected multiplier and frequency. -/
+def response {k : Nat} (A : Fin k -> ZMod N) (s : Nat)
+    (i : Prod (Fin k) (Fin (8 * s + 1))) : ZMod N -> Complex :=
+  fun x => ZMod.stdAddChar (symbol s (A i.1) x) ^ i.2.val
+
+/-- Expose the exact local response used in the scalar expansion. -/
+theorem votes_response {k : Nat} (A : Fin k -> ZMod N) (s : Nat) :
+    Exists fun R : Prod (Fin k) (Fin (8*s+1)) -> ZMod N -> Complex =>
+    forall (xs : List (ZMod N)) (g : ZMod N),
+      Finset.univ.sum (fun i => (xs.map (response A s i)).prod * R i g) =
+        (votes A s xs g : Complex) := by
+  let R := fun (i : Prod (Fin k) (Fin (8*s+1))) (g : ZMod N) =>
+    Finset.univ.sum (fun y : ZMod (8*s+1) =>
+      ZMod.stdAddChar (-y) ^ i.2.val *
+        ((accept s (A i.1) y g : Complex) / ((8 * s + 1 : Nat) : Complex)))
+  refine Exists.intro R ?_
+  intro xs g
+  rw [Fintype.sum_prod_type, votes, Nat.cast_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  have expand (k : Fin (8*s+1)) : (xs.map (response A s (i,k))).prod =
+      ZMod.stdAddChar (xs.map (symbol s (A i))).sum ^ k.val :=
+    product s (A i) xs k.val
+  simp only [R, expand]
+  exact factor _ (fun y => (accept s (A i) y g : Complex))
+
 /-- Separated scalar expansion of the actual vote count. One factor
 depends only on the guess, and one on each individual addend. -/
 theorem votes_factor {k : Nat} (A : Fin k -> ZMod N) (s : Nat) :
@@ -319,19 +345,7 @@ theorem votes_factor {k : Nat} (A : Fin k -> ZMod N) (s : Nat) :
     Exists fun R : Prod (Fin k) (Fin (8*s+1)) -> ZMod N -> Complex =>
     forall (xs : List (ZMod N)) (g : ZMod N),
       Finset.univ.sum (fun i => (xs.map (L i)).prod * R i g) = (votes A s xs g : Complex) := by
-  let L := fun (i : Prod (Fin k) (Fin (8*s+1))) (x : ZMod N) =>
-    ZMod.stdAddChar (symbol s (A i.1) x) ^ i.2.val
-  let R := fun (i : Prod (Fin k) (Fin (8*s+1))) (g : ZMod N) =>
-    Finset.univ.sum (fun y : ZMod (8*s+1) =>
-      ZMod.stdAddChar (-y) ^ i.2.val *
-        ((accept s (A i.1) y g : Complex) / ((8 * s + 1 : Nat) : Complex)))
-  refine Exists.intro L (Exists.intro R ?_)
-  intro xs g
-  rw [Fintype.sum_prod_type, votes, Nat.cast_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  simp only [L, R, product]
-  exact factor _ (fun y => (accept s (A i) y g : Complex))
+  exact Exists.intro (response A s) (votes_response A s)
 
 /-- Saving one answer per selected test differs from saving the entire
 response table. For positive length, a simultaneous response table for

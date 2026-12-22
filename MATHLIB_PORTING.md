@@ -113,6 +113,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ClearedReadout` | `Mathlib/LinearAlgebra/Matrix/ClearedReadout.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FormalArc` | `Mathlib/LinearAlgebra/Matrix/FormalArc.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FrobeniusRank` | `Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.JointTemplates` | `Mathlib/LinearAlgebra/Matrix/JointTemplates.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.MixedRecovery` | `Mathlib/LinearAlgebra/Matrix/MixedRecovery.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.OrbitColumns` | `Mathlib/LinearAlgebra/Matrix/OrbitColumns.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ParameterPrecision` | `Mathlib/LinearAlgebra/Matrix/ParameterPrecision.lean` | project-verified | None |
@@ -122,6 +123,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RankSelector` | `Mathlib/LinearAlgebra/Matrix/RankSelector.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.RowLabels` | `Mathlib/LinearAlgebra/Matrix/RowLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.SignedTrace` | `Mathlib/LinearAlgebra/Matrix/SignedTrace.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TemplatePacking` | `Mathlib/LinearAlgebra/Matrix/TemplatePacking.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ThickReadings` | `Mathlib/LinearAlgebra/Matrix/ThickReadings.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TraceQuotient` | `Mathlib/LinearAlgebra/Matrix/TraceQuotient.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.TraceWords` | `Mathlib/LinearAlgebra/Matrix/TraceWords.lean` | project-verified | None |

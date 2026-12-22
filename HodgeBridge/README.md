@@ -415,6 +415,15 @@ lake -d HodgeBridge build
   At positive length, the list of answers across all common choices
   determines each input. The geometric cost of supplying the selected
   answers remains open.
+- [PeriodTemplates](PeriodTemplates.lean) tests the full tuple of local
+  Fourier factors as scalar operators on a common memory. For $t$ at least
+  two and $1 \le s \le t^2+1$, allow arbitrary repeated blocks, one basis
+  change, common error codimension at most a $t^{-10}$ fraction and
+  Zariski closure. A list shorter than $2^t$ must permit a sum in which
+  at least $1/16$ of the total first-frequency dimension lies outside
+  the ordinary eigenspaces for the alphabet, counted across the $8t$
+  choices. The permitted sums may depend on the input. This leaves open
+  templates with that deficit and other realizations of the test.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
