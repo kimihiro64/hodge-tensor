@@ -683,6 +683,13 @@ lake -d HodgeBridge build
 - [WitnessSupport](WitnessSupport.lean) extracts an algebraic component
   from a nonzero exterior reading. A finite selection of levels covers
   every observer with such a reading in a given homology subspace.
+- [LocalCrossing](LocalCrossing.lean) proves that a smooth stratum
+  of positive complex codimension cannot disconnect a connected
+  analytic open in the current domain.
+- [ChartEscape](ChartEscape.lean) varies a coordinate omitted by a
+  projection to reach outside a smaller chart ball.
+- [BarrierTest](BarrierTest.lean) proves vanishing for these projections
+  after shrinking the earlier patch, including on the matched unit lift.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -726,12 +733,12 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [62b040b](https://github.com/kimihiro64/hodge-tensor/commit/62b040b10e4b4cfc5ffe7652cf7a067e7ae3c653),
-the signed Hodge bounds are unchanged. A single nonzero reading
-now pays for an observer whose lift lives on the analytic union.
-The finite selection bound below charges one or more homology
-dimensions per chosen level. The unrestricted guarantee is still
-zero of the one required rank on a missing observer.
+Compared with [19ec4fa](https://github.com/kimihiro64/hodge-tensor/commit/19ec4faf075d6f1d9ffd357ada0337a962998085),
+the signed Hodge bounds and the finite selection bound are
+unchanged. For the small chart projections described below, the
+exterior reading remains zero after shrinking. Their guaranteed
+saving is zero of the one required rank. The cost of a successful
+reading remains zero with a positive margin.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
 
@@ -1297,6 +1304,46 @@ reading remains open. The dimension in the selection bound counts
 homology directions. Its decrease alone gives no numerical decrease
 in the missing Hodge rank.
 
+### Why shrinking can still give zero
+
+Suppose $0<k<p<d$, where $k$ is the stratum codimension and $d$
+is the complex dimension. Let the last patch $T$ be contained
+in a chart ball of radius $r$. Require a concentric ball of
+radius $R>r$ inside the chart target whose inverse image lies
+in the current analytic domain. Let $q$ read any $p$ of the
+$d$ coordinates. Repetitions are allowed.
+
+Even after replacing the earlier patch by any open $U$ such that
+$T\cup U$ still contains the complement of the stratum in the
+domain, **exit_adherent** and **chart_projection_zero** give
+
+$$
+q(T)\subseteq\overline{q(T\cap U)},\qquad
+q_*b=0\quad\text{in }H_{2p-1}(\mathbb C^p\setminus K,\mathbb Q)
+$$
+
+for every matched boundary $b$ and every obstacle $K$ disjoint
+from that closure. The first inclusion holds for any tuple
+satisfying **canExit**.
+
+To see the obstruction, take a point of $T$ and a neighborhood of
+its projected value. Inside the larger ball, keep the projection
+in a small ball in that neighborhood. An unused coordinate can
+move far enough to leave the closed smaller ball. The resulting
+open region is connected. By **away_connected**, removing the
+smooth stratum preserves connectedness. Both the part in $T$ and
+the part beyond the closed smaller ball still contain points.
+The region must meet $T\cap U$, proving the inclusion. Separation
+then makes the whole tuple on $T$ avoid $K$, so the boundary
+maps to zero.
+
+**witness_chart_zero** applies this to the same lift as
+**witness_levels**. For any compact confined obstacle there is a
+replacement with period $1$ and exterior reading $0$. The required
+number of nonzero readings is at least one. The available number
+from any family of these projections on such a patch is zero.
+This leaves open other tuples, larger domains, and $k=0$.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -1746,6 +1793,9 @@ arithmetic benchmarks use the same files as the parent revision.
 | [ProperLevels](ProperLevels.lean) | `dense_proper_levels` | `6aec5dbe0defe096ad63b486c1e4f771cfd9683435d0f891364b7da60be38342` |
 | [LocalMeasurements](LocalMeasurements.lean) | `matched_unique` | `42d6e5294c93e5cb44c9d0f1998ffcf9b06aacd80ff374a8999321b637d73a79` |
 | [WitnessSupport](WitnessSupport.lean) | `earlier_zero`, `puncture_zero`, `chargedCut`, `paidLevel`, `pay_reading`, `paidLevel.saving`, `witness_levels`, `readsLift`, `visibleBoundary`, `selectedLevel`, `finite_levels`, `support_by_levels`, `hodge_of_one_reading` | `6291aaf0cc98fb7d82a13e9cc41d3f04840f20b84bcd11be9af3716f810d2b3a` |
+| [LocalCrossing](LocalCrossing.lean) | `away_connected` | `fc22870f70c1014771170412fb5e54ce5a3b95395d93d20557a9bd995ef47917` |
+| [ChartEscape](ChartEscape.lean) | `canExit`, `chart_exit` | `83e7061e53a4f91a598d184d89fdf63617e34b14eebc92dc5b40fdc0ba253f07` |
+| [BarrierTest](BarrierTest.lean) | `exit_adherent`, `exit_zero`, `chart_projection_zero`, `witness_chart_zero` | `bde979da9cab966192d36ee8875d662e212fe951b9c9bb84eeb3d5b05c92228e` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

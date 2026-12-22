@@ -2359,6 +2359,24 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Crossing a clean stratum inside a chart
+
+[LocalCrossing](HodgeBridge/LocalCrossing.lean) uses the pinned
+[contractible neighborhood basis and analytic chart](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Manifold.lean)
+and [smooth relative vanishing](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SmoothSupportPurity.lean).
+We checked [naturality](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/HomologyZeroNaturality.lean)
+and Mathlib's [degree zero augmentation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicTopology/SingularHomology/HomologyZero.lean)
+for the comparison of point classes. The local duality argument
+follows [AnalyticRefinement](HodgeBridge/AnalyticRefinement.lean).
+
+[ChartEscape](HodgeBridge/ChartEscape.lean) uses Mathlib's
+[preconnectedness of convex sets](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Convex/PathConnected.lean).
+[BarrierTest](HodgeBridge/BarrierTest.lean) applies the crossing
+argument to the projection tuples of [CoordinateProbe](HodgeBridge/CoordinateProbe.lean)
+and the retained lift from [WitnessSupport](HodgeBridge/WitnessSupport.lean).
+The crossing test and its use after shrinking the earlier patch
+were developed here.
+
 ## Cutting one analytic lift by algebraic levels
 
 [AnalyticMovement](HodgeBridge/AnalyticMovement.lean) and
