@@ -507,6 +507,17 @@ lake -d HodgeBridge build
   correction can no longer account for the excess. A matching
   upper bound for the product, a common placement and the geometric
   construction of small local templates remain open.
+- [PeriodWidth](PeriodWidth.lean) turns the three-pass comparison
+  into a conditional exponential lower bound. For the same period
+  comparison, put $D=\sum_j d_j$, the total dimension of the list
+  of local operators. If the memory and depth satisfy the bounds
+  above, the relative rank error is at most $t^{-10}$ and a common
+  placement exists at $M=tq^2$, then $D^{1093}>2^t$. The placement
+  must realize both the correction and the packed passes. The proof
+  keeps each row on the controller and sends only the two short
+  labels of each pass to the external table. The scalar agreement
+  test gives no such operator list. Constructing the placement and
+  obtaining a small list from geometry remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

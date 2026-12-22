@@ -204,6 +204,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.LinePrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/LinePrices.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.MarkedContraction` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/MarkedContraction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.MarginTransfer` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/MarginTransfer.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.MatrixRoute` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/MatrixRoute.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.MetricDescent` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/MetricDescent.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.MinkowskiPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/MinkowskiPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.MarkedPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/MarkedPrices.lean` | project-verified | None |
@@ -223,6 +224,8 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.OrderPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/OrderPrices.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PartitionDiagonal` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PartitionDiagonal.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PartitionPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PartitionPrices.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PassPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PassPrice.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PassRouting` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PassRouting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PriceDuality` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PriceDuality.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PriceEnvelope` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PriceEnvelope.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.PlacedComparison` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/PlacedComparison.lean` | project-verified | None |
@@ -280,6 +283,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WeightFace` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WeightFace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WeightedLabels` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WeightedLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WeightedCut` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WeightedCut.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WidthPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WidthPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WireCoupling` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WireCoupling.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WireCover` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WireCover.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WireDiagonal` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WireDiagonal.lean` | project-verified | None |

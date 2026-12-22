@@ -1947,6 +1947,30 @@ assumes the six-site placement and tests local approximations. We
 have yet to construct the placement, bound the three-pass product
 or derive the necessary approximations from geometry.
 
+## A dimension bound from three packed passes
+
+[MatrixRoute](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/MatrixRoute.lean)
+sums the intermediate labels at their own sites. This makes matrix
+multiplication a tensor restriction even when sites coincide.
+[PassRouting](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/PassRouting.lean)
+implements each pass with five wires and realizes each local basis
+change and the final sign using the unit class. The architecture follows
+[Figure 2.3 of the Tate divisors manuscript, pp. 16-17](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=16).
+
+[PassPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/PassPrice.lean)
+and [WidthPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/WidthPrice.lean)
+give our finite comparison. Assume the row and external paths both
+have length one and the six short wires have total length at most
+$1+78/M$. With packing parameter eight, the padding factor is below
+$9/8$. The strict factor of $5/4$ forces
+$M\log(10/9)<78\log(9D^C)$, where $M=tq^2$, $C=8tq+q^2$ and
+$D$ is the total listed dimension. We use $(10/9)^7>2$ and $C\le 2q^2$
+to obtain $D^{1093}>2^t$ at the stated cutoff.
+[PeriodWidth](HodgeBridge/PeriodWidth.lean) uses the original period
+coefficients. The finite placement is an explicit hypothesis. The
+proof does not use an external spectral existence theorem or produce
+local representations from algebraic cycles.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

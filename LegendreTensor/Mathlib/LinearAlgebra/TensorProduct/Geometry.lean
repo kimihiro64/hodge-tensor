@@ -12,6 +12,7 @@ import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ModularProduc
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.NetworkRate
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.StarGridEndpoints
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SweepSelectors
+import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WidthPrice
 
 /-!
 # Tensor geometry
