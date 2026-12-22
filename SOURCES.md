@@ -2317,6 +2317,34 @@ on the rational comparison and its product with the cycle quotient.
 The signed rank test is equivalent to the full conjecture. No general
 proof that the rank difference vanishes is asserted.
 
+## From the filtration to analytic lifts
+
+[AnalyticSequence](HodgeBridge/AnalyticSequence.lean) works with the
+[pinned small shifted morphisms and hypercohomology maps](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L282-L407)
+and the [upstream comparison lemmas](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/Filtration.lean#L140).
+The proof uses Mathlib's [triangles of short exact sequences](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/ShortExact.lean),
+[triangle shifts](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/TriangleShift.lean),
+[exactness of the represented functor](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Pretriangulated.lean#L258)
+and [mapping cocones in the derived category](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Basic.lean#L218).
+
+[LowerForms](HodgeBridge/LowerForms.lean) takes the cokernel of the
+[actual filtered inclusion](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean#L695-L741).
+It uses the [degreewise truncation](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Mathlib/Algebra/Homology/StupidTruncation.lean#L45-L80).
+[DelignePeriods](HodgeBridge/DelignePeriods.lean) uses the
+[components and projections of the mapping cocone](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/HomotopyCategory/MappingCocone.lean#L43-L106).
+The coefficient convention is the upstream rational comparison.
+No comparison with an integral cycle regulator is assumed.
+
+[DeligneFrame](HodgeBridge/DeligneFrame.lean) uses
+[extension of linear maps](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Basis/VectorSpace.lean#L240),
+[dimension under a subspace inclusion](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dimension/Finrank.lean#L131)
+and the [dimension bound on independent families](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dimension/Finite.lean#L155).
+The simultaneous pairing argument combines the lift above with
+[realization of period tests](HodgeBridge/SupportTransfer.lean) and
+[the arithmetic bounds on normalized observers](HodgeBridge/ConiveauPeriods.lean).
+The construction gives analytic classes and rational tests. The
+existence of algebraic representatives remains open.
+
 ## Descent to signed points
 
 [ConstrainedOverlap](HodgeBridge/ConstrainedOverlap.lean) uses the

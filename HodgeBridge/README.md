@@ -620,6 +620,14 @@ lake -d HodgeBridge build
   for the full rational domain in a fixed degree.
 - [DetectorPeriods](DetectorPeriods.lean) proves the signed rank formula
   and `hodge_iff_joint_rank` through the point descent criterion.
+- [AnalyticSequence](AnalyticSequence.lean) proves exactness for the
+  hypercohomology maps used by the pinned comparison.
+- [LowerForms](LowerForms.lean) identifies the terms of the quotient
+  below the filtration and the kernel of its projection on cohomology.
+- [DelignePeriods](DelignePeriods.lean) lifts every rational Hodge class
+  to the mapping fiber of the comparison with that quotient.
+- [DeligneFrame](DeligneFrame.lean) computes the maximum size of an
+  identity matrix of periods of these lifts modulo algebraic cycles.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -663,9 +671,10 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [8dc0114](https://github.com/kimihiro64/hodge-tensor/commit/8dc011478662401965a147e2a2131a1ca763f18c),
-the **full gap remains unmeasured**. We now have a formula for it
-over the rationals. The best verified arithmetic margins are unchanged.
+Compared with [4d5f9ed](https://github.com/kimihiro64/hodge-tensor/commit/4d5f9ed20d15252e6f0aaeda7b87df980d1a565b),
+the **full gap remains unmeasured**. It now has an interpretation as
+the maximum size of a matrix of analytic lifts paired with rational
+homology classes. The verified arithmetic margins are unchanged.
 
 ### One complex value and the rational rank still needed
 
@@ -687,7 +696,7 @@ $$
 ### A finite choice for each merge
 
 Write $d=\dim_{\mathbb Q} V$. For any two rational-linear readings
-$f,g:V\to\mathbb C$, the new
+$f,g:V\to\mathbb C$, the
 [coefficient theorem](../LegendreTensor/Mathlib/LinearAlgebra/CyclotomicSeparation.lean)
 gives an index $0\le j<\max(1,2d)$ such that, simultaneously for all
 $v\in V$,
@@ -737,6 +746,44 @@ One complex value can carry many rationally independent coordinates.
 Neither the number of complex outputs nor a choice of section
 supplies a rank saving. The local and plane comparisons below are
 separate sufficient tests, with their own hypotheses.
+
+### Analytic lifts of all missing directions
+
+Let $L_p$ be the quotient of the holomorphic de Rham complex by its
+filtered subcomplex starting in degree $p$. Let $D_p$ be the mapping
+fiber of the rational constants mapping to $L_p$. The coefficient
+map is the one in the pinned statement. The terms of $D_p$ are
+isomorphic to the rational constants in degree zero and to the
+holomorphic $(j-1)$-forms in each degree $1\le j\le p$. The other
+terms vanish. For $p=1$ only the constants and functions remain.
+
+Projection gives a Betti class $B(d)$ for $d\in\mathbb H^{2p}(X,D_p)$.
+The theorem **deligne_image** identifies its image with $H$. Write
+$g=\dim_{\mathbb Q} J(V)-\dim_{\mathbb Q} P(V)$. We can choose
+$g$ lifts $d_i$ and $g$ rational homology classes $x_j$ with
+
+$$
+\langle B(d_i),x_j\rangle=\delta_{ij}.
+$$
+
+Each $x_j$ lifts to the complement of every individual codimension
+$p$ component. The choice of representative may depend on the
+component. Each diagonal pair satisfies the arithmetic tests of
+[ConiveauPeriods](ConiveauPeriods.lean) at every positive depth.
+The integral bases in those tests may depend on the pair.
+
+[DeligneFrame](DeligneFrame.lean) proves that $g$ is the largest
+possible size of such an identity matrix. It takes a basis of the
+image of $H$ in $V/A$ and realizes the dual coordinates by homology.
+In the other direction the tests force independence modulo $A$.
+The empty matrix covers $g=0$.
+
+The theorem **hodge_iff_no_frame** requires ruling out every positive
+size on every input. Even for one unit entry we still need a geometric
+reason for the observer to detect a cycle, or an arithmetic construction
+forcing a strict saving for that observer. The projection theorem gives
+no such construction. The analytic lift is unconditional. A uniform
+upper bound of zero on the size was open in the parent and remains open.
 
 ### From the last overlap to signed points
 
@@ -961,6 +1008,10 @@ arithmetic benchmarks use the same files as the parent revision.
 | [RationalFiltration](RationalFiltration.lean) | `comparison_fixed`, `hodge_mem_iff_single` | `94f6375a6add1de4325ed38a135d947d25da8326a7e2991aed8696686fad318e` |
 | [PeriodDetector](PeriodDetector.lean) | `combine_forms`, `detector_exists` | `2423d2c48d788011079580c990e899b9d326c4896f3b5e4ec64fc6cae23a6520` |
 | [DetectorPeriods](DetectorPeriods.lean) | `detector_gap`, `hodge_iff_joint_rank` | `89ede34aaa6e3a02a4eaf0967393e054f06d46f7282c0cbc40d887db42e22111` |
+| [AnalyticSequence](AnalyticSequence.lean) | `shifted_lift`, `hyper_exact`, `hyper_fiber_iff` | `9df881da81d00fd1fc8183bc6d0008de1b123431de9ba465a9fd2c20bbad7dc2` |
+| [LowerForms](LowerForms.lean) | `low_projection_iso`, `lower_one`, `lower_kernel_iff` | `10785961e088e099a84116aff1d2b1d8d4f12eb3d0aa9afa8003fb4d089507d0` |
+| [DelignePeriods](DelignePeriods.lean) | `forget_zero_iso`, `formTerm`, `deligne_outside`, `deligne_image` | `888205944ca9c957efca5f00b766655fe19cdea211b6df0084e42babb7d4de86` |
+| [DeligneFrame](DeligneFrame.lean) | `missing_rank_eq`, `maximal_deligne_frame`, `deligne_frame_bound`, `frame_gap`, `hodge_iff_no_frame` | `8e4d38d0aae0bb200729cc4ab085eee2930452b0ee7ebd3b3778dc5be6a5a73a` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
