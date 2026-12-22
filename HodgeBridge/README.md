@@ -263,6 +263,16 @@ lake -d HodgeBridge build
   on every admissible complement, for each choice of test subspace.
   The same pair rules out a strict gain in the contraction test for
   every allowed reinsertion subspace.
+- [OpenRefinement](OpenRefinement.lean) proves that a prescribed
+  homology class on the first complement extends off a second support
+  precisely when its ambient image lifts off that support. After the
+  ambient image reaches its minimum, every further admissible
+  restriction is injective on the entire open cohomology in degree
+  $2p$.
+- [LocalReadings](LocalReadings.lean) recovers a global cycle class
+  from a local rational class killed by a further restriction.
+  The global class has the prescribed support and agrees with
+  the local class on every period of the first open.
 - [FlatMaps](FlatMaps.lean) constructs the map on rational
   cohomology from the singular pushforward on complex points. For any
   morphism, a supported class pulls back to one supported on the inverse
@@ -573,6 +583,11 @@ lake -d HodgeBridge build
   Even the actual common multiplication loss forces the full charge
   when each retained copy evaluates the entire word and discarded
   copies pay their dimension.
+- [CoherentPeriods](CoherentPeriods.lean) proves that the observer
+  from a hypothetical counterexample lifts compatibly along each
+  nested sequence after a fixed initial exclusion. The arithmetic
+  comparison permits a different local correction in every entry.
+  The theorem `hodge_iff_repair` uses the full Hodge statement.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -616,11 +631,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [770ac88](https://github.com/kimihiro64/hodge-tensor/commit/770ac88db6dae0dd39008e5a4759266bf4d223d2),
-the best exhibited cost is **unchanged**. The new result rules out
-a saving from charging just the dimensions lost under simultaneous
-multiplication in a commutative integral domain. The full gap remains
-**unmeasured** for arbitrary geometric limits.
+Compared with [dfb5e1a](https://github.com/kimihiro64/hodge-tensor/commit/dfb5e1adb56bde4feef149496bfb3ebb763aefe2),
+the best exhibited plane cost is **unchanged**. The new calculation
+allows each matrix entry to choose its own open complement, homology
+lift and local correction. The identity attains equality. We still
+need a strict saving on each odd integral observer.
 
 For a counterexample the period comparison fixes a prime
 $8t<q\le16t$. Set $M=tq^2$ and $C=q^2+8tq$. At $M\ge21840$ the
@@ -639,33 +654,52 @@ $$
 | Best exhibited weight | $2^M$ | $2^M$ |
 | Excess in the exponent of the best exhibited $s^{28}$ | $27M$ bits | $27M$ bits |
 | Mixtures of univariate charts with total degree at most $r$ | At least $2^M$ for $t\ge2$ | Same |
-| Mixtures of spaces with common multiplication loss at most $r$ and whole-word evaluations | Unmeasured | At least $2^M$ for $t\ge8$ |
+| Commutative domains with common loss and whole-word evaluations | At least $2^M$ for $t\ge8$ | Same |
 | General geometric construction passing all three tests | Missing | Missing |
 | Spectral placement without additional hypotheses | Missing | Missing |
 
-[BoundaryPeriods](BoundaryPeriods.lean) uses the same response family
-and both filtered representatives as [CurvePeriods](CurvePeriods.lean).
-For each type, let $V$ be a finite-dimensional register in a commutative
-complex integral domain. Let $A$ span the unit and all the letter functions.
-Charge the codimension in $V$ of the largest subspace $U$ satisfying
-$UA\subseteq V$. Each retained copy must evaluate every letter of its
-input word at one common point. A discarded copy costs its dimension.
+### Local corrections
 
+[CoherentPeriods](CoherentPeriods.lean) proves `hodge_iff_repair`
+through [the dyadic drop criterion](PrimeProducts.lean). Fix a
+basis with integral periods for the Hodge class. For each lattice
+element where the period is odd, one may choose any positive size
+$n$. Every entry of the rational matrix $C$ is an independent local
+reading of that same element. A reading pairs a lift on an open
+complement with a rational cohomology class there. The class must
+vanish on a further complement. The excluded supports have
+codimension at least $p$. Here $C$ denotes the matrix of corrections.
+
+Take an integer base $a\ge2$, integers $b\ge0$ and $q\ge1$, and
+$0\le e<1$. This $q$ is a precision exponent. For real matrices
+$Z,G$ require $a^b Z$ and $a^{-q}G$ integral. A saving requires
+
+$$
+\|I-C-Z-G\|_F^2\le n e^2,
+$$
+
+$$
+(b+q)\,\mathrm{rank}(Z)\log a <
+n\left((q\log a-\log 2)(1-e^2)+\log 2-\log(1+e)\right).
+$$
+
+| Local comparison | Parent | This revision |
+| --- | --- | --- |
+| Full set of allowed entry values | Unmeasured | Exactly the rational cycle periods |
+| Identity with $a=2$, $b=0$, $q=1$, $e=0$ and $C=G=0$ | Unmeasured here | Both sides equal $n\log 2$ |
+| Required rank at these parameters | Unmeasured here | At most $n-1$ |
+| Construction for every odd period | Missing | Missing |
+
+[LocalReadings](LocalReadings.lean) explains the obstruction.
+A single observer annihilating the rational cycle span forces
+$C=0$ even with all the independent local choices. The two-error
+rank bound then precludes the strict inequality. One detectable
+cycle suffices to give a saving at size one. Producing the
+correction from the Hodge conditions remains open.
+
+This local criterion has no spectral premise. Its equality margin
+is a separate measurement from the $27M$ bits of the plane comparison.
+[BoundaryPeriods](BoundaryPeriods.lean) and
 [BoundaryPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/BoundaryPrice.lean)
-proves the following bound under the memory and loss constraints alone
-for $t\ge8$, including repeated copies.
-
-$$
-s\ge 2^M,\qquad s^{28}\ge 2^{27M}\cdot 2^M.
-$$
-
-This excludes savings in this model even if the letter functions
-depend on many variables. It does not cover arbitrary simultaneous
-matrix limits or partial evaluations. The earlier moving grid still
-pays $(t^{10}2^t)^C>2^M$ for $t\ge2$. Its controller bound passes
-for $t\ge2^{36}$.
-
-[RetainedPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/RetainedPrice.lean)
-gives the direct optimum $2^M$ at $r<m$ without a spectral hypothesis.
-The remaining geometric target is [dyadic drop](PrimeProducts.lean)
-for every basis with integral input periods.
+retain the earlier bound for $t\ge8$. The optimum for unrestricted
+matrix limits remains unmeasured.

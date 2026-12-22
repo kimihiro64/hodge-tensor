@@ -2171,6 +2171,49 @@ to the same response words as the exact period comparison. The
 records the full surviving weight. The hypothesis of evaluation at one
 point for all letters in a retained copy is essential to this argument.
 
+## Preserving local classes under further exclusions
+
+[OpenRefinement](HodgeBridge/OpenRefinement.lean) combines the
+Mayer–Vietoris lift in [CommonLifts](HodgeBridge/CommonLifts.lean)
+with the relative vanishing range in
+[ClosedSupports](HodgeBridge/ClosedSupports.lean). For algebraic
+closed sets $A$ and $B$ write $U_A=X\setminus A$ and likewise
+for $B$. The new support $B$ has codimension at least $p$.
+The precise range statement on rational homology is
+
+$$
+\mathrm{im}\big(H_{2p}(U_A\cap U_B)\to H_{2p}(U_A)\big)
+=
+j_A^{-1}\big(\mathrm{im}(j_B)\big),
+$$
+
+where $j_A$ and $j_B$ map to $H_{2p}(X)$. The argument retains
+a prescribed class on $U_A$. For an irreducible component of $B$
+outside $A$, its intersection with $A$ has codimension at least
+$p+1$. This gives injectivity on the union of the two opens in
+the Mayer–Vietoris step. Closed-set induction adds the components.
+Use the minimizing support of
+[UniformSupport](HodgeBridge/UniformSupport.lean) to obtain a
+linear section on every subsequent admissible refinement.
+
+[LocalReadings](HodgeBridge/LocalReadings.lean) takes $A\subseteq B$.
+If a local class vanishes on $U_B$, its functional on $H_{2p}(U_A)$
+kills the kernel of $j_A$. Extend the resulting functional on the
+image of $j_A$ by rational linear duality. Its ambient class is
+supported on $B$ by the period test in
+[ClosedSupports](HodgeBridge/ClosedSupports.lean). This gives a
+rational cycle class realizing all the original local periods at once.
+
+[CoherentPeriods](HodgeBridge/CoherentPeriods.lean) applies
+[the arithmetic two-error rank bound](LegendreTensor/Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean)
+to the residual after all local corrections. The exact identity
+calibration uses zero real error and unit precision at base two.
+The Hodge equivalence uses
+[PrimeProjection](HodgeBridge/PrimeProjection.lean) and
+[PrimeProducts](HodgeBridge/PrimeProducts.lean). The compatible
+lifts are constructed for each nested sequence separately.
+No coherent choice over an arbitrary diagram is asserted.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
