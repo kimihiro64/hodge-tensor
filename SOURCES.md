@@ -2239,6 +2239,32 @@ The remaining implication asks the two
 to force a drop after a deeper exclusion. No geometric construction
 of that exclusion is assumed.
 
+## Cutting a relative class down to a neighborhood
+
+[RelativeCut](HodgeBridge/RelativeCut.lean) uses the pushout and
+subdivision comparison in [OpenChains](HodgeBridge/OpenChains.lean).
+For two opens, projection of the first chain and deletion of the
+second agree on their overlap in the relative complex. The homology
+boundary comes from the short exact sequence of singular chains.
+The pinned [triad excision](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicTopology/Singular/Excision/Triad.lean)
+and [relative Mayer–Vietoris construction](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicTopology/Singular/RelativeMayerVietoris.lean)
+were consulted to check the direction of the maps.
+
+[LocalPurity](HodgeBridge/LocalPurity.lean) uses the
+[open pair](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/Singular/Sheaf/CochainOpenCone.lean#L89)
+and its [identification with a neighborhood pair](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/Support/SingularSectionCohomology.lean#L40)
+in the [normalization of support](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/LocalHomology/FundamentalClass.lean#L52).
+The [smooth support vanishing theorem](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cycle/Component/SmoothSupportPurity.lean#L39)
+applies in degree $2p$ since $k<p$. The neighborhoods can depend on
+the point and on the deletion.
+
+[NeighborhoodPeriods](HodgeBridge/NeighborhoodPeriods.lean) compares
+a single correction in degree $2p-1$ against all relative cycles on
+one neighborhood. The same period-one observer enters the cost tests
+of [ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean). The missing
+input is the construction of a common correction from the filtered
+representatives.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on

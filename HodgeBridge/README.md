@@ -594,6 +594,13 @@ lake -d HodgeBridge build
   produces a relative cohomology class reading the ambient periods.
 - [ConiveauPeriods](ConiveauPeriods.lean) proves `hodge_iff_deeper_drop`
   and prices the same observer at every tensor depth.
+- [RelativeCut](RelativeCut.lean) recovers a relative homology class
+  on one neighborhood and tests an arbitrary boundary correction.
+- [LocalPurity](LocalPurity.lean) proves vanishing on arbitrarily
+  small neighborhoods of every point on the selected smooth piece.
+- [NeighborhoodPeriods](NeighborhoodPeriods.lean) proves
+  `hodge_iff_neighborhood_gluing` and tests the same observer against
+  all covering neighborhoods after every deeper deletion.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -637,10 +644,41 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [f2f91c7](https://github.com/kimihiro64/hodge-tensor/commit/f2f91c77f9534b00524424c751c95ee948af4282),
-the new reduction isolates one smooth piece. The plane and local
-matrix margins are unchanged. All three tests now refer to the same
-period-one homology class, in a basis chosen with this class first.
+Compared with [5f9062d](https://github.com/kimihiro64/hodge-tensor/commit/5f9062d5bee15463ebe765bab5827a01c2ea6417),
+the local vanishing step is proved. Gluing those local results
+remains open. The dimension, matrix and plane margins are unchanged.
+
+### What must glue
+
+Use the smooth piece of codimension $k<p$ described below. After a
+further algebraic deletion $D$ of codimension at least $k+1$, write
+$R=X\setminus(A\cup D)$ and let $U$ be the complement of the piece in $R$.
+The restricted relative class $c$ has degree $2p$. At every point of
+the piece there are arbitrarily small analytic neighborhoods on which
+the relative cohomology group in this degree is zero. This works for
+every such $D$.
+
+[NeighborhoodPeriods](NeighborhoodPeriods.lean) proves that Hodge is
+equivalent to finding, for each input, some such $D$, one open
+$V\subseteq R$ with $V\cup U=R$, and a rational linear functional
+$b$ on $H_{2p-1}(U;\mathbb Q)$ satisfying
+
+$$
+\langle c|_V,a\rangle=b(\partial j_*a)
+\qquad\text{for all }a\in H_{2p}(V,V\cap U;\mathbb Q).
+$$
+
+Here $j$ includes the pair into $(R,U)$ and $\partial$ is its
+homology boundary after applying $j_*$. The same $b$ must work for
+all $a$. The duality and subdivision arguments allow any one covering
+neighborhood. The class itself may remain nonzero there.
+
+A counterexample would give a single period-one observer for which
+every such $D$ and $V$ admit an $a$ with $\partial j_*a=0$ and
+$\langle c|_V,a\rangle=1$. Thus the discrepancy on this test would
+be **1 for every choice of $b$**. Its required value is 0. The local
+vanishing theorem alone supplies no bound on that discrepancy over
+a covering neighborhood.
 
 ### What a dimension drop would prove
 
@@ -668,11 +706,11 @@ change. The relative class still reads one in each case.
 
 | Test on the same input | Parent | This revision | Needed |
 | --- | --- | --- | --- |
-| Available lower bound for the dimension lost | Unmeasured | 0 by inclusion | At least 1 for some $D$ |
+| Available lower bound for the dimension lost | 0 by inclusion | 0 by inclusion | At least 1 for some $D$ |
 | Guaranteed decrease in the matrix rank at the identity threshold | 0 | 0 | At least 1 |
 | Excess in the exhibited plane weight exponent | $27M$ bits | $27M$ bits | At most 0 |
 
-The first row measures a new equivalent target. Constructing a
+The first row measures the geometric target. Constructing a
 deletion from the filtered representatives is open.
 
 ### Plane comparison
