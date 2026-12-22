@@ -379,6 +379,13 @@ lake -d HodgeBridge build
   has rank $2^m$. For positive length there is no such matrix in a
   characteristic dividing $D$. This tests the period entries alone.
   Extra geometric constraints on their construction remain open.
+- [PeriodCharacters](PeriodCharacters.lean) derives an exact cyclic
+  comparison from one integral period of a hypothetical counterexample.
+  At depth $t$ the $2^t$ multiples remain distinct modulo rational
+  cycle classes and $2^t$ on one fixed lattice. A complex character
+  gives a comparison with value one on a match and zero otherwise.
+  Computing the full table by a sum of separated products costs exactly
+  $2^t$ terms. A less costly geometric construction remains open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

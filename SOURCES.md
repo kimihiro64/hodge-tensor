@@ -1659,6 +1659,23 @@ a missing transfer at a bad prime from a decrease of rank. It does
 not construct a reduction of a variety or its cohomology, and it
 does not rule out a different computation using the filtered representatives.
 
+## Comparing cyclic labels
+
+The [Tate divisors manuscript, pp. 2-10](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=2)
+motivated the distinction between producing a growing set of labels,
+testing equality by rank, and paying for that test. The authors use
+twisted bundles and a separate interpolation argument. These geometric
+steps are external to the Lean results here.
+
+[PeriodCharacters](HodgeBridge/PeriodCharacters.lean) uses the standard
+injective character of a finite cyclic group from the pinned Mathlib
+module `Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar`.
+The normalized geometric sum gives the comparison. Its exact separated
+width follows from a factorization by powers of the character and the
+rank of the identity. This only addresses exact scalar factorizations.
+It gives no lower bound for the cost of an approximate procedure on
+auxiliary vector spaces.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
