@@ -518,6 +518,16 @@ lake -d HodgeBridge build
   labels of each pass to the external table. The scalar agreement
   test gives no such operator list. Constructing the placement and
   obtaining a small list from geometry remain open.
+- [PeriodRectangle](PeriodRectangle.lean) proves the placement
+  conditions from a Euclidean spectral system over the complex numbers.
+  The rectangle has width one and height $2\sqrt{M+1}/M$.
+  Four controller sites and seven external sites share one price.
+  The two diagonals have length $1+2/M$. A walk along both sides
+  and across one end bounds the scale by three. Thus any such system
+  forces $D^{1093}>2^t$ for the local representations above, without
+  separate assumptions on the scale or the paths. The construction
+  of a system in the local tensor semiring and the geometric source
+  of cheap local representations remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

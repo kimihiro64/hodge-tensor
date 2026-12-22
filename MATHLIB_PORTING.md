@@ -181,6 +181,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ErrorBudget` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ErrorBudget.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ErrorOrder` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ErrorOrder.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangePrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangePrice.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangeRectangle` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangeRectangle.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExtensionTest` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExtensionTest.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExteriorCharge` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExteriorCharge.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExteriorDegree` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExteriorDegree.lean` | project-verified | None |
@@ -239,6 +240,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ReaderPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ReaderPrices.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ReaderSlice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ReaderSlice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ReaderVariation` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ReaderVariation.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.RectanglePoint` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/RectanglePoint.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.RegroupBaseChange` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/RegroupBaseChange.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Regrouping` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Regrouping.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.RestrictedSpectrum` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/RestrictedSpectrum.lean` | project-verified | None |
@@ -280,6 +282,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.TriangleWire` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/TriangleWire.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.TwoErrorPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/TwoErrorPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Triangular` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Triangular.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WalkScale` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WalkScale.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WeightFace` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WeightFace.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WeightedLabels` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WeightedLabels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WeightedCut` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WeightedCut.lean` | project-verified | None |

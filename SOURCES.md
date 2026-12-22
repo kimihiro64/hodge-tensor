@@ -1971,6 +1971,33 @@ coefficients. The finite placement is an explicit hypothesis. The
 proof does not use an external spectral existence theorem or produce
 local representations from algebraic cycles.
 
+## One rectangle for the entire exchange
+
+[WalkScale](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/WalkScale.lean)
+bounds the normalization by the length of a walk through all readers.
+[ExchangeRectangle](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/ExchangeRectangle.lean)
+uses the rectangle of
+[Figure 2.3 of the Tate divisors manuscript, pp. 16-17](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=16).
+At $M\ge 12$ each of the six short edges has length at most
+$1/6+13/M$. [RectanglePoint](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/RectanglePoint.lean)
+works on the finite image of all eleven positions. It proves both
+distance conditions and the normalization bound at the same point.
+[PeriodRectangle](HodgeBridge/PeriodRectangle.lean) applies this at
+$M=tq^2$ for the actual prime and every positive depth.
+
+OpenAI's [scope statement](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/379.md) describes a Euclidean system.
+[NonTreePlane](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/SpectralBooks/NonTreePlane.lean) derives a plane from a four-point defect
+in a CAT(0) realization with spectral prices.
+[EveryField](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/SpectralBooks/EveryField.lean) supplies the non-tree witness and states
+`matrix_spectral_plane` over any field. These upstream results use
+their own tensor classes and
+[Lean 4.34.1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/lean-toolchain).
+This project uses Lean 4.35.0. The local application assumes
+`IsSpectralSystem` on the plane. It uses only the existence of
+one monotone point and a positive scale realizing the distances on
+the occupied set. We have not imported the upstream proofs or verified
+the comparison between the two tensor semirings.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
