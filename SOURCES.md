@@ -2359,6 +2359,33 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Moving observers in normal coordinates
+
+[ChartSupport](HodgeBridge/ChartSupport.lean) uses Mathlib's pinned
+[homotopy of topological maps](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Homotopy/TopCat/Basic.lean#L31)
+and [homotopy invariance of singular homology](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/AlgebraicTopology/SingularHomology/HomotopyInvariance.lean#L58).
+The radial expansion, its extension by the identity and its action on
+the same ambient observer are proved here. The argument then uses
+[closed points and detection](HodgeBridge/TransitionFibers.lean),
+[connected missed sets](HodgeBridge/TransitionSelection.lean),
+[component costs](HodgeBridge/TransitionSaving.lean) and the pinned
+[identity on complex points](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean).
+
+During the search for a construction without an auxiliary projection
+we also inspected the upstream
+[chart model](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/ChartFundamentalClass.lean),
+[local cycles](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/FundamentalClass.lean),
+[Euclidean vanishing](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/EuclideanVanishing.lean),
+[complex local homology](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/LocalHomologyVanishing.lean)
+and [relative homotopy invariance](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/RelativeHomotopyInvariance.lean).
+The comparison also considered Mathlib's
+[ball homeomorphism](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Module/Ball/Homeomorph.lean),
+[radial equivalence](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Module/Ball/RadialEquiv.lean),
+[radial functions](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Group/RadialFunction.lean)
+and [continuous homotopies](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Homotopy/Basic.lean).
+These sources do not supply a chart containing an arbitrary exceptional
+set.
+
 ## Selecting algebraic fibers from analytic transitions
 
 [TransitionFibers](HodgeBridge/TransitionFibers.lean) uses the pinned

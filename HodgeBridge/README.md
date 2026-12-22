@@ -636,6 +636,8 @@ lake -d HodgeBridge build
   fibers needed by the codimension of a rational homology image.
 - [TransitionSaving](TransitionSaving.lean) uses the selected component
   for a rank-one saving and bounds the remaining Hodge rank.
+- [ChartSupport](ChartSupport.lean) moves a cycle in normal coordinates
+  to detect one fiber even for connected exceptional regions.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -679,10 +681,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [6339510](https://github.com/kimihiro64/hodge-tensor/commit/6339510242216eeb3c5cffc3d7677e060ed35795),
-the **full gap remains unmeasured**. There is now a strict saving
-under a projection condition on an analytic patch. No uniform map
-or patch of this kind has been constructed.
+Compared with [d05ee9a](https://github.com/kimihiro64/hodge-tensor/commit/d05ee9adb4af37c32f1aa21128296fc782bf59ce),
+the **full gap remains unmeasured**. One product chart now suffices
+to support a transition on a single fiber even when the exceptional
+image has interior. A uniform construction of such charts or other
+algebraic supports is open.
 
 ### One complex value and the rational rank still needed
 
@@ -874,7 +877,7 @@ component recovers the unit reading on $x$. Its class may differ
 from $v$. The proof gives no bound on the degrees of those fibers
 or the height of $1/a$.
 
-| Same normalized pair under the stated conditions | Parent identity | Constructed correction |
+| Same normalized pair under the stated conditions | Identity | Constructed correction |
 | --- | --- | --- |
 | Size, base, denominator exponent, precision exponent | $1,2,0,1$ | $1,2,0,1$ |
 | Local matrix $C$ | $0$ | $1$ |
@@ -883,9 +886,8 @@ or the height of $1/a$.
 | Paid rank | 1 | 0 |
 | Right side minus left side | $0$ | $\log 2$ |
 
-The parent already had a conditional saving given a detectable cycle.
-The new result constructs such a cycle from the stated analytic and
-geometric data. For $h=\dim H$, the signed rank difference is at most
+The parent constructs a detectable cycle from the stated analytic
+and geometric data. For $h=\dim H$, the signed rank difference is at most
 $h-1$ on this branch. Thus $h=1$ closes the inclusion on that input.
 We have no proof supplying the required patches and maps on every
 input. No uniform rank improvement is claimed.
@@ -899,6 +901,59 @@ label. One successful projection for one such $U$ suffices for that
 observer. The separate theorem **contractible_saving** works on a
 contractible first patch with countably many exceptional values and
 requires no overlap reading.
+
+### Connected exceptional sets
+
+[ChartSupport](ChartSupport.lean) keeps the same normalized pair
+and the same overlap reading. Write $K=X(\mathbb C)\setminus U$.
+Suppose $K$ lies in the image of an open embedding
+
+$$
+c:F\times E\longrightarrow X(\mathbb C)
+$$
+
+with $F$ compact and $E$ a proper real normed space. The chart
+comes with an inverse on its image. Take a flat algebraic map $f$
+as above and require $f(c(a,0))=y$ for all $a\in F$. The chart
+need not respect $f$ away from its center. There is **no restriction
+on the number or connectedness of the values in** $f(K)$.
+
+The inverse image of $K$ has bounded normal coordinate. Choose
+$r\ge0$ strictly larger than all those norms. On the complement
+of the algebraic fiber over $y$, the normal coordinate $w$ in the
+chart is nonzero. Move it by
+
+$$
+w\longmapsto\max\left(1,\frac{t r}{\lVert w\rVert}\right)w,
+\qquad 0\le t\le1.
+$$
+
+The motion fixes the exterior of a compact part of the chart and
+extends by the identity. At time one its image is in $U$. Homotopy
+invariance gives the same ambient homology class. The transition
+therefore vanishes off the **single closed fiber** over $y$.
+The fiber supports the full class. A component in it realizes the
+unit reading with the exact cost in the table above.
+
+For the observer alone the chart condition may hold separately
+on relatively clopen pieces of $K$. Each exceptional point must have
+such a neighborhood, with its own chart and center over a point of
+the same target. A connected missed set meets just one side of each
+clopen separation. The proof selects one chart and hence one detected
+fiber. The one-fiber bound for the whole class requires a single
+chart covering $K$.
+
+In a single point chart with $F$ the one-point space, the identity
+of $X$ serves as the algebraic map. For $p\le\dim X$ the unit reading
+then forces $p=\dim X$ and the class is algebraic. This case assumes
+that the exceptional set lies in the chart.
+
+| Same normalized transition with a single chart | Parent | This revision |
+| --- | --- | --- |
+| Full support when $f(K)$ can be connected with interior | No general bound from the projection test | One fiber |
+| Paid rank in the identity or constructed correction | 1 for the identity | 0 |
+| Margin at size one | 0 for the identity | $\log 2$ |
+| Uniform availability of charts on all inputs | Open | Open |
 
 ### From the last overlap to signed points
 
@@ -1131,6 +1186,7 @@ arithmetic benchmarks use the same files as the parent revision.
 | [TransitionFibers](TransitionFibers.lean) | `defect_depth`, `detect_inside`, `from_first_zero`, `fibers_carry`, `fiber_witness` | `1fd1c3a3ebb52724be55b30a77226e6d82916347cf67d4bf478de8b589c01d8f` |
 | [TransitionSelection](TransitionSelection.lean) | `connected_defect`, `step_fiber`, `select_fibers` | `027f72dd0f512e9f72287ec36bd289ab9c0532fb0f8dca62e72e112a2462e523` |
 | [TransitionSaving](TransitionSaving.lean) | `scalarRepair`, `price_component`, `scalarRepair.saving`, `transition_saving`, `transition_gap`, `contractible_saving`, `finite_transition_saving` | `7b49ca7978cd569053c1a46e2217f8f63fcae57783f61d81e3826e41ab8e3b6c` |
+| [ChartSupport](ChartSupport.lean) | `chart_move`, `centralFiber`, `displace_fiber`, `centralRepair`, `repair_missed`, `chart_support`, `chartPieces`, `pieces_save`, `chart_transition_saving`, `point_chart_support` | `6027496d73ed7fbd4bf96de5750fcbf2bcc1e44222d7a36785cc38712c074000` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
