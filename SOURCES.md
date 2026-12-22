@@ -2359,6 +2359,42 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Normal measurements on a product neighborhood
+
+[CutRetraction](HodgeBridge/CutRetraction.lean) and
+[LocalRetraction](HodgeBridge/LocalRetraction.lean) use the
+[singular homology maps](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean)
+and the project proofs in [RelativeCut](HodgeBridge/RelativeCut.lean),
+[ConstrainedOverlap](HodgeBridge/ConstrainedOverlap.lean) and
+[FiniteCarrier](HodgeBridge/FiniteCarrier.lean). We consulted the
+[open inclusion squares](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Sheaf/CochainOpenConeNaturality.lean)
+for the pair maps.
+
+[FiberSlices](HodgeBridge/FiberSlices.lean) and
+[RoundLink](HodgeBridge/RoundLink.lean) use Mathlib's
+[contractibility](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Homotopy/Contractible.lean),
+[homotopies](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Homotopy/Basic.lean) and
+[paths](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Connected/PathConnected.lean).
+The low homology and path connectedness of punctured space use
+[Euclidean vanishing](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/EuclideanVanishing.lean)
+and the [complex to real coordinate identification](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/LocalHomology/ComplexClass.lean).
+We also examined the pinned
+[normal slice](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/NormalSlicePurity.lean),
+[normal coclass](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/NormalProjectionCoclass.lean)
+and [overlap](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/NormalProjectionOverlap.lean)
+results when comparing local and global normal projections.
+
+[TubeBoundary](HodgeBridge/TubeBoundary.lean) extends the radial
+homotopy from [ExteriorTests](HodgeBridge/ExteriorTests.lean) to
+a product and uses the joint projection calculation above.
+[TubeTransition](HodgeBridge/TubeTransition.lean) and
+[TubeCost](HodgeBridge/TubeCost.lean) combine it with
+[LinkBoundary](HodgeBridge/LinkBoundary.lean),
+[ProperLevels](HodgeBridge/ProperLevels.lean) and
+[WitnessSupport](HodgeBridge/WitnessSupport.lean).
+The gluing argument, the tube criterion, and the comparison
+with the remaining rank were developed in this project.
+
 ## Crossing a clean stratum inside a chart
 
 [LocalCrossing](HodgeBridge/LocalCrossing.lean) uses the pinned

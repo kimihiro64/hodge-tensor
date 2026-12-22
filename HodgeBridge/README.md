@@ -690,6 +690,20 @@ lake -d HodgeBridge build
   projection to reach outside a smaller chart ball.
 - [BarrierTest](BarrierTest.lean) proves vanishing for these projections
   after shrinking the earlier patch, including on the matched unit lift.
+- [CutRetraction](CutRetraction.lean) splits the difference between
+  a cycle and its image across two opens.
+- [LocalRetraction](LocalRetraction.lean) glues the comparison in each
+  degree using a finite carrier for the given cycle.
+- [FiberSlices](FiberSlices.lean) reduces a product test to its slices
+  when the normal factor has no lower positive homology.
+- [RoundLink](RoundLink.lean) proves joint detection by both projections
+  in the first possible positive normal degree.
+- [TubeBoundary](TubeBoundary.lean) proves that the normal coordinate
+  detects every nonzero matched boundary on a tube.
+- [TubeTransition](TubeTransition.lean) uses a uniform approximation on
+  the overlap to choose one level before any observer.
+- [TubeCost](TubeCost.lean) constructs the support, prices the component
+  and compares the resulting class with the remaining Hodge rank.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -733,12 +747,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [19ec4fa](https://github.com/kimihiro64/hodge-tensor/commit/19ec4faf075d6f1d9ffd357ada0337a962998085),
-the signed Hodge bounds and the finite selection bound are
-unchanged. For the small chart projections described below, the
-exterior reading remains zero after shrinking. Their guaranteed
-saving is zero of the one required rank. The cost of a successful
-reading remains zero with a positive margin.
+Compared with [111825f](https://github.com/kimihiro64/hodge-tensor/commit/111825f97e84ca2457a22cec8d9a7874d0d6e3f3),
+the new construction gives one algebraic level for a whole
+transition on a tube. Under the stronger support and unit
+hypotheses below, it improves the surviving rank bound by one.
+The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
 
@@ -1344,6 +1357,93 @@ number of nonzero readings is at least one. The available number
 from any family of these projections on such a patch is zero.
 This leaves open other tuples, larger domains, and $k=0$.
 
+### A tube can force a nonzero reading
+
+[TubeCost](TubeCost.lean) treats a patch $V$ with a normal
+coordinate $t:V\to\mathbb C^p$. A concrete sufficient geometry
+for **product_tube** is a homeomorphism
+
+$$
+V\simeq B\times\mathbb C^p,\qquad
+U\cap V=\{y\in V:\|t(y)\|>r\},\quad r>0,
+$$
+
+where $t$ is the second coordinate. The base $B$ must be path
+connected with a basis of contractible opens. It may have
+nontrivial homology. The more general **normalTube** only needs
+a base coordinate extending over $V$ and a continuous left inverse
+of the two coordinates on the overlap, defined on the full exterior
+product.
+
+**Why the normal coordinate detects the boundary.**
+For $p>0$ let $N=\mathbb C^p\setminus\{0\}$ and $n=2p-1$.
+[RoundLink](RoundLink.lean) proves injectivity of the two
+projections together on rational homology,
+
+$$
+H_n(B\times N)\longrightarrow H_n(B)\oplus H_n(N).
+$$
+
+The proof uses vanishing in degrees $0<j<n$ on $N$ and the
+augmentation in degree zero. It contracts the base on small
+patches and glues the differences from a fixed slice across a
+finite cover of each cycle. Paths in $B$ identify the vertical
+slice maps. This also covers $p=1$.
+
+On a matched boundary the base projection is zero since it
+extends over $V$. Radial expansion gives a homotopy back to the
+overlap. Hence **tube_boundary** forces a nonzero normal reading
+for every nonzero matched boundary. If a rational functional on
+$H_{2p}(V\cup U)$ vanishes on the images of both individual
+patches, any class on which it reads nonzero must have a nonzero
+boundary. There is no assumed nonzero exterior measurement here.
+
+**The cost of the algebraic approximation.** Suppose $V\cup U$
+contains $X\setminus D$ for an algebraic closed set $D$ of
+codimension at least one. Let $q$ be a tuple on $V$ obtained
+from regular sections on a Zariski neighborhood. The exact
+approximation required for **tube_level** is
+
+$$
+\|q(y)-t(y)\|+\epsilon\le\|t(y)\|
+\quad(y\in U\cap V),\qquad \epsilon>0.
+$$
+
+Choose a single shift $\|a\|<\epsilon$. The proof selects it so
+the Zariski closure $Z$ of the level $q=a$ on $V$ has codimension
+at least $p$ and $D\cap Z$ has codimension at least $p+1$.
+The strict error bound preserves the normal reading. The same
+$Z$ works for every functional and lift above. **tube_charges**
+selects a component inside $Z$ outside $D$ at its generic point,
+with a nonzero rational period on the specified observer. Its
+reciprocal gives the exact scalar correction. The residual rank
+drops from $1$ to $0$, both errors vanish, and the margin is
+$\log 2$. No height bound for the coefficient or degree bound for
+$Z$ is asserted.
+
+**When the Hodge rank drops.** In the product case, if $D$ also
+has codimension at least $p$, **product_support** supports the
+whole ambient class on $D\cup Z$ whenever its period vanishes on
+both individual patches. If this class is Hodge and reads $1$ on
+an observer surviving both earlier tests, **product_rank_drop**
+gives the strict bound
+
+$$
+g+1\le\mathrm{rank}(\mathrm{silentPeriods}).
+$$
+
+Here $g$ is the missing Hodge rank. The right side measures the
+rank on the span of those survivors. The proof uses strict
+inclusion of the two kernels on the Hodge space.
+
+**Open input.** For each normalized surviving pair in
+$0<p<\dim X$, **hodge_of_tubes** needs a tube containing a lift
+on its analytic union, the two vanishing restrictions, an open
+$X\setminus D$ inside the union with $D$ of codimension at least
+one, and the approximation above. The tube and sections may depend
+on the pair. Their existence for arbitrary pairs remains open.
+This criterion uses all strata, including the generic one.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -1796,6 +1896,13 @@ arithmetic benchmarks use the same files as the parent revision.
 | [LocalCrossing](LocalCrossing.lean) | `away_connected` | `fc22870f70c1014771170412fb5e54ce5a3b95395d93d20557a9bd995ef47917` |
 | [ChartEscape](ChartEscape.lean) | `canExit`, `chart_exit` | `83e7061e53a4f91a598d184d89fdf63617e34b14eebc92dc5b40fdc0ba253f07` |
 | [BarrierTest](BarrierTest.lean) | `exit_adherent`, `exit_zero`, `chart_projection_zero`, `witness_chart_zero` | `bde979da9cab966192d36ee8875d662e212fe951b9c9bb84eeb3d5b05c92228e` |
+| [CutRetraction](CutRetraction.lean) | `project_relative_map`, `saturated`, `saturated.inf`, `saturated.sup`, `onPatch`, `patch_natural`, `split_retraction` | `350fefb63cf82fb298d96a6b11b94ec943575a215700e11b171df597266dcf46` |
+| [LocalRetraction](LocalRetraction.lean) | `assemble_zero`, `fixedLocally`, `fixedLocally.everywhere` | `85574275dd2b372e0d1edd257a25ff665ee9ccf1318141e53ff6d8b6673fad8b` |
+| [FiberSlices](FiberSlices.lean) | `sliceProduct`, `baseMap`, `normalMap`, `sliceAtPoint`, `retractAt`, `retract_fixed`, `test_slices` | `ae7e759caac953ebb8febe85cd19855913fc6e89d4e0b82f9ded239eec0f0ff3` |
+| [RoundLink](RoundLink.lean) | `joint_slices`, `joint_normal` | `bdeebdf0511c3efccba728fc8ae9bf4fd397e8e4720248650b6462adbe01f3b5` |
+| [TubeBoundary](TubeBoundary.lean) | `outerRegion`, `normalTube`, `tube_gap`, `tube_boundary` | `f42426d520b1f94c10e82931d288dbf5f0814c8481ed2c13c7143bf8c0b5fe6b` |
+| [TubeTransition](TubeTransition.lean) | `transitionOnly`, `transitionOnly.zero`, `product_tube`, `normalSlack`, `tube_level` | `c854479f838db6f272bcbdc31f465ebb1002649f0a05d79df6cfba89f9225d2d` |
+| [TubeCost](TubeCost.lean) | `tube_charges`, `product_support`, `silent_rank_drop`, `product_rank_drop`, `tubeFor`, `tubeFor.saving`, `hodge_of_tubes` | `aee17c9e35faff862dea31e18f31667015341b17324246757a8e16133f9c447f` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
