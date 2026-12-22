@@ -2359,6 +2359,35 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Joint measurements on an analytic overlap
+
+[ExteriorTests](HodgeBridge/ExteriorTests.lean) uses the pinned
+[real model of complex coordinate space](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/LocalHomology/ComplexClass.lean#L43), the
+compact exterior theorem in [TopChart](HodgeBridge/TopChart.lean)
+and the intersection test in [CommonLifts](HodgeBridge/CommonLifts.lean).
+[LevelTests](HodgeBridge/LevelTests.lean) uses
+[infinitude of neighborhoods](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Separation/Basic.lean#L819),
+[MovingLevels](HodgeBridge/MovingLevels.lean) and the same relative
+homology construction as [LinkBoundary](HodgeBridge/LinkBoundary.lean).
+[MeasuredSupport](HodgeBridge/MeasuredSupport.lean) uses the
+refinement and normalization proofs in
+[OpenRefinement](HodgeBridge/OpenRefinement.lean) and
+[TransitionSaving](HodgeBridge/TransitionSaving.lean).
+
+[CoordinateProbe](HodgeBridge/CoordinateProbe.lean) uses the upstream
+[evaluation homomorphism](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean#L168),
+[analytic topology](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/ComplexPoint/Basic.lean#L272),
+[evaluation of constants via global sections](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/AffineSpace.lean#L45) and
+[principal open criterion](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Basic.lean#L109).
+The chart calculation uses the
+[ambient coordinate sections](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/SmoothCoordinates.lean#L334) and their
+[values on the chart source](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Manifold.lean#L149).
+[ProbeTransition](HodgeBridge/ProbeTransition.lean) uses the pinned
+[finite-dimensional nonzero test](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dimension/Finite.lean#L377)
+and the previous period and quotient maps. The joint construction
+and the bound on independent recovered directions were developed
+here. The uniform geometric detection statement remains open.
+
 ## Approximating a transition on an overlap
 
 [MovingLevels](HodgeBridge/MovingLevels.lean) uses the specialization

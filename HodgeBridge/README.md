@@ -658,6 +658,16 @@ lake -d HodgeBridge build
 - [LinkSupport](LinkSupport.lean) builds a support for the entire class
   and saves one rank even for a retained observer, under the explicit
   approximation and overlap conditions.
+- [ExteriorTests](ExteriorTests.lean) detects homology outside a
+  compact set by finitely many point tests chosen from a dense set.
+- [LevelTests](LevelTests.lean) selects algebraic levels before any
+  observer and carries one boundary through all the tests.
+- [MeasuredSupport](MeasuredSupport.lean) computes a component
+  correction from a measured lift and bounds the remaining rank.
+- [CoordinateProbe](CoordinateProbe.lean) verifies the levels of
+  regular sections and the coordinates in the upstream analytic atlas.
+- [ProbeTransition](ProbeTransition.lean) uses a finite family of
+  tuples jointly and counts the independent recovered directions.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -701,10 +711,10 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [9b4d0fc](https://github.com/kimihiro64/hodge-tensor/commit/9b4d0fc069fa0de9200ee65946a4d92fb85c5e9f),
-an overlap reading through punctured space with a sufficiently close
-approximation now yields an algebraic support. For a retained unit
-observer this lowers the residual rank bound by one.
+Compared with [d0d0b0e](https://github.com/kimihiro64/hodge-tensor/commit/d0d0b0e274d380d91585a40e5dc57d11b6d073f8),
+a joint measurement of the transition can now give a support without
+an approximation to a single link. The residual upper bound drops
+by the dimension of the recovered directions.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
 
@@ -1030,6 +1040,125 @@ full support can have several components. The construction gives
 no height bound on $1/b$. The open input to **hodge_of_links** is
 to produce these data for every retained unit pair in strictly
 intermediate codimension. No uniform supply is proved.
+
+### Several measurements of one transition
+
+Let $S$ be the span of the observers retained by the open
+pushforward test and let $R_S$ restrict Hodge periods to $S$.
+Consider two analytic opens $U,V$ and a tuple
+$q:V\to\mathbb C^p$ of regular functions on a Zariski neighborhood
+of $V$. Take a compact set $K$ in the coordinate space with
+
+$$
+K\cap\overline{q(U\cap V)}=\varnothing.
+$$
+
+The bar here means closure in the usual complex topology.
+For a matched overlap cycle $z$ and union class $d$, measure
+
+$$
+q_*z\in H_{2p-1}(\mathbb C^p\setminus K,\mathbb Q).
+$$
+
+**Constructing the algebraic levels.**
+[CoordinateProbe](CoordinateProbe.lean) builds these tuples by
+evaluating regular sections. For a section $s$ and scalar $a$, the
+level on $V$ is the trace of the complement of the principal open
+of $s-a$. In particular any selection of coordinates in the pinned
+analytic atlas has this property. The statement applies to every
+analytic open contained in the chart source.
+
+[LevelTests](LevelTests.lean) proves that levels whose Zariski
+closures in $X$ have codimension at least $p$ are dense in the
+coordinate target, using **select_levels** on products of small
+balls. [ExteriorTests](ExteriorTests.lean) covers $K$ by finitely
+many balls centered at such values, with the closed balls missing
+the overlap image. They work for all cycles simultaneously.
+Radial expansion turns vanishing at a center into vanishing outside
+the corresponding ball. Mayer–Vietoris combines the tests because
+the top homology of the complement of a compact subset of real
+$2p$-space vanishes. This uses the dimension of the coordinate
+space even when $p$ is strictly smaller than the dimension of $X$.
+
+**Joint condition.** Suppose $U\cup V$ contains the complement of
+a closed algebraic subset of codimension at least $p+1$. Choose
+finitely many tuples $q_i$ and obstacles $K_i$ as above. On every
+matched pair require
+
+$$
+\bigl((q_i)_* z=0\text{ for all }i\bigr)
+\quad\Longrightarrow\quad
+\langle v,d\rangle=0.
+$$
+
+Here the pairing uses the image of $d$ in $X$. No functional on a
+punctured space or pointwise approximation is required by this
+condition. For each tuple take the finitely many selected levels,
+and let $Z$ be the union of their Zariski closures. The theorem
+**joint_measure** cuts any lift carried off $Z$ down to one
+relative cycle whose boundary vanishes in every target exterior.
+The same boundary works for every tuple. Thus **joint_support**
+constructs a class on $Z$ mapping to $v$.
+
+One way to prove the condition is a sum of overlap readings through
+punctured spaces. In **probes_of_sum** each term can use an arbitrary
+continuous map $H_i$ from the target exterior to punctured complex
+$p$-space. For a link $g_i$ the sufficient tolerance on the overlap is
+
+$$
+\lVert H_i(q_i(y))-g_i(y)\rVert < \lVert g_i(y)\rVert.
+$$
+
+There is no approximation requirement on the raw coordinates or
+on shifted versions of them. The sum must give the period on every
+matched pair. A single term can miss some directions.
+
+**Cost and gap.** For the signed gap $g$ above let $P$ be the
+rational span of the $R_S(v)$ for reduced classes having the joint
+data. The theorem **probe_gap** gives
+
+$$
+g+\dim_{\mathbb Q}P\le\mathrm{rank}(R_S).
+$$
+
+The quotient class modulo algebraic cycles is determined by the
+residual measurement. The recovered directions lie in the kernel
+of this map. Only their independent dimension is subtracted.
+For a unit reading on an observer retained in $S$, **probe_repair**
+extracts a component with nonzero period $b$ from the support and
+uses coefficient $1/b$.
+
+| Same retained unit pair with joint data | At d0d0b0e, using the residual bound | Joint construction |
+| --- | --- | --- |
+| Upper bound on the signed gap | $\mathrm{rank}(R_S)$ | $\mathrm{rank}(R_S)-\dim_{\mathbb Q}P$ |
+| Guaranteed independent recovered directions from this pair | No joint test | At least 1 |
+| Paid rank at size one | 1 for the identity | 0 |
+| Real and divisible errors | Both zero | Both zero |
+| Margin at size one | 0 | $\log 2$ |
+
+The earlier one-link bound still applies under its own hypotheses.
+The two savings cannot simply be added. No uniform positive lower
+bound on $\dim_{\mathbb Q}P$ is established. The number of balls,
+algebraic degrees and coefficient heights are unbounded by this proof.
+
+**A test on one lift.** [MeasuredSupport](MeasuredSupport.lean)
+also handles a single observer $x$ with a lift $u$ on a Zariski
+open inside $U\cup V$. The complement of that open can have any
+codimension. It suffices that one tuple with algebraic scalar levels
+give a nonzero exterior reading on every boundary matched to that
+lift. The resulting component corrects $x$. The theorem
+**measured_gap** bounds the gap by the rank on the span of the
+observers still missed by these tests. For a retained unit pair,
+**measured_cut** reduces this bound by at least one if each retained
+unit observer for the same class admits such a test. The tuple and
+lift may vary with the observer.
+
+The reverse of **hodge_iff_silent** still needs a saving for every
+remaining normalized pair in $0<p<\dim X$. The sufficient caller
+**hodge_of_probes** needs a family meeting the joint condition
+for each such class. The chart construction supplies coordinates.
+Whether they or other regular sections detect the required homology
+classes remains open.
 
 ### Analytic lifts of all missing directions
 
@@ -1469,6 +1598,11 @@ arithmetic benchmarks use the same files as the parent revision.
 | [MovingLevels](MovingLevels.lean) | `closedLevels`, `select_levels` | `13feb02cc240280474fa5807dca0e1fa655eb48605d1f6c8763728c2a0aa8dfa` |
 | [LinkBoundary](LinkBoundary.lean) | `LinkSpace`, `LinkMap`, `linkTest`, `link_vanish`, `link_stable` | `81b5ce44b0c34876f68a122afc532c9b2c9827d9795da6c4e66a12d6d77d7a97` |
 | [LinkSupport](LinkSupport.lean) | `linkApprox`, `link_support`, `hasLink`, `link_repair`, `hodge_of_links` | `47319b4fa2166057c53ac29040fa77b4440b7a0ef0799054d3f4e52209068aa9` |
+| [ExteriorTests](ExteriorTests.lean) | `ProbeSpace`, `exteriorMap`, `exterior_tests` | `ccc943b95377ca50ae00db2e297c645c2c5f6d6a34c524a23a64dd5b7ced1702` |
+| [LevelTests](LevelTests.lean) | `levelClosure`, `dense_levels`, `levelFamily`, `simultaneous_match`, `overlapTuple`, `exteriorReading`, `level_tests` | `9124e1f9bf37d7cf18db584610d4f263ef66f1f11791e142a7145dcfbb999f16` |
+| [MeasuredSupport](MeasuredSupport.lean) | `level_lifts`, `measured_support`, `measured`, `measured_repair`, `silentObserver`, `silentSpan`, `silentPeriods`, `silent_algebraic`, `measured_gap`, `measured_cut`, `hodge_iff_silent` | `33c9f33b424edc33e114a0310cc53cf260a39ef23801c6e47087553716a73a5c` |
+| [CoordinateProbe](CoordinateProbe.lean) | `LocalSection`, `section_levels`, `sectionTuple`, `fromSections`, `sectionTuple_levels`, `chart_sections`, `chart_tests` | `903baefb52ad0d5e23ef2c3e2309699633df1cac9ee428454663f9a32c940d12` |
+| [ProbeTransition](ProbeTransition.lean) | `probeSupport`, `joint_measure`, `joint_support`, `nonlinear_reading`, `hasProbes`, `probes_of_sum`, `probe_support`, `probeSpan`, `probe_gap`, `probe_repair`, `hodge_of_probes` | `5a61390e8f0ce652313bc5ee73f2be2de1ba3cad9eb58e788ae10347f1e00e5f` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
