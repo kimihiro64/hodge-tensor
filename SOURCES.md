@@ -2359,6 +2359,24 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## The cost of an interior level
+
+The homotopy in [MovingPatch](HodgeBridge/MovingPatch.lean) uses
+the singular homology comparison from
+[CircleClamp](HodgeBridge/CircleClamp.lean) and the inclusion maps
+of [CompactImage](HodgeBridge/CompactImage.lean).
+[SliceRank](HodgeBridge/SliceRank.lean) adapts the evaluation of
+regular linear combinations in [PhaseSection](HodgeBridge/PhaseSection.lean)
+and uses the pinned Mathlib declarations
+`Submodule.exists_le_ker_of_lt_top`, `LinearMap.exists_extend`
+and `LinearMap.pi_apply_eq_sum_univ`.
+[SliceSupport](HodgeBridge/SliceSupport.lean) combines the closed
+levels of [CoordinateProbe](HodgeBridge/CoordinateProbe.lean) with
+[StratumCut](HodgeBridge/StratumCut.lean) and the component argument
+of [RatioCollision](HodgeBridge/RatioCollision.lean).
+[SliceDescent](HodgeBridge/SliceDescent.lean) follows the caller in
+[PhaseQuotient](HodgeBridge/PhaseQuotient.lean).
+
 ## Regular quotients on the marked circles
 
 The six modules from BoundaryRatios to PhaseQuotient use the

@@ -729,6 +729,14 @@ lake -d HodgeBridge build
   an affine chart.
 - [PhaseQuotient](PhaseQuotient.lean) combines these tests with the
   original circle construction through the Hodge descent.
+- [MovingPatch](MovingPatch.lean) deduces vanishing on the moving
+  patch from vanishing on the other patch.
+- [SliceRank](SliceRank.lean) prices simultaneous evaluations on a
+  set and produces one regular equation from a dimension loss.
+- [SliceSupport](SliceSupport.lean) constructs the deeper support
+  from a cheaper decoder on just one interior level.
+- [SliceDescent](SliceDescent.lean) proves the exact cost of every
+  level on a surviving unit and applies it in the Hodge descent.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -772,11 +780,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [43f7364](https://github.com/kimihiro64/hodge-tensor/commit/43f736463f9aff26b8e8781295dcbc183112a296),
-an equation for the support can now be constructed from pairwise
-distinctions of boundary phases by regular quotients with accessible
-conjugates. It gives a strict rank drop on the open under the
-geometric and separation hypotheses below.
+Compared with [1871c61](https://github.com/kimihiro64/hodge-tensor/commit/1871c61ede44647ca65f2140c391d59b5065a557),
+the disk motion now proves vanishing on the second patch. A loss
+of one evaluation dimension on any interior level constructs an
+algebraic support and removes at least one rational rank from the
+image of the open under the hypotheses below.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1680,6 +1688,67 @@ representatives at every depth, including $k=0$. In particular the
 drop in $\dim I(A)$ under these hypotheses gives no unconditional
 decrease of the missing Hodge rank $g$.
 
+### The cost on one interior level
+
+[MovingPatch](MovingPatch.lean) removes one independent requirement
+from the disk construction. Suppose the period vanishes on $U$.
+Move $y\in V$ along the segment from $t(y)$ to the constant $r+1$.
+The endpoint lies in $U$ and the homotopy stays in $V$. Thus every
+homology class from $V$ has the same image in the union as a class
+from $U$. Vanishing on $V$ follows.
+
+Take the same cover, disk motion and unit as above. Fix a finite
+family of regular sections $s_1,\ldots,s_n$ on a Zariski open
+containing $V$. For any $a\in\mathbb C$ with $|a|<r$, put
+
+$$
+T=\{y\in V:w(y)=0\},\qquad S_a=\{y\in T:t(y)=a\},\qquad
+E(y)=(s_1(y),\ldots,s_n(y)).
+$$
+
+For $B\subseteq V$, measure the least number $m$ of complex
+coordinates needed to recover all $E(y)$ with $y\in B$ by a
+single complex-linear map $\mathbb C^m\to\mathbb C^n$. The input
+coordinates may depend arbitrarily on $y$.
+[SliceRank](SliceRank.lean) proves this cost is exactly
+
+$$
+R(B)=\dim_{\mathbb C}\mathrm{span}\{E(y):y\in B\}.
+$$
+
+**One missing coordinate suffices.** If a decoder on one $S_a$
+uses $m<R(T)$ coordinates, linear separation gives a regular
+combination $f$ of the sections that vanishes on $S_a$ and has
+a nonzero value somewhere on $T$. The comparison with $R(T)$
+accounts for all existing linear relations among the sections.
+
+[SliceSupport](SliceSupport.lean) intersects the stratum with a
+closed algebraic zero locus for $f$. The resulting $D$ contains
+the Zariski closure of $S_a$ and misses the generic point of $Z$.
+The continuous function $q=t-a$ has the required boundary error
+$|a|<r$. Its marked zeros need only lie inside $D$. This proves
+
+$$
+\mathrm{codim}(D)\ge k+1,\qquad
+v|_{X\setminus(A\cup D)}=0,\qquad
+\dim I(A\cup D)+1\le\dim I(A).
+$$
+
+At $k+1=p$ this gives a component in $D$ with nonzero period
+on the unit observer and a scalar repair with margin $\log 2$.
+The argument uses no approximation by ratios on the boundary.
+
+**What remains.** [SliceDescent](SliceDescent.lean) proves that
+on a surviving unit the exact cost must satisfy $R(S_a)=R(T)$
+for every interior $a$ and every finite section family.
+The caller **hodge_of_slices** also accepts the earlier quotient
+and convex constructions. To apply the new branch unconditionally
+we still need the cover, motion, vanishing on $U$ and one decoder
+costing at most $R(T)-1$ from the two filtered representatives.
+The complex evaluation cost and the rational rank of the image
+from the open are distinct. The construction proves an implication
+between their strict drops. It supplies no general height bound.
+
 ### Analytic lifts of all missing directions
 
 Let $L_p$ be the quotient of the holomorphic de Rham complex by its
@@ -2155,6 +2224,10 @@ arithmetic benchmarks use the same files as the parent revision.
 | [RatioCollision](RatioCollision.lean) | `ratio_drop`, `ratio_price`, `ratio_collision` | `06ea59fee80bffa43bf8dc77cf6353ff67dd2fc0b4f5c237e26dc9a2489b39e7` |
 | [BoundaryPair](BoundaryPair.lean) | `separate_section`, `compact_collision`, `conjugate_gap` | `670627c9dc96103fc2860fa5a707e9d6ea117c96928c5cd33ab930368f73de94` |
 | [PhaseQuotient](PhaseQuotient.lean) | `conjugate_ratio`, `simplePairs`, `simplePairs.distinguish`, `ratioSystem`, `ratio_unstable`, `hodge_of_ratios` | `fa23b1ac9dd484bebe709c364a694a2c23857fe483916684dbe346561dda76d4` |
+| [MovingPatch](MovingPatch.lean) | `moving_patch` | `a725f7f26e8c33151ee6f414fa2b5b774f6e02e2a2a3ec1af9249b0a4585b8ee` |
+| [SliceRank](SliceRank.lean) | `sectionRow`, `rowSpan`, `rowCode`, `row_price`, `row_attained`, `row_equation` | `e58808d73417ba2db2800e61b5d1bb832a2434a87a4e684406c0491d983781d4` |
+| [SliceSupport](SliceSupport.lean) | `markedLevel`, `level_equation`, `level_drop` | `7b7a6b2e2f3616955fff0ce9f06a0f3a1f0114abf45124f052731287b6a76e84` |
+| [SliceDescent](SliceDescent.lean) | `level_price`, `sliceSystem`, `slice_unstable`, `hodge_of_slices` | `65618fa278ae6c8ac0db5ee5f56dfb4eca6c5cd6e6539e404d06166b68bb2966` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
