@@ -498,6 +498,15 @@ lake -d HodgeBridge build
   The memory edge cancels in the excess. It remains in $V$ and in
   the rank budget. The required placement, matching upper bounds
   and a geometric source of small templates are still open.
+- [PeriodCorrection](PeriodCorrection.lean) bounds the correction
+  by $V$ on a placement satisfying the six-site distance conditions
+  in `thirdDistances`. This uses $0<\delta\le 3$, $m\le 2^{kt}$ and
+  the sufficient cutoff $t\ge 2^{13k+10}$ for a natural number $k$.
+  Under the same local approximation, some three-pass product
+  alone must then cost strictly more than $5V/4$. The rank
+  correction can no longer account for the excess. A matching
+  upper bound for the product, a common placement and the geometric
+  construction of small local templates remain open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

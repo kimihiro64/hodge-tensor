@@ -7,6 +7,7 @@ import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ArithmeticMar
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutCorrection
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExchangePrice
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.FiniteConstructions
+import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ForcedProduct
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ModularProduct
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.NetworkRate
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.StarGridEndpoints

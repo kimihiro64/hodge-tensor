@@ -168,6 +168,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyPrices` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyPrices.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyRestriction` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyRestriction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CopyWeight` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CopyWeight.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CorrectionCost` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CorrectionCost.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutCorrection` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutCorrection.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutInterpolation` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutInterpolation.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.CutMaximum` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/CutMaximum.lean` | project-verified | None |
@@ -186,6 +187,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ExteriorSplit` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ExteriorSplit.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.FiniteConstructions` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/FiniteConstructions.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.FinitePrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/FinitePrice.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ForcedProduct` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/ForcedProduct.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.GaussianChart` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/GaussianChart.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.GaussianCuts` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/GaussianCuts.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.GaussianSpectrum` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/GaussianSpectrum.lean` | project-verified | None |
@@ -282,6 +284,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WireCover` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WireCover.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WireDiagonal` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WireDiagonal.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WireFeasibility` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WireFeasibility.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.WireRouting` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/WireRouting.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.MeasureTheory.Integral.PrefixCount` | `Mathlib/MeasureTheory/Integral/PrefixCount.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.NumberTheory.NumberField.RankHeight` | `Mathlib/NumberTheory/NumberField/RankHeight.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.NumberTheory.NumberField.RankTransfer` | `Mathlib/NumberTheory/NumberField/RankTransfer.lean` | project-verified | None |

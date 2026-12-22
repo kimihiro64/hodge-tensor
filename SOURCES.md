@@ -1923,6 +1923,30 @@ to the period comparison. The four-bit excess in the proof of
 motivates the threshold. We have not established the required joint
 distances or the two upper bounds on that rectangle.
 
+## Pricing the correction
+
+The routing follows the two interior points in
+[Lemma 2.12 and Figure 2.3 of the Tate divisors manuscript, pp. 16-17](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=16).
+[WireRouting](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/WireRouting.lean)
+uses the pair labels of MarkedContraction to express a factored
+matrix as a restriction of five wires. The middle wire carries
+only the rank index. The identity allows coincident sites.
+[CorrectionCost](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/CorrectionCost.lean)
+charges the two slants at the full controller dimension. It handles
+zero rank separately and states every required distance explicitly.
+
+[ForcedProduct](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/ForcedProduct.lean)
+uses our finite budget $t^{10}e\le 294912t^4 AB$ for rank $e$,
+controller dimension $A$ and message dimension $B$. With $M=tq^2$,
+the controller uses at most $(2k+1)M$ bits if $m\le 2^{kt}$ and
+$q>8t$. Our sufficient cutoff $t\ge 2^{13k+10}$ makes the rank
+saving pay for the detour.
+[PeriodCorrection](HodgeBridge/PeriodCorrection.lean) applies the
+bound to the period comparison on the same plane. The calculation
+assumes the six-site placement and tests local approximations. We
+have yet to construct the placement, bound the three-pass product
+or derive the necessary approximations from geometry.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
