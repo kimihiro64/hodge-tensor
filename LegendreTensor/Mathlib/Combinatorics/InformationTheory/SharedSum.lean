@@ -247,6 +247,43 @@ private theorem accept_le (s : Nat) (xs : List (ZMod N)) (len : xs.length = s)
     simp [hit, z]
   next => exact Nat.zero_le _
 
+/-- The addends may depend on the test index. Only their length and
+total must be common. -/
+def stableRows {t : Nat} (A : Fin (8*t) -> ZMod (2^t)) : Prop :=
+  forall (s : Nat) (xs : Fin (8*t) -> List (ZMod (2^t))) (x : ZMod (2^t)),
+    (forall i, (xs i).length = s) -> (forall i, (xs i).sum = x) ->
+    (forall i, accept s (A i) ((xs i).map (symbol s (A i))).sum x = 1) /\
+    forall g, Not (x = g) ->
+      Finset.univ.sum (fun i => accept s (A i) ((xs i).map (symbol s (A i))).sum g) < 6*t
+
+/-- Rejection is controlled by the difference of the two totals,
+independently of every decomposition of the true total. -/
+theorem shared_rows (t : Nat) (ht : 0 < t) :
+    Exists fun A : Fin (8*t) -> ZMod (2^t) => stableRows A := by
+  refine Exists.elim (family t ht) fun A h => Exists.intro A ?_
+  intro s xs x len sums
+  constructor
+  next =>
+    intro i
+    have m := rounded s (A i) (xs i)
+    rw [len i, sums i] at m
+    simp [accept, m]
+  next =>
+    intro g ne
+    refine lt_of_le_of_lt ?_ (h (x-g) (sub_ne_zero.mpr ne))
+    apply Finset.sum_le_sum
+    intro i _
+    have e := accept_le s (xs i) (len i) (A i) g
+    rw [sums i] at e
+    exact e
+
+theorem votes_of_rows {t : Nat} {A : Fin (8*t) -> ZMod (2^t)} (h : stableRows A)
+    (s : Nat) (xs : List (ZMod (2^t))) (len : xs.length = s) :
+    votes A s xs xs.sum = 8*t /\
+    forall g, Not (xs.sum = g) -> votes A s xs g < 6*t := by
+  have ok := h s (fun _ => xs) xs.sum (fun _ => len) (fun _ => rfl)
+  exact And.intro (by simp [votes, ok.1]) ok.2
+
 /-- A list of eight tests per input bit suffices simultaneously for all
 lengths. Each input reports a single symbol from an alphabet linear in
 the length. Counting the index of the common test is essential. -/
@@ -255,20 +292,8 @@ theorem shared_sum (t : Nat) (ht : 0 < t) :
       forall (s : Nat) (xs : List (ZMod (2^t))), xs.length = s ->
         votes A s xs xs.sum = 8*t /\
         forall g, Not (xs.sum = g) -> votes A s xs g < 6*t := by
-  refine Exists.elim (family t ht) fun A h => Exists.intro A ?_
-  intro s xs len
-  constructor
-  next =>
-    have yes (a : ZMod (2^t)) :
-        accept s a (xs.map (symbol s a)).sum xs.sum = 1 := by
-      have m := rounded s a xs
-      rw [len] at m
-      simp [accept, m]
-    simp [votes, yes]
-  next =>
-    intro g ne
-    exact lt_of_le_of_lt (Finset.sum_le_sum (s := Finset.univ)
-      (fun i _ => accept_le s xs len (A i) g)) (h (xs.sum-g) (sub_ne_zero.mpr ne))
+  exact Exists.elim (shared_rows t ht) fun A h =>
+    Exists.intro A (fun s xs len => votes_of_rows h s xs len)
 
 private theorem kernel {M : Nat} [NeZero M] (x y : ZMod M) (c : Complex) :
     Finset.univ.sum (fun k : Fin M =>
@@ -317,26 +342,34 @@ def response {k : Nat} (A : Fin k -> ZMod N) (s : Nat)
     (i : Prod (Fin k) (Fin (8 * s + 1))) : ZMod N -> Complex :=
   fun x => ZMod.stdAddChar (symbol s (A i.1) x) ^ i.2.val
 
+/-- One Fourier expansion per row, with coefficients independent of the input. -/
+theorem row_response {k : Nat} (A : Fin k -> ZMod N) (s : Nat) :
+    Exists fun R : Prod (Fin k) (Fin (8*s+1)) -> ZMod N -> Complex =>
+    forall (i : Fin k) (xs : List (ZMod N)) (g : ZMod N),
+      Finset.univ.sum (fun j => (xs.map (response A s (i,j))).prod * R (i,j) g) =
+        (accept s (A i) (xs.map (symbol s (A i))).sum g : Complex) := by
+  let R := fun (i : Prod (Fin k) (Fin (8*s+1))) (g : ZMod N) =>
+    Finset.univ.sum (fun y : ZMod (8*s+1) =>
+      ZMod.stdAddChar (-y) ^ i.2.val *
+        ((accept s (A i.1) y g : Complex) / ((8 * s + 1 : Nat) : Complex)))
+  refine Exists.intro R ?_
+  intro i xs g
+  have expand (k : Fin (8*s+1)) : (xs.map (response A s (i,k))).prod =
+      ZMod.stdAddChar (xs.map (symbol s (A i))).sum ^ k.val :=
+    product s (A i) xs k.val
+  simp only [R, expand]
+  exact factor _ (fun y => (accept s (A i) y g : Complex))
+
 /-- Expose the exact local response used in the scalar expansion. -/
 theorem votes_response {k : Nat} (A : Fin k -> ZMod N) (s : Nat) :
     Exists fun R : Prod (Fin k) (Fin (8*s+1)) -> ZMod N -> Complex =>
     forall (xs : List (ZMod N)) (g : ZMod N),
       Finset.univ.sum (fun i => (xs.map (response A s i)).prod * R i g) =
         (votes A s xs g : Complex) := by
-  let R := fun (i : Prod (Fin k) (Fin (8*s+1))) (g : ZMod N) =>
-    Finset.univ.sum (fun y : ZMod (8*s+1) =>
-      ZMod.stdAddChar (-y) ^ i.2.val *
-        ((accept s (A i.1) y g : Complex) / ((8 * s + 1 : Nat) : Complex)))
-  refine Exists.intro R ?_
+  refine Exists.elim (row_response A s) fun R h => Exists.intro R ?_
   intro xs g
   rw [Fintype.sum_prod_type, votes, Nat.cast_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  have expand (k : Fin (8*s+1)) : (xs.map (response A s (i,k))).prod =
-      ZMod.stdAddChar (xs.map (symbol s (A i))).sum ^ k.val :=
-    product s (A i) xs k.val
-  simp only [R, expand]
-  exact factor _ (fun y => (accept s (A i) y g : Complex))
+  exact Finset.sum_congr rfl (fun i _ => h i xs g)
 
 /-- Separated scalar expansion of the actual vote count. One factor
 depends only on the guess, and one on each individual addend. -/

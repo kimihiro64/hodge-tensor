@@ -90,6 +90,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.Combinatorics.InformationTheory` | `Mathlib/Combinatorics/InformationTheory.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Combinatorics.InformationTheory.FiberCode` | `Mathlib/Combinatorics/InformationTheory/FiberCode.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Combinatorics.InformationTheory.FiniteEntropy` | `Mathlib/Combinatorics/InformationTheory/FiniteEntropy.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.Combinatorics.InformationTheory.PlaneReadout` | `Mathlib/Combinatorics/InformationTheory/PlaneReadout.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Combinatorics.InformationTheory.SharedSum` | `Mathlib/Combinatorics/InformationTheory/SharedSum.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Combinatorics.InformationTheory.SumChannels` | `Mathlib/Combinatorics/InformationTheory/SumChannels.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders` | `Mathlib/Combinatorics/InformationTheory/TwoReaders.lean` | project-verified | None |

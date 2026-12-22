@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LegendreTensor contributors
 -/
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory.FiberCode
+import LegendreTensor.Mathlib.Combinatorics.InformationTheory.PlaneReadout
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory.SharedSum
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory.SumChannels
 import LegendreTensor.Mathlib.Combinatorics.InformationTheory.TwoReaders

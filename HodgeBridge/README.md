@@ -433,6 +433,17 @@ lake -d HodgeBridge build
   With positive relative error at most $t^{-10}$, a shorter list must
   have total dimension at least $t^{10}$. This polynomial lower bound
   still allows subexponential lists of subexponential dimensions.
+- [PlanePeriods](PlanePeriods.lean) evaluates the exact test using
+  stored point values with reversed sign and totals on selected lines.
+  For a prime $8t < q \le 16t$, the array has $q^2$ labels and storage
+  uses $q^2+8tq$ cells. At each center all reads are disjoint. One
+  comparison per slope gives a product of $8t$ sums of width $8q+1$.
+  It implements exact addition of the whole array to a second register.
+  Per center and proposed label, the sum of the widths is at most
+  $1032t^2$, below $2^t$ for $t \ge 19$. Expanding the product gives
+  $(8q+1)^{8t}$ choices before simplification. The local count excludes
+  the $2^t$ guesses in each shift. Deriving an affordable geometric
+  implementation remains open.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take

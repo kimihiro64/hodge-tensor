@@ -1803,6 +1803,26 @@ uses frequency one to separate the actual Fourier response tuples at
 every positive length. The proof applies to the scalar realization of
 this comparison and gives no general upper bound on the geometric cost.
 
+## Exact comparison on disjoint lines
+
+[PlaneReadout](LegendreTensor/Mathlib/Combinatorics/InformationTheory/PlaneReadout.lean)
+and [PlanePeriods](HodgeBridge/PlanePeriods.lean) adapt the line storage
+and controlled addition in the [Tate divisors manuscript, Section 2.3, pp. 11-12](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf#page=11).
+Here the rounded dyadic tests have a stronger property. The same
+difference of totals bounds acceptance for every decomposition on
+each line. Assign a separate multiplier to each slope. This gives
+zero error on every wrong guess in the scalar model. The argument
+uses Bertrand's postulate (`Nat.exists_prime_lt_and_le_two_mul`) for
+the plane size. It does not estimate the cost of replacing the scalar
+responses by operators on common memory.
+
+For the separate geometric price question we consulted the
+[Euclidean spectrum statement](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/379.md)
+and its [EveryField](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/SpectralBooks/EveryField.lean)
+and [NonTreePlane](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/LinearAlgebra/SpectralBooks/NonTreePlane.lean)
+sources. This checkout uses them only as references. The proof here
+does not rely on a spectral plane or import that development.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
