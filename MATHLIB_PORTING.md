@@ -119,6 +119,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.DisjointLayers` | `Mathlib/LinearAlgebra/Matrix/DisjointLayers.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ExchangeAction` | `Mathlib/LinearAlgebra/Matrix/ExchangeAction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.ExchangeBlocks` | `Mathlib/LinearAlgebra/Matrix/ExchangeBlocks.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FixedSupport` | `Mathlib/LinearAlgebra/Matrix/FixedSupport.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FormalArc` | `Mathlib/LinearAlgebra/Matrix/FormalArc.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FourierExchange` | `Mathlib/LinearAlgebra/Matrix/FourierExchange.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.Matrix.FrobeniusRank` | `Mathlib/LinearAlgebra/Matrix/FrobeniusRank.lean` | project-verified | None |
@@ -251,6 +252,7 @@ style and the proposed upstream destination.
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.RestrictedSpectrum` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/RestrictedSpectrum.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Restriction` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Restriction.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SegmentPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SegmentPrice.lean` | project-verified | None |
+| `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SelectedPrice` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SelectedPrice.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.Semiring` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/Semiring.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SharedCut` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SharedCut.lean` | project-verified | None |
 | `LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SharedProduct` | `Mathlib/LinearAlgebra/TensorProduct/Geometry/SharedProduct.lean` | project-verified | None |

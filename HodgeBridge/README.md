@@ -552,6 +552,10 @@ lake -d HodgeBridge build
   $s+e=D^C$. At the same placement and rank thresholds as above,
   $s^{28}>2^M$ and hence $D^{56}>2^t$. The improvement in the
   charged weight is exactly $e$, which can be zero.
+- [PeriodSelection](PeriodSelection.lean) computes the exact minimum
+  compatible weight at zero error and minimizes the joint weight
+  over valid support choices at fixed memory and error. The minimizer
+  keeps all responses simultaneously in Zariski closure.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -592,3 +596,43 @@ lake -d HodgeBridge build
   Realizing a saving for every normalized observer remains open.
 
 These equivalences leave the rational Hodge conjecture open.
+
+## Distance to the Hodge implication
+
+Compared with [fc9dcb0](https://github.com/kimihiro64/hodge-tensor/commit/fc9dcb07bd08a3a797c8653d1fa742831fdf64bd),
+the full gap remains **unmeasured**. This change rules out zero
+error for the support threshold. It closes no geometric hypothesis.
+
+For the period family forced by a counterexample, fix a positive
+depth $t$, the chosen prime $8t<q\le16t$, $M=tq^2$, and $C=q^2+8tq$.
+One sufficient contradiction at $M\ge21840$ needs a spectral
+placement and one simultaneous representation satisfying
+
+$$
+t^{10}r\le m,\qquad
+39\log(m^C2^M)\le M\log(t^6/294912),\qquad
+s^{28}\le 2^M.
+$$
+
+Here $m>0$ is memory, $r$ is the common error codimension allowance,
+and $s$ is the sum of dimensions over compatible tuples.
+[SelectedPrice](../LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/SelectedPrice.lean)
+proves the following comparison on that same family.
+
+| Quantity | Parent | This revision |
+| --- | --- | --- |
+| Sufficient support threshold | $s^{28}\le2^M$ | Unchanged |
+| Optimal weight at $r=0$ | Unmeasured | $s=2^M$ |
+| Excess in the exponent of $s^{28}$ at $r=0$ | Unmeasured | $27M$ bits |
+| Construction from Hodge type meeting all three inequalities | Missing | Missing |
+| Spectral placement without additional hypotheses | Missing | Missing |
+
+One block of dimension one per residue attains this optimum with
+$m=1$. Its rank bill passes at every $t\ge1024$. At every positive
+$t$, a successful saving would require $r\ge1$ and $m\ge t^{10}$,
+even before the spectral comparison. The exact benchmark applies
+to the scalar responses for any class with this test. The filtration
+representatives in [FilteredReadings](FilteredReadings.lean)
+supply no proved upper bound below that benchmark at positive error.
+The geometric goal remains [the dyadic drop](PrimeProducts.lean)
+for every integral period basis.

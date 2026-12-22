@@ -12,8 +12,8 @@ import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ForcedProduct
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.ModularProduct
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.NetworkRate
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.RectanglePoint
+import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SelectedPrice
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.StarGridEndpoints
-import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SupportPrice
 import LegendreTensor.Mathlib.LinearAlgebra.TensorProduct.Geometry.SweepSelectors
 
 /-!

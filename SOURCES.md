@@ -2062,6 +2062,30 @@ before the selection is discarded, using the same coefficients as the
 period test. Constructing an approximation below this threshold from
 geometric data and supplying the spectral input remain open.
 
+## Optimization over supports and the exact benchmark
+
+[FixedSupport](LegendreTensor/Mathlib/LinearAlgebra/Matrix/FixedSupport.lean)
+partitions the allowed sums by their finite sets of distinct types.
+The product of hypothetical separating polynomials rules out failure
+of closure on every part. Repetitions remain in the action. At zero
+error the simultaneous eigenvalue test in
+[JointTemplates](LegendreTensor/Mathlib/LinearAlgebra/Matrix/JointTemplates.lean)
+assigns distinct positive-dimensional allowed types to distinct words.
+
+[SelectedPrice](LegendreTensor/Mathlib/LinearAlgebra/TensorProduct/Geometry/SelectedPrice.lean)
+uses the stored point values to inject all messages into the compatible
+tuples at zero error. One unit type per residue gives equality. It also
+minimizes the joint weight among support choices preserving the entire
+local response at each residue, keeping the original templates and
+rank allowance. Existence of this minimum does not give a decision
+procedure for closure.
+
+[PeriodSelection](HodgeBridge/PeriodSelection.lean) uses the previously
+proved dimension test on the image of the response map to verify
+injectivity for the specific coefficients in the exchange. The
+[gap comparison](HodgeBridge/README.md#distance-to-the-hodge-implication)
+records the missing geometric upper bound separately from this optimum.
+
 ## Transport of the homology test
 
 [SupportTransfer](HodgeBridge/SupportTransfer.lean) builds on
