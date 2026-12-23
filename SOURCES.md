@@ -2359,6 +2359,29 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## A finite nerve for regular coordinate readings
+
+- [DyadicChartNet](HodgeBridge/DyadicChartNet.lean) uses the pinned
+  [integer floor bounds](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Order/Floor/Ring.lean),
+  [Archimedean powers](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Order/Archimedean/Basic.lean),
+  [complex norm estimate](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Norm.lean)
+  and [finite product norm](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Normed/Group/Constructions.lean).
+  The compact image and uniform radius come from the local
+  [ChartWindows](HodgeBridge/ChartWindows.lean) construction.
+- [NerveWeights](HodgeBridge/NerveWeights.lean) and
+  [NerveReturn](HodgeBridge/NerveReturn.lean) use
+  [continuity of finite sums](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Algebra/Monoid.lean).
+  The normalized distance weights, the estimate on each face and
+  the application to the two signed readings are proved here.
+- [NerveRecovery](HodgeBridge/NerveRecovery.lean) composes the maps
+  with [CompactDetector](HodgeBridge/CompactDetector.lean).
+  [NerveTransition](HodgeBridge/NerveTransition.lean) and
+  [NerveDetection](HodgeBridge/NerveDetection.lean) use
+  [RegularTransition](HodgeBridge/RegularTransition.lean)
+  and [ChartDetection](HodgeBridge/ChartDetection.lean).
+  The result concerns singular homology of a finite complex.
+  Algebraic support is still open.
+
 ## Regular coordinates on a finite target
 
 - [ChartWindows](HodgeBridge/ChartWindows.lean) uses the pinned

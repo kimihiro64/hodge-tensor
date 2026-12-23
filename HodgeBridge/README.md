@@ -858,6 +858,12 @@ lake -d HodgeBridge build
 - [CompactDetector](CompactDetector.lean) recovers every degree and every linear reading through one map.
 - [RegularTransition](RegularTransition.lean) recovers both terms on the same nonzero coordinate image.
 - [ChartDetection](ChartDetection.lean) chooses the chart before the old quiet open and constructs the detector.
+- [DyadicChartNet](DyadicChartNet.lean) rounds all chart coordinates at a common binary scale and minimizes the cover size.
+- [NerveWeights](NerveWeights.lean) encodes the carrier continuously in the resulting finite nerve.
+- [NerveReturn](NerveReturn.lean) maps every face back inside the original chart window.
+- [NerveRecovery](NerveRecovery.lean) recovers the inclusion in every degree for every subordinate encoder.
+- [NerveTransition](NerveTransition.lean) preserves both signed readings on a nonzero class in the nerve.
+- [NerveDetection](NerveDetection.lean) constructs the finite detector from Hodge failure.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -901,21 +907,22 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [c59350f](https://github.com/kimihiro64/hodge-tensor/commit/c59350f8fe11d92f2b0526acc9868858cf72c693),
-there is now an explicit geometric detector for the nonzero compactly
-carried boundary. Its regular coordinates take values in a finite
-union of balls in $\mathbb C^d$, where $d=\dim X$. A single continuous
-map back recovers both signed readings even under a positive uniform
-perturbation of the coordinates.
+Compared with [47dc950](https://github.com/kimihiro64/hodge-tensor/commit/47dc950fd28f6df76edd3f6baf91e101753c7622),
+the common transition class now survives a map into an explicit
+finite simplicial complex. Its vertices have integer labels with one
+shared binary scale. Both signed readings are exact for every
+continuous choice of subordinate weights.
 
-The exhibited map uses $d$ coordinates, which is $d-p$ more than
-the link construction. A map into the punctured $p$-dimensional
-space with the required extension properties is still missing.
-At depth $k+1$ the guaranteed drop in the **ambient** homology image
-remains **0 of 1**. The raw shortfall is one rank before and after.
-The full gap is unmeasured for $0<p<\dim X$ and zero for positive
-$p\ge\dim X$. The upper bound by the rank of the silent periods
-and the separate $27M$ bits of plane excess are unchanged.
+The number of labels is minimized at each fixed mesh and cover radius.
+There is no uniform bound on that minimum or on the required scale.
+The weights remain real. The construction still uses $d=\dim X$
+complex chart coordinates, an excess of $d-p$ over the link target.
+A punctured $p$-coordinate detector with algebraic extension data is
+still missing. At depth $k+1$ the guaranteed drop in the **ambient**
+homology image remains **0 of 1**, a raw shortfall of one rank both
+before and after. The full rank gap is unmeasured for $0<p<d$ with
+the upper bound by the rank of the silent periods. It remains zero
+for positive $p\ge d$. The separate plane excess stays $27M$ bits.
 
 ### One complex value and the rational rank still needed
 
@@ -1958,6 +1965,50 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### Integer labels and a single return map
+
+Use the compact carrier $H$, its regular coordinates $q$, the overlap
+$J$ and the tolerance $r>0$ of the construction below. Take **any**
+integer $m\ge 0$ with $2^{-m}<r/4$. A label is a list of $d$ pairs
+of integers. Its point has coordinates
+
+$$
+c_j=2^{-m}(a_j+i b_j).
+$$
+
+[DyadicChartNet](DyadicChartNet.lean) rounds the two real components
+separately. Their two errors add to less than $r/2$. Compactness gives
+a finite set $F$ of labels whose open balls of radius $r/2$ cover
+the chart image of $\overline H$. We take a cover of minimum
+cardinality among all such grid covers at this mesh.
+
+The finite nerve consists of the faces of the probability simplex
+on $F$ whose active balls meet at a point of that image. In
+[NerveWeights](NerveWeights.lean), normalize the weights
+
+$$
+w_c(y)=\max(0,r/2-\lVert q(y)-c\rVert),\qquad c\in F.
+$$
+
+Their sum is positive on $H$. On the whole nerve the weighted
+barycenter is within $r/2$ of **every** common point of the active
+balls. Thus [NerveReturn](NerveReturn.lean) maps the entire complex
+into the chart window. Composing with the previous return gives
+one map $b$ from the nerve to $J$.
+
+[NerveRecovery](NerveRecovery.lean) proves that $b_* a_*$ is the
+inclusion map in every degree for **every** continuous choice $a$
+of normalized nonnegative weights supported on balls containing
+$q(y)$. [NerveTransition](NerveTransition.lean) recovers both
+signed values from the same degree $2p-1$ image. They sum to one,
+so the image is nonzero. [NerveDetection](NerveDetection.lean)
+constructs this data under the negation of the Hodge statement.
+The carrier and its cover may depend on the chosen decomposition.
+
+This measures a finite label count for a continuous map.
+It gives no bound on the integer heights, the cost of the real
+weights, or the complexity of an algebraic cycle.
 
 ### A regular coordinate detector with positive tolerance
 
@@ -3519,6 +3570,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [CompactDetector](CompactDetector.lean) | `chartRecovery`, `recover_in_chart`, `detect_in_chart` | `590b8b7f3c7c772a22a0bfc939191106d458e7b1f0ab187df7c3f874f1520497` |
 | [RegularTransition](RegularTransition.lean) | `detectedTerms`, `detect_terms` | `a62ac45b2a1c038d0ad4c02beaf6fba8b66c04631645334600f5500cc36bc25f` |
 | [ChartDetection](ChartDetection.lean) | `detectingChart`, `chart_detection`, `detectingStratum`, `detector_at_failure`, `hodge_chart_detection` | `510180f74c7d59c6972ffa9f0a3e0325bb5e0d45f701e424ead640b6f7642dc0` |
+| [DyadicChartNet](DyadicChartNet.lean) | `gridLabel`, `gridCenter`, `coversChart`, `leastChartNet`, `round_chart`, `chart_net_at`, `dyadic_chart_net` | `6de7cfd6fa021b5a78475a224881ba4a56eab790b09526e695fcd3f44a247827` |
+| [NerveWeights](NerveWeights.lean) | `activeNear`, `chartNerve`, `chart_weights` | `ade6b931886ded1a30fd51c142c44cfc705e7366aa2d21e37ea96b288d566a3a` |
+| [NerveReturn](NerveReturn.lean) | `nervePoint`, `nerve_error`, `nerveSpace`, `realize_nerve` | `1f6fa86061879b47ab618f8211f6572a48cd959329a9ce8016bc9cc3911c5c08` |
+| [NerveRecovery](NerveRecovery.lean) | `nerveEncoder`, `nerveDecoder`, `recover_nerve` | `3d2be94e3fa4e4c14adeda6828b0a2b92bc15d96fe534545141ce17957be0616` |
+| [NerveTransition](NerveTransition.lean) | `nerveTerms`, `encode_terms` | `8c2fb1a89ac9adf4d4de4d189b1504a877e3565c8cd604339ee2bd3240657215` |
+| [NerveDetection](NerveDetection.lean) | `nerveChart`, `nerve_detection`, `nerveStratum`, `nerve_at_failure`, `hodge_nerve_detection` | `b353fb5ef6c5db8ff1125b8ac82d68f59dcb4fb474ee9a35982c54b2ade62532` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
