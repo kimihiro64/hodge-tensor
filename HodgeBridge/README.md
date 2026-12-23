@@ -846,6 +846,12 @@ lake -d HodgeBridge build
 - [JointRepresentative](JointRepresentative.lean) realizes a finite space of readings on one lift of the observer.
 - [CutRepresentative](CutRepresentative.lean) bounds the dimension of changes at fixed ambient image.
 - [GeometricReading](GeometricReading.lean) uses one lift for both terms of the Hodge transition.
+- [BoundaryRestriction](BoundaryRestriction.lean) proves vanishing of the integrated boundary on both opens.
+- [MatchedEvaluation](MatchedEvaluation.lean) recovers both values from matched overlap cycles after deletion.
+- [CompactBoundary](CompactBoundary.lean) places a matched cycle inside a relatively compact open.
+- [CompactLink](CompactLink.lean) proves maximal pointwise separation from a detecting map.
+- [LevelBoundary](LevelBoundary.lean) selects algebraic levels and retains the signed readings on one cycle.
+- [LevelObstruction](LevelObstruction.lean) applies the compact test to the Hodge failure statement.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -889,11 +895,13 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [60e09af](https://github.com/kimihiro64/hodge-tensor/commit/60e09af02add170773f0b4c98b4e37eda1fccdd8),
-one rational singular homology class on the cut open now realizes
-the two transition readings simultaneously. The changes of these
-readings at fixed ambient class span at most one direction.
-The two values still sum to one.
+Compared with [a8d75e7](https://github.com/kimihiro64/hodge-tensor/commit/a8d75e7015064a9bf8539ad3e431409c17ea335e),
+the proposed approximation on a compact carrier has a sharp failure
+test. Under Hodge failure a finite family of tuples admits shifts
+and a common algebraic deletion for which the same nonzero overlap
+cycle retains both readings and kills every map extending across the
+punctured chart. A detecting map incurs pointwise relative error
+strictly greater than one somewhere against each such map.
 
 At depth $k+1$ the guaranteed drop in the **ambient** homology image
 remains **0 of 1**. The raw shortfall is one rank before and after.
@@ -1942,6 +1950,52 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### A compact overlap cycle after finitely many algebraic levels
+
+Work under the failure hypothesis of
+[LevelObstruction](LevelObstruction.lean) at depth $k<p$.
+Write $B,C$ for the old open and chart after the initial cut.
+[BoundaryRestriction](BoundaryRestriction.lean) proves vanishing
+of the derived boundary on each side. [MatchedEvaluation](MatchedEvaluation.lean)
+uses both vanishings to express the value of this degree $2p$ boundary
+as a rational functional on the matched degree $2p-1$ cycle.
+The functional is fixed before the algebraic levels are selected.
+Its values away from the matched cycles need not be unique.
+
+Give any finite family of continuous tuples $q_i:C\to\mathbb C^p$
+with closed algebraic scalar levels and an infinite set of allowed
+shifts for each coordinate. [LevelBoundary](LevelBoundary.lean)
+chooses one shift $a_i$ per tuple and one closed algebraic $Z$ of
+codimension at least $p$ covering all the selected levels.
+It suffices to add the part of $Z$ on the current stratum to the
+previous proper cut. The old open covers the rest of the levels.
+The resulting cut still attains the intersection of the images.
+
+For each lower lift and filtered remainder, rational return and
+calibration as in **levelChart**, there is one open $H$ with compact
+closure in the overlap of $B$ and $R=C\setminus Z$. Here the set
+difference uses the analytic points of $Z$. The cycle $w$ on $H$
+pushes to a nonzero matched boundary carrying both readings, whose
+sum is one. It maps to zero in $R$. In particular all the shifted
+tuples $q_i-a_i$ send it to zero in punctured affine space.
+
+[CompactLink](CompactLink.lean) applies even to maps chosen after
+$w$. Let $g$ on $H$ detect $w$ in the homology of
+$\mathbb C^p\setminus\{0\}$, and let $h$ be the restriction of
+any map from $R$ to this punctured space. At some $y\in H$,
+
+$$
+\|h(y)-g(y)\|=\|h(y)\|+\|g(y)\|>\|g(y)\|.
+$$
+
+The point can depend on both maps. No fixed margin above one or
+existence of a detecting map is asserted. The bound rules out
+uniform relative error at most one on this carrier, including for
+the selected shifts. The carrier may change with the shifts.
+Whether one can choose different shifts
+after fixing the carrier and still obtain a support that works
+for all required lifts remains open.
 
 ### A common singular representative for finite readings
 
@@ -3394,6 +3448,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [JointRepresentative](JointRepresentative.lean) | `cutInclusion`, `cutPush`, `cutInside`, `patchTests`, `requested`, `fixed_test`, `testAdjustment`, `solve_adjustment`, `joint_representative` | `eba171208fc6c5c61a66db04aa0367ea9503cb2e4c58f597e75339e88f91ffc8` |
 | [CutRepresentative](CutRepresentative.lean) | `adjustmentRank`, `adjustment_saving`, `testSpace`, `finite_readings` | `af9a55e038474bb97cc33cc9bd7889d6f0ed9e3a72efffc4592ffda3d3301506` |
 | [GeometricReading](GeometricReading.lean) | `termBoundary`, `twoTerms`, `realizedPair`, `realize_two`, `geometricChart`, `realize_chart`, `geometricStratum`, `geometric_at_failure`, `hodge_geometric_reading_obstruction` | `e1433b20fc5416f7a757c7bed93353eaac3b05b64c0e18d8e0c07516b8f29dd6` |
+| [BoundaryRestriction](BoundaryRestriction.lean) | `derived_boundary_zero`, `boundaryPeriod`, `boundaryPeriod_sides` | `7765005b4fd25b39d243204a40a811ab8600544a7ff7d480cfa862314727c525` |
+| [MatchedEvaluation](MatchedEvaluation.lean) | `boundary_reader`, `oddPeriod`, `oddPeriod_match`, `match_chart` | `0919399b4553568700fe1ba5f1827412cf974900cf485a1642da539346c72719` |
+| [CompactBoundary](CompactBoundary.lean) | `inner_carrier`, `compact_match` | `875023917d2f132f9d58e03b9369a8530b565cc54a89a0e2d40ef884964672f0` |
+| [CompactLink](CompactLink.lean) | `patchLink`, `extremeError`, `pullLink`, `compact_link_cost` | `3ec20c546d200f2cba2666350acd7f47c29713d9b4d007394d3deafb75fd6743` |
+| [LevelBoundary](LevelBoundary.lean) | `readTerm`, `compactTerms`, `readTerm_cut`, `compact_terms`, `offLevel`, `sharedLevels`, `select_shared_levels` | `b40a4001f6bf1c0088779ef25083c7aa460eda2f45b58d91b6fce9e2dd39706f` |
+| [LevelObstruction](LevelObstruction.lean) | `puncture_chart`, `levelChart`, `levels_on_chart`, `levelStratum`, `levels_at_failure`, `hodge_level_obstruction` | `882d2d1cebe9b134c775496616a306ddb50acd970533cec9415011feb4ac68fc` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

@@ -2359,6 +2359,31 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Compact overlap readings after choosing algebraic levels
+
+- [BoundaryRestriction](HodgeBridge/BoundaryRestriction.lean)
+  uses the two inclusions from [PrimitiveSupport](HodgeBridge/PrimitiveSupport.lean)
+  and the [zero composite of consecutive triangle arrows](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Pretriangulated.lean)
+  in Mathlib (Apache 2.0). [MatchedEvaluation](HodgeBridge/MatchedEvaluation.lean)
+  applies [ArrowEvaluation](HodgeBridge/ArrowEvaluation.lean),
+  [SupportRestriction](HodgeBridge/SupportRestriction.lean) and
+  [RelativeCut](HodgeBridge/RelativeCut.lean). The chart enlargement
+  proof adapts [PatchLift](HodgeBridge/PatchLift.lean) to the other open.
+- [CompactBoundary](HodgeBridge/CompactBoundary.lean) uses the finite
+  carrier theorem of [FiniteCarrier](HodgeBridge/FiniteCarrier.lean) and
+  [OverlapBoundary](HodgeBridge/OverlapBoundary.lean).
+  [CompactLink](HodgeBridge/CompactLink.lean) adapts the straight
+  homotopy from [LinkBoundary](HodgeBridge/LinkBoundary.lean) to
+  locate an actual zero of the segment when the homology maps differ.
+- [LevelBoundary](HodgeBridge/LevelBoundary.lean) uses
+  [MovingLevels](HodgeBridge/MovingLevels.lean) and the level
+  restriction in [LinkSupport](HodgeBridge/LinkSupport.lean).
+  [LevelObstruction](HodgeBridge/LevelObstruction.lean) applies this to
+  the same pair from [GeometricReading](HodgeBridge/GeometricReading.lean).
+  Earlier tests in [LevelTests](HodgeBridge/LevelTests.lean) and
+  [SectionLinks](HodgeBridge/SectionLinks.lean) motivated testing one
+  boundary after the levels were chosen.
+
 ## Singular periods of the two transition terms
 
 - [PatchSingular](HodgeBridge/PatchSingular.lean) and
