@@ -852,6 +852,12 @@ lake -d HodgeBridge build
 - [CompactLink](CompactLink.lean) proves maximal pointwise separation from a detecting map.
 - [LevelBoundary](LevelBoundary.lean) selects algebraic levels and retains the signed readings on one cycle.
 - [LevelObstruction](LevelObstruction.lean) applies the compact test to the Hodge failure statement.
+- [ChartWindows](ChartWindows.lean) covers the compact coordinate image by finitely many balls with room to perturb.
+- [RegularEmbedding](RegularEmbedding.lean) constructs a regular tuple and a continuous return on the union of balls.
+- [PerturbedChart](PerturbedChart.lean) preserves the homology map throughout the positive error radius.
+- [CompactDetector](CompactDetector.lean) recovers every degree and every linear reading through one map.
+- [RegularTransition](RegularTransition.lean) recovers both terms on the same nonzero coordinate image.
+- [ChartDetection](ChartDetection.lean) chooses the chart before the old quiet open and constructs the detector.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -895,14 +901,16 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [a8d75e7](https://github.com/kimihiro64/hodge-tensor/commit/a8d75e7015064a9bf8539ad3e431409c17ea335e),
-the proposed approximation on a compact carrier has a sharp failure
-test. Under Hodge failure a finite family of tuples admits shifts
-and a common algebraic deletion for which the same nonzero overlap
-cycle retains both readings and kills every map extending across the
-punctured chart. A detecting map incurs pointwise relative error
-strictly greater than one somewhere against each such map.
+Compared with [c59350f](https://github.com/kimihiro64/hodge-tensor/commit/c59350f8fe11d92f2b0526acc9868858cf72c693),
+there is now an explicit geometric detector for the nonzero compactly
+carried boundary. Its regular coordinates take values in a finite
+union of balls in $\mathbb C^d$, where $d=\dim X$. A single continuous
+map back recovers both signed readings even under a positive uniform
+perturbation of the coordinates.
 
+The exhibited map uses $d$ coordinates, which is $d-p$ more than
+the link construction. A map into the punctured $p$-dimensional
+space with the required extension properties is still missing.
 At depth $k+1$ the guaranteed drop in the **ambient** homology image
 remains **0 of 1**. The raw shortfall is one rank before and after.
 The full gap is unmeasured for $0<p<\dim X$ and zero for positive
@@ -1950,6 +1958,57 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### A regular coordinate detector with positive tolerance
+
+[ChartDetection](ChartDetection.lean) first restricts a primitive
+neighborhood to the source of the algebraic coordinate chart at the
+chosen point. The earlier open is then selected for this smaller
+neighborhood. After the algebraic levels are chosen, the lower lift
+and filtered remainder have a common matched boundary.
+
+Write $J$ for the overlap and $H$ for the open carrying the boundary,
+with $\overline H$ compact inside $J$. Write $i:H\to J$ for inclusion.
+Use all $d$ coordinates of the chart $e$.
+[RegularEmbedding](RegularEmbedding.lean) constructs a tuple $q$ of
+regular sections on a Zariski neighborhood that restricts to $e$ on
+$H$. [ChartWindows](ChartWindows.lean) chooses a positive radius $r$
+and a finite set of centers $S$ with
+
+$$
+W=\bigcup_{c\in S} B(c,2r)\subseteq e(J),\qquad
+\overline B(e(y),r)\subseteq W\quad(y\in\overline H).
+$$
+
+The norm is the maximum of the complex coordinate norms.
+The inverse chart gives a single continuous $b:W\to J$ with
+$b\circ q=i$. For **every** continuous $a:H\to\mathbb C^d$ with
+$\|a(y)-q(y)\|\le r$ throughout $H$, the segment from $q$ to $a$
+stays inside $W$. [PerturbedChart](PerturbedChart.lean) and
+[CompactDetector](CompactDetector.lean) give the exact identity
+in all degrees
+
+$$
+b_* a_* = i_*.
+$$
+
+In degree $2p-1$ the actual class $w$ satisfies $i_*w\ne 0$.
+Consequently $a_*w\ne 0$. [RegularTransition](RegularTransition.lean)
+pulls both readings back along $b_*$. Their values on this one
+image are the prescribed two terms and their sum is one.
+
+| Cost on this carrier | At c59350f | Coordinate construction |
+| --- | --- | --- |
+| Detector on an actual open carrying the cycle | No map supplied | $d$ regular coordinates |
+| Target | No target supplied for a detecting map | Finite union of balls in $\mathbb C^d$ |
+| Tolerance for exact recovery | Unavailable | $r>0$ on this carrier |
+| Error in the two recovered readings | Unavailable | Both zero |
+
+The centers and radius may depend on the carrier. There is no uniform
+bound here on the number or heights of centers, or on $1/r$.
+The coordinate excess describes this construction only. Reducing the
+number of coordinates would still require controlling the target and
+obtaining algebraic support for the original observer.
 
 ### A compact overlap cycle after finitely many algebraic levels
 
@@ -3454,6 +3513,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [CompactLink](CompactLink.lean) | `patchLink`, `extremeError`, `pullLink`, `compact_link_cost` | `3ec20c546d200f2cba2666350acd7f47c29713d9b4d007394d3deafb75fd6743` |
 | [LevelBoundary](LevelBoundary.lean) | `readTerm`, `compactTerms`, `readTerm_cut`, `compact_terms`, `offLevel`, `sharedLevels`, `select_shared_levels` | `b40a4001f6bf1c0088779ef25083c7aa460eda2f45b58d91b6fce9e2dd39706f` |
 | [LevelObstruction](LevelObstruction.lean) | `puncture_chart`, `levelChart`, `levels_on_chart`, `levelStratum`, `levels_at_failure`, `hodge_level_obstruction` | `882d2d1cebe9b134c775496616a306ddb50acd970533cec9415011feb4ac68fc` |
+| [ChartWindows](ChartWindows.lean) | `chartSpace`, `fullChart`, `chartWindow`, `buffered`, `chart_window` | `86155b56fc6cff7092ccdc1f899bf33c79b0c7c143d9de924a51386d9e7a8e3c` |
+| [RegularEmbedding](RegularEmbedding.lean) | `carrier_sections`, `windowSpace`, `patchSpace`, `window_inverse`, `chartMap`, `exact_coordinates` | `506159e3f1f175621cbf39f5b42bad67bde4c05223ef7095e00fdac6ba45ca36` |
+| [PerturbedChart](PerturbedChart.lean) | `stable_chart` | `c8dc3ca1a4839b67acaac1eb11d37d2131c9c02e4b100058bf65313356a3c2b1` |
+| [CompactDetector](CompactDetector.lean) | `chartRecovery`, `recover_in_chart`, `detect_in_chart` | `590b8b7f3c7c772a22a0bfc939191106d458e7b1f0ab187df7c3f874f1520497` |
+| [RegularTransition](RegularTransition.lean) | `detectedTerms`, `detect_terms` | `a62ac45b2a1c038d0ad4c02beaf6fba8b66c04631645334600f5500cc36bc25f` |
+| [ChartDetection](ChartDetection.lean) | `detectingChart`, `chart_detection`, `detectingStratum`, `detector_at_failure`, `hodge_chart_detection` | `510180f74c7d59c6972ffa9f0a3e0325bb5e0d45f701e424ead640b6f7642dc0` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

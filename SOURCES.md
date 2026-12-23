@@ -2359,6 +2359,29 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Regular coordinates on a finite target
+
+- [ChartWindows](HodgeBridge/ChartWindows.lean) uses the pinned
+  [analytic manifold charts from étale coordinates](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/ComplexPoint/Manifold.lean)
+  and [Mathlib's compact neighborhood theorem](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/MetricSpace/Thickening.lean).
+  [RegularEmbedding](HodgeBridge/RegularEmbedding.lean) uses
+  [CoordinateProbe](HodgeBridge/CoordinateProbe.lean) with every
+  coordinate of the same chart. We also inspected the construction of
+  [chart balls in the holomorphic Poincaré lemma](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/HolomorphicPoincare.lean).
+  The cited Lean sources are under Apache 2.0.
+- [PerturbedChart](HodgeBridge/PerturbedChart.lean) uses the homotopy
+  method of [CompactLink](HodgeBridge/CompactLink.lean) inside the
+  finite union of balls. [CompactDetector](HodgeBridge/CompactDetector.lean)
+  composes with the inverse chart and uses functoriality of singular homology.
+- [RegularTransition](HodgeBridge/RegularTransition.lean) uses the actual
+  matched class of [LevelBoundary](HodgeBridge/LevelBoundary.lean).
+  [ChartDetection](HodgeBridge/ChartDetection.lean) restricts the
+  primitive using [PrimitiveSupport](HodgeBridge/PrimitiveSupport.lean)
+  before applying [GeometricReading](HodgeBridge/GeometricReading.lean)
+  and [LevelObstruction](HodgeBridge/LevelObstruction.lean).
+  The full tuple has a different target from the projections studied
+  in [BarrierTest](HodgeBridge/BarrierTest.lean).
+
 ## Compact overlap readings after choosing algebraic levels
 
 - [BoundaryRestriction](HodgeBridge/BoundaryRestriction.lean)
