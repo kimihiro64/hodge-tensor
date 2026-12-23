@@ -2359,6 +2359,35 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Vanishing of the chart primitive and the remaining obstruction
+
+- [PrimitiveGerm](HodgeBridge/PrimitiveGerm.lean) uses
+  [the free abelian sheaf generator](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Mathlib/CategoryTheory/Sites/SheafCohomology/Pair.lean)
+  and [local surjectivity of a sheaf epimorphism](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Sheaves/LocallySurjective.lean).
+  The proof adapts the degree-zero cycle calculation from
+  [Ext for projectives](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughProjectives.lean) to a local lift of a section.
+  Mathlib contributors, including Joël Riou, Apache 2.0.
+  It uses [right fractions](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Fractions.lean), [maps from single complexes](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/Single.lean),
+  [homology of a single complex](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/SingleHomology.lean) and [complex shifts](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/HomotopyCategory/Shift.lean).
+  I also checked [the derived localization](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Basic.lean), [refinements](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/Refinements.lean),
+  [full faithfulness](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/FullyFaithful.lean), [Ext](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean),
+  [section cohomology on stalks](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/CohomologyStalkVanishing.lean) and
+  [stalk vanishing lemmas](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Sheaf/CohomologyStalkVanishing.lean).
+- [LowerTransition](HodgeBridge/LowerTransition.lean) and
+  [FilteredBoundary](HodgeBridge/FilteredBoundary.lean) compare the
+  signed arrows using [inverse rotation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Rotate.lean),
+  [the shift of a triangle](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/TriangleShift.lean) and
+  [completion and exactness of distinguished triangles](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Pretriangulated.lean).
+  [PrimitiveBoundary](HodgeBridge/PrimitiveBoundary.lean) evaluates
+  the comparison on the original class using
+  [AnalyticSequence](HodgeBridge/AnalyticSequence.lean) and
+  [OpenPrimitive](HodgeBridge/OpenPrimitive.lean).
+- [SideObstruction](HodgeBridge/SideObstruction.lean) and
+  [GermCarrier](HodgeBridge/GermCarrier.lean) use
+  [FilteredCarrier](HodgeBridge/FilteredCarrier.lean).
+  Vanishing on a small chart leaves the original open to control.
+  The universal matching and splitting estimates remain open.
+
 ## Filtered corrections on full annuli
 
 - [FilteredTransition](HodgeBridge/FilteredTransition.lean) extends the

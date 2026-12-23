@@ -814,6 +814,14 @@ lake -d HodgeBridge build
   obstruction after arbitrary complex corrections.
 - [FilteredAnnulus](FilteredAnnulus.lean) and [FilteredCarrier](FilteredCarrier.lean)
   test the same observer for all sufficiently small inner radii.
+- [PrimitiveGerm](PrimitiveGerm.lean) and [LowerTransition](LowerTransition.lean)
+  remove the chart primitive by shrinking once and compute the signed
+  reading on every smaller overlap.
+- [FilteredBoundary](FilteredBoundary.lean), [PrimitiveBoundary](PrimitiveBoundary.lean)
+  and [SideObstruction](SideObstruction.lean) test a complex match
+  against one connecting class on the union.
+- [GermCarrier](GermCarrier.lean) applies this test on the actual
+  annuli of the Hodge obstruction.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -857,13 +865,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [a2a428e](https://github.com/kimihiro64/hodge-tensor/commit/a2a428e6e259499e424ffb7a8fa7e8dafb4d2188),
-corrections may now be complex. For every sufficiently small inner
-radius, a match for the charged transition leaves a filtered lift
-that stays nonsplit under every rational retraction. The threshold
-is independent of the chosen representatives and corrections.
-The construction still needs a match with a splitting on the
-relevant fiber. The unrestricted saving remains zero of one rank.
+Compared with [e7650c2](https://github.com/kimihiro64/hodge-tensor/commit/e7650c2b005f6d0ad9513b21ed31b74b4cfb655d),
+one chart primitive can always be set to zero. The complex matching
+problem now has an exact test on the original filtered witness.
+It asks for a single lower class on the union to correct both
+restrictions. The uniform outside rank saving remains zero of one.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
 
@@ -1908,6 +1914,64 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### A zero chart primitive and the joint condition on the two opens
+
+Fix $p>0$, a rational Hodge class $v$ with a filtered lift $s$,
+a reduced representative $e$ with boundary $v$ and a quiet open $U$.
+Choose a primitive $a$ for $e$ on $U$ before choosing any center.
+
+[PrimitiveGerm](PrimitiveGerm.lean) proves that every point has a
+neighborhood $V$ on which $e$ itself is zero. In particular $b=0$
+is an available chart primitive. The complex of lower forms modulo
+constants has zero term in degree $2p-1$. The proof represents the
+restriction by a roof in the derived category, lifts the open
+generator to a cycle on a smaller neighborhood and uses that zero
+term to kill the actual morphism. This works for each $e$ separately.
+The proof does not assume that the free sheaf on the open is projective.
+
+For $J\subseteq V$ let $W=U\cup J$. On $U\cap J$, write $u$ for the
+restricted rational transition. Let $P$ take holomorphic de Rham
+classes to forms below degree $p$ and $c$ be the rational comparison.
+[LowerTransition](LowerTransition.lean) computes $P(c(u))$ from one
+signed reading of $a$ restricted from $U$. This reading includes
+the sign and change of shift from the comparison triangle.
+
+Write $\delta$ for the connecting map from degree $2p-1$ in lower
+forms to degree $2p$ in the filtered complex, and $\Delta$ for the
+difference of restrictions from the two opens. With the shift
+conventions of [FilteredBoundary](FilteredBoundary.lean) and
+[PrimitiveBoundary](PrimitiveBoundary.lean), the exact test is
+
+$$
+\begin{aligned}
+&\exists b_U,b_J\quad P(c(u))=P(\Delta(b_U,b_J))\\
+&\quad\Longleftrightarrow\quad
+\exists z\in\mathbb H^{2p-1}(W,L_p)\quad
+(s-\delta z)|_U=0,\quad (s-\delta z)|_J=0.
+\end{aligned}
+$$
+
+Here $s$ on the right is restricted to $W$ and $L_p$ is the lower
+complex. The left side permits complex de Rham classes on the two
+opens. [SideObstruction](SideObstruction.lean) proves both directions.
+The same $z$ has to work on both sides. For fixed opens the test
+is independent of the choice of filtered lift of the class. It also
+ignores the choice of reduced representative and primitive whenever
+the chart primitive is zero and the transition is compatible.
+
+In the special situation where the induced filtered class of $e$
+vanishes on $U$, one correction on $U$ works for every zero chart
+primitive and every smaller $J$. It can be chosen before the chart
+and the radii. Vanishing on $U$ in Betti cohomology alone has not
+been shown to imply that filtered vanishing.
+
+[GermCarrier](GermCarrier.lean) carries this calculation to the
+annuli below. Under the joint condition and the rational splitting
+test on the resulting filtered lifts at arbitrarily small inner radii,
+the support proof gives a strict outside rank drop. The chart
+primitive has been eliminated unconditionally. The joint condition
+and the splitting test remain open in general.
 
 ### Complex corrections on whole annuli
 
@@ -3013,6 +3077,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [FilteredCorrection](FilteredCorrection.lean) | `OddRational`, `OddReturn`, `SideForms`, `OnMeeting`, `fromSides`, `complexMatch`, `filteredImage`, `correctedImage`, `lift_complex_match`, `recover_filtered`, `recover_sides`, `persistentFiltered`, `persistent_of_match`, `filtered_of_remainder` | `7b98524e8e1c8bb04a287efe24340df25be3a99bd4f8278c21bee47042962178` |
 | [FilteredAnnulus](FilteredAnnulus.lean) | `fullAnnulus`, `jointLift.full_annuli`, `restrictOdd`, `filteredTest`, `filtered_on_patch`, `filtered_threshold` | `b65083ba63440f7560f810e3777266479e7527f03a7d154fdbe873e465ad7f08` |
 | [FilteredCarrier](FilteredCarrier.lean) | `recurringBands.joint`, `annularCover`, `support_from_filtered`, `filteredStratum`, `filtered_stratum`, `hodge_filtered_obstruction` | `5e1ff32a3447c7e814546f1f678c627439e6f5c0d5a6c89a08e6d0e1c097695c` |
+| [PrimitiveGerm](PrimitiveGerm.lean) | `locally_zero_arrow`, `zero_primitive_near` | `6167f8a714d244c4922fa5a9308786d9c218d01ca1b449e98a8afa3a3f4cbfbc` |
+| [LowerTransition](LowerTransition.lean) | `OddLower`, `lowerChange`, `lowerChange_iso`, `signed_change`, `lowerReading`, `zero_side_value`, `shrunk_value` | `b8f4c8555a02dfba238bcb8f62704f70b053023aa75d8a1946f4353099991aea` |
+| [FilteredBoundary](FilteredBoundary.lean) | `lowerTriangle`, `lower_distinguished`, `shifted_inclusion`, `shifted_projection`, `EvenF`, `EvenD`, `lowerConnecting`, `upInclusion`, `upComparison`, `FromReduced`, `relatesBoundary`, `boundary_comparison` | `d20fb2a16e13fb75b2b00dd5c168579534c40365335ace18abc4e0a66e6f4117` |
+| [PrimitiveBoundary](PrimitiveBoundary.lean) | `fromPrimitive`, `onFiltered`, `onDeRham`, `onFiltered_map`, `fromPrimitive_map`, `reading_boundary`, `fromPrimitive_natural` | `557a865f9dc4b8b544d3cfd62a41c4cf455094260eaedc0cfca9fe83018b8ba5` |
+| [SideObstruction](SideObstruction.lean) | `JoinedF`, `JoinedLower`, `clearsSides`, `clearsSides.change`, `SideLower`, `oneCorrection`, `fixed_correction`, `match_iff_clears` | `5e4caa705ed11b864355a011edbcd4323d2c1453061169023959f0f4f4d35db3` |
+| [GermCarrier](GermCarrier.lean) | `germControl`, `control_germ`, `localReturn`, `germCover`, `support_from_side_boundary`, `germStratum`, `germs_at_failure`, `hodge_side_boundary_obstruction` | `0779b1b7d94bd7b99feb80867773f2cba44a0bc5f09d9699817ac4ca983877f3` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
