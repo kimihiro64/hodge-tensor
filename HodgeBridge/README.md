@@ -828,6 +828,12 @@ lake -d HodgeBridge build
 - [TransitionLoci](TransitionLoci.lean) computes the exceptional set by two analytic tests.
 - [LocusSupport](LocusSupport.lean) builds the least deletion for the chosen open and proves a rank drop.
 - [LocusRank](LocusRank.lean) prices the deletion and a single locus on the Hodge obstruction.
+- [QuietFamily](QuietFamily.lean) permits a different proper cut for each finite collection of opens.
+- [CutImage](CutImage.lean) attains the common ambient image after all admissible cuts.
+- [FixedCharge](FixedCharge.lean) chooses one period-one observer before the neighborhoods.
+- [TwoSidedCharge](TwoSidedCharge.lean) allows cuts on both opens and turns exclusion into deeper support.
+- [CutTransition](CutTransition.lean) restricts the same transition and filtered lift through later cuts.
+- [CutObstruction](CutObstruction.lean) tracks one observer through the analytic and arithmetic tests.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -871,15 +877,18 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [eb1a37b](https://github.com/kimihiro64/hodge-tensor/commit/eb1a37b991217f1cfd0ba9422d2b19a59e08146a),
-there is now an explicit least algebraic deletion for the chosen
-quiet open, built from two analytic tests. It saves at least one
-outside rank on the period-one input at a cost of up to the entire
-stratum. Deleting that entire stratum already gave a strict drop.
-The guaranteed saving at the required depth $k+1$ stays **0 of 1**.
-The shortfall there is **one rank before and after**. The
-**full gap remains unmeasured** for $0<p<\dim X$ and is zero for
-positive $p\ge\dim X$. The separate plane excess stays $27M$ bits.
+Compared with [8e2f334](https://github.com/kimihiro64/hodge-tensor/commit/8e2f334d40ee88aafc25bcb072762d88a16977a8),
+the same proper cut may now be applied to **both** opens of the
+transition while keeping one period-one observer. The old open may
+depend on the chart. The first deletion may be enlarged again
+after the filtered lift is chosen.
+
+The guaranteed outside rank saving at depth $k+1$ stays **0 of 1**.
+The raw shortfall stays one rank. The **full gap remains unmeasured**
+for $0<p<\dim X$ and zero for positive $p\ge\dim X$. The bound by
+the rank of the silent periods and the $27M$ bits of plane excess
+are unchanged. The least deletion for a fixed quiet open can still
+consume the entire codimension $k$ stratum.
 
 ### One complex value and the rational rank still needed
 
@@ -1922,6 +1931,83 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### Allow the same cut on both opens
+
+Keep the original closed omission $A$ and codimension $k$ stratum
+$Z$. A cut is a closed $D\subseteq Z$ missing the generic point of
+$Z$. For an analytic open $W$ put
+
+$$
+W_D=W\setminus(A\cup D),\qquad
+I_D(W)=\mathrm{im}\big(H_{2p}(W_D,\mathbb Q)\to H_{2p}(X,\mathbb Q)\big).
+$$
+
+Previously the common observer was available in $U\cup V_D$ for
+one fixed quiet $U$. A correction defined only on $U_D$ could fail
+to evaluate on such representatives. The new proof constructs an
+observer for $U_D\cup V_D$. There is a tradeoff in the order of choice.
+
+**One observer.** Suppose the period is quiet off $A\cup Z$ and no
+cut makes it quiet off $A\cup D$. [QuietFamily](QuietFamily.lean)
+takes a maximal directed family of opens for which each member
+can be made quiet by some cut. Compactness gives a center $x$ such
+that every neighborhood $V$ admits a member $W$ for which $W\cup V$
+remains charged after every cut. An infinite union of members
+could require infinitely many cuts. The proof uses directedness
+only for finite collections.
+
+[CutImage](CutImage.lean) proves that for every open $T$ one
+admissible cut realizes the intersection
+
+$$
+K(T)=\bigcap_D I_D(T).
+$$
+
+Indeed, minimize the ambient image dimension and combine the
+minimizing cut with any other cut. [FixedCharge](FixedCharge.lean)
+forms the directed union of $K(W\cup V)$ over the family members
+$W$, then minimizes the dimension of this subspace over $V$.
+The order lets one choose $b$ of period one **before** choosing $V$.
+After that choice of $V$ we may cut the old member to make it quiet
+and enlarge it to a maximal quiet open.
+
+[TwoSidedCharge](TwoSidedCharge.lean) gives the resulting quantifiers
+
+$$
+\exists x,b\quad \langle v,b\rangle=1,\qquad
+\forall V\ni x\quad\exists U\ \mathrm{maximal\ quiet}\quad
+\forall D\quad b\in I_D(U\cup V).
+$$
+
+Here $V$ ranges over analytic neighborhoods and $D$ over the cuts
+above. The old open $U$ may depend on $V$. The homology
+representative may also depend on $D$. We do not identify the center
+or observer with those obtained for a previously fixed $U$.
+
+**One transition.** Choose a reduced representative and a chart
+$V$ with zero chart primitive. [CutTransition](CutTransition.lean)
+restricts the same rational transition $q$ on $U\cap V$ to
+$U_D\cap V_D$. [CutObstruction](CutObstruction.lean) proves that
+on a failed Hodge input this restriction never splits into the two
+sides. The very same $b$ has the integral period and tensor price
+tests of [ConiveauPeriods](ConiveauPeriods.lean).
+
+For each cut $D$ the joint lower test of the following sections
+now uses $U_D$ and $V_D$. If that test passes, every corrected filtered
+lift on $U_D\cap V_D$ remains nonsplit under restriction to every
+larger admissible cut $E\supseteq D$. This holds even after any
+rational retraction chosen after $E$.
+
+The missing construction can therefore use **two** cuts. Obtain a
+joint correction after one cut, then split the return of its filtered
+lift after a possibly larger cut. It suffices to do so for a suitable
+chart at each putative center and observer, against every possible
+maximal quiet open there carrying the observer after all cuts. The obstruction also allows the first
+test to fail for every cut. Neither case has been excluded.
+Excluding all such observers gives a proper closed support by
+**support_of_no_mobile**, with depth at least $k+1$, a strict
+outside rank drop and terminal component detection when $k+1=p$.
 
 ### The least deletion from two analytic loci
 
@@ -3163,6 +3249,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [TransitionLoci](TransitionLoci.lean) | `lowerFailure`, `residueLocus`, `lower_test`, `transition_loci` | `5da09b8c52ba3b1a8d14489a3802c698f92ee70a4a51a974d659ae70b6dee95c` |
 | [LocusSupport](LocusSupport.lean) | `locusClosure`, `locusClosure_le`, `transitionSupport`, `transitionSupport_le`, `proper_depth`, `transition_drop` | `a4a8635377b802d30fbbce6abf9c5ef982f1ad247acadbd6a70a6d603fe2f968` |
 | [LocusRank](LocusRank.lean) | `locusFull`, `full_union`, `locusRows`, `fullPrice`, `price_of_full`, `locusStratum`, `price_at_failure`, `hodge_locus_obstruction` | `8691dc87a96fed219c75a1c4421585c74ca3cef67fb5252ee108649042c7c60b` |
+| [QuietFamily](QuietFamily.lean) | `PatchOpen`, `stratumCut`, `afterCut`, `quietFamily`, `resistant_point` | `f68b64f116b464dd8f4eac5601dea21ef643fbde75510c6051c8f6a1bcbf89b1` |
+| [CutImage](CutImage.lean) | `cutOpen`, `cutImage`, `allCuts`, `cut_join`, `cutImage_mono`, `allCuts_le`, `allCuts_mono`, `allCuts_attained`, `unit_after_all_cuts` | `d4558bb80ef3c879aa33773ac87db5b9145aff30b7f7fa3d44998cec1cdd4d5a` |
+| [FixedCharge](FixedCharge.lean) | `familyImage`, `familyImage_mono`, `common_charge`, `mobileUnit`, `mobile_of_failure` | `33798d4a3f38591212d71d5b98cd4306e418440fa3b05fac6ba274305e0d79ed` |
+| [TwoSidedCharge](TwoSidedCharge.lean) | `cut_carries`, `mobileUnit.mem_outsideImage`, `mobileUnit.maximal`, `support_of_no_mobile` | `d94d10147e7b53cbad1c86bea6ca865e8157cdee2d65d113888c99cae5b58e08` |
+| [CutTransition](CutTransition.lean) | `first_boundary_natural`, `restrictFirst`, `first_primitive`, `compare_first`, `cutOdd`, `cut_test`, `cut_nonsplit`, `cutOdd_natural`, `pullCutLift`, `persist_after_cut` | `0f7f7250f7d38fe1e39dbb431cd31c18a21cbf96cc1865551d3ebaf49042cb5a` |
+| [CutObstruction](CutObstruction.lean) | `clearsCut`, `lastingLift`, `chargedChart`, `charge_chart`, `cutStratum`, `cut_at_failure`, `hodge_cut_obstruction` | `07cf8676f653e63fdd92de30d87c9ffa5d7a7415ebaedb62d689522d2452ac76` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

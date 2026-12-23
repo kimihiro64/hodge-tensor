@@ -2359,6 +2359,32 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Cutting both opens and fixing the observer
+
+This step uses existing Lean proofs in this repository and the same
+pinned sheaf and homology APIs as the preceding analytic work.
+No new external papers were used.
+
+- [QuietFamily](HodgeBridge/QuietFamily.lean) and
+  [TwoSidedCharge](HodgeBridge/TwoSidedCharge.lean) adapt
+  [QuietCarrier](HodgeBridge/QuietCarrier.lean),
+  [CarrierCut](HodgeBridge/CarrierCut.lean) and
+  [LocusSupport](HodgeBridge/LocusSupport.lean). The maximal family
+  uses a different cut for each member.
+- [CutImage](HodgeBridge/CutImage.lean) and
+  [FixedCharge](HodgeBridge/FixedCharge.lean) build on
+  [JointLocalization](HodgeBridge/JointLocalization.lean) and
+  [CarrierObserver](HodgeBridge/CarrierObserver.lean). The finite
+  dimension used in both minimizations is that of the ambient image.
+- [CutTransition](HodgeBridge/CutTransition.lean) adapts the first
+  open of the Mayer-Vietoris comparison in
+  [PrimitiveBand](HodgeBridge/PrimitiveBand.lean). The return
+  calculation follows [FilteredCorrection](HodgeBridge/FilteredCorrection.lean).
+  [CutObstruction](HodgeBridge/CutObstruction.lean) uses
+  [ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean) for the
+  arithmetic measurements on the new observer and
+  [LocusRank](HodgeBridge/LocusRank.lean) for the Hodge input.
+
 ## The algebraic deletion from two analytic loci
 
 - [RelativeLower](HodgeBridge/RelativeLower.lean) uses the
