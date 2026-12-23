@@ -2359,6 +2359,27 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## The algebraic deletion from two analytic loci
+
+- [RelativeLower](HodgeBridge/RelativeLower.lean) uses the
+  [exact sequence of free sheaves for a pair](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Mathlib/CategoryTheory/Sites/SheafCohomology/Pair.lean)
+  from the pinned Hodge formalization. The derived category steps use
+  [the triangle of a short exact sequence](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/SingleTriangle.lean)
+  and [exactness of the Hom sequences](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Pretriangulated.lean).
+  The signed convention in [RelativeCorrection](HodgeBridge/RelativeCorrection.lean)
+  follows the maps in [Mayer-Vietoris](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Sheaves/MayerVietoris.lean).
+  The cited Lean sources are under Apache 2.0.
+- [FilteredLocus](HodgeBridge/FilteredLocus.lean) and
+  [TransitionLoci](HodgeBridge/TransitionLoci.lean) use the local
+  calculations of [FilteredCorrection](HodgeBridge/FilteredCorrection.lean)
+  and [GermCarrier](HodgeBridge/GermCarrier.lean).
+  [LocusSupport](HodgeBridge/LocusSupport.lean) and
+  [LocusRank](HodgeBridge/LocusRank.lean) adapt the arguments of
+  [CarrierCut](HodgeBridge/CarrierCut.lean) and
+  [CarrierPrice](HodgeBridge/CarrierPrice.lean) to the new deletion.
+  The strict rank test and the cost calculation concern the same
+  quiet open. The required extra codimension remains open.
+
 ## Vanishing of the chart primitive and the remaining obstruction
 
 - [PrimitiveGerm](HodgeBridge/PrimitiveGerm.lean) uses

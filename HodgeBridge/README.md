@@ -822,6 +822,12 @@ lake -d HodgeBridge build
   against one connecting class on the union.
 - [GermCarrier](GermCarrier.lean) applies this test on the actual
   annuli of the Hodge obstruction.
+- [RelativeLower](RelativeLower.lean) realizes a lower lift that vanishes on an overlap.
+- [RelativeCorrection](RelativeCorrection.lean) constructs a common de Rham correction after shrinking.
+- [FilteredLocus](FilteredLocus.lean) keeps one filtered lift under further restrictions.
+- [TransitionLoci](TransitionLoci.lean) computes the exceptional set by two analytic tests.
+- [LocusSupport](LocusSupport.lean) builds the least deletion for the chosen open and proves a rank drop.
+- [LocusRank](LocusRank.lean) prices the deletion and a single locus on the Hodge obstruction.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -865,13 +871,15 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [e7650c2](https://github.com/kimihiro64/hodge-tensor/commit/e7650c2b005f6d0ad9513b21ed31b74b4cfb655d),
-one chart primitive can always be set to zero. The complex matching
-problem now has an exact test on the original filtered witness.
-It asks for a single lower class on the union to correct both
-restrictions. The uniform outside rank saving remains zero of one.
-The **full gap remains unmeasured** in intermediate codimension.
-The gap is still zero for positive $p\ge\dim X$.
+Compared with [eb1a37b](https://github.com/kimihiro64/hodge-tensor/commit/eb1a37b991217f1cfd0ba9422d2b19a59e08146a),
+there is now an explicit least algebraic deletion for the chosen
+quiet open, built from two analytic tests. It saves at least one
+outside rank on the period-one input at a cost of up to the entire
+stratum. Deleting that entire stratum already gave a strict drop.
+The guaranteed saving at the required depth $k+1$ stays **0 of 1**.
+The shortfall there is **one rank before and after**. The
+**full gap remains unmeasured** for $0<p<\dim X$ and is zero for
+positive $p\ge\dim X$. The separate plane excess stays $27M$ bits.
 
 ### One complex value and the rational rank still needed
 
@@ -1914,6 +1922,72 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### The least deletion from two analytic loci
+
+Fix the same $A,Z,U,v$ and a filtered representative $s$. For a
+point of $W$ consider two tests on neighborhoods of that point.
+
+* Put the point in $L$ if the joint correction on the union in the
+  next section fails on every neighborhood.
+* Put it in $F$ if there is a single odd filtered class on the
+  intersection with $U$ whose image fails to split into contributions
+  from the two opens on **every** smaller neighborhood. The same
+  failure must hold after every additive return to the rational
+  complex that retracts the comparison.
+
+[RelativeLower](RelativeLower.lean) and
+[RelativeCorrection](RelativeCorrection.lean) let us work on $U$.
+If the joint correction exists, a lower class on $U$ with the required
+boundary vanishes on the overlap after shrinking. Adding it to the
+signed reading cancels the boundary. The resulting de Rham correction
+on $U$ then works on all smaller patches with zero chart primitive.
+
+[FilteredLocus](FilteredLocus.lean) restricts a single corrected lift.
+At an exceptional point, any rational splitting on a sufficiently
+small patch would enlarge $U$. Conversely the two tests cannot hold
+at points of $U$, since lower classes vanish locally and the filtered
+restriction there already comes from the smaller open.
+[TransitionLoci](TransitionLoci.lean) proves the exact union
+$E=L\cup F$. The proof allows overlap.
+
+[LocusSupport](LocusSupport.lean) constructs the closed algebraic set
+
+$$
+D=\overline{L}^{\mathrm{Zar}}\cup\overline{F}^{\mathrm{Zar}}\subseteq Z.
+$$
+
+Here closure is taken after mapping complex points to scheme points.
+For any closed $C$, the test $D\subseteq C$ is equivalent to
+$X\setminus(A\cup C)\subseteq U$ on complex points. This minimality
+is relative to the fixed open $U$. For a period-one observer from
+the complement of $A$ the construction gives
+
+$$
+v|_{X\setminus(A\cup D)}=0,\qquad
+\dim I(A\cup D)<\dim I(A).
+$$
+
+It gives depth $k+1$ if $D$ misses the generic point of $Z$.
+At $k+1=p$ that extra depth yields a component detecting the observer.
+
+**Cost of the construction.** [LocusRank](LocusRank.lean) applies
+this to the stratum obtained from failure of the pinned conjecture.
+For every thin carrier there, $D=Z$. At a center of the recurring
+bands one fixed choice $S=L$ or $S=F$ already has closure $Z$.
+For all regular section families on the charts above and every
+neighborhood $N$ of this same center, the least number of complex
+linear coordinates for $S\cap V\cap N$ is $R(Z\cap V)$. The choice
+of locus precedes the chart, sections and neighborhood. The proof
+uses a common refinement and the union of two proper cuts. It does
+not bound the degree of $D$ or construct a cycle of codimension $p$
+when the deletion fills the stratum.
+
+To force a proper cut by interpolation one would need to rule out
+that full price for **each** possible locus. At a full-price center
+a saving would be a code of length $m$ with $m+1\le R(Z\cap V)$
+for some family and neighborhood. No such upper estimate from
+the Hodge conditions has been proved.
 
 ### A zero chart primitive and the joint condition on the two opens
 
@@ -3083,6 +3157,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [PrimitiveBoundary](PrimitiveBoundary.lean) | `fromPrimitive`, `onFiltered`, `onDeRham`, `onFiltered_map`, `fromPrimitive_map`, `reading_boundary`, `fromPrimitive_natural` | `557a865f9dc4b8b544d3cfd62a41c4cf455094260eaedc0cfca9fe83018b8ba5` |
 | [SideObstruction](SideObstruction.lean) | `JoinedF`, `JoinedLower`, `clearsSides`, `clearsSides.change`, `SideLower`, `oneCorrection`, `fixed_correction`, `match_iff_clears` | `5e4caa705ed11b864355a011edbcd4323d2c1453061169023959f0f4f4d35db3` |
 | [GermCarrier](GermCarrier.lean) | `germControl`, `control_germ`, `localReturn`, `germCover`, `support_from_side_boundary`, `germStratum`, `germs_at_failure`, `hodge_side_boundary_obstruction` | `0779b1b7d94bd7b99feb80867773f2cba44a0bc5f09d9699817ac4ca983877f3` |
+| [RelativeLower](RelativeLower.lean) | `lowerOn`, `evenOn`, `lowerPair`, `lowerPair_distinguished`, `relativeLower`, `relativeNear`, `relative_lower_iff`, `lower_zero_near`, `openIn_trans`, `relative_inside` | `5374ef795dac2e6aa6e2c7ab70abec914373cf0a53ebcee5e5241b0d59f8186b` |
+| [RelativeCorrection](RelativeCorrection.lean) | `relative_of_clear`, `relative_of_filtered_clear`, `OldCorrection`, `oneCorrection_value`, `correction_of_relative` | `a2b4bc08b342737e4c582f2584fa8472bf20d85054429fb17e6794a59ccf9f48` |
+| [FilteredLocus](FilteredLocus.lean) | `pullFiltered`, `filteredGerm`, `filteredGerm.outside`, `pull_corrected`, `filteredGerm_of_match` | `7fbf509d113da9900d271b4b8452e240c05066f181369759e939e24a3134c674` |
+| [TransitionLoci](TransitionLoci.lean) | `lowerFailure`, `residueLocus`, `lower_test`, `transition_loci` | `5da09b8c52ba3b1a8d14489a3802c698f92ee70a4a51a974d659ae70b6dee95c` |
+| [LocusSupport](LocusSupport.lean) | `locusClosure`, `locusClosure_le`, `transitionSupport`, `transitionSupport_le`, `proper_depth`, `transition_drop` | `a4a8635377b802d30fbbce6abf9c5ef982f1ad247acadbd6a70a6d603fe2f968` |
+| [LocusRank](LocusRank.lean) | `locusFull`, `full_union`, `locusRows`, `fullPrice`, `price_of_full`, `locusStratum`, `price_at_failure`, `hodge_locus_obstruction` | `8691dc87a96fed219c75a1c4421585c74ca3cef67fb5252ee108649042c7c60b` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
