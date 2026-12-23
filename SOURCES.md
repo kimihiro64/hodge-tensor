@@ -2359,6 +2359,37 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Analytic comparison on two opens
+
+- [OpenPeriodExt](HodgeBridge/OpenPeriodExt.lean) uses
+  [PeriodRecovery](HodgeBridge/PeriodRecovery.lean) and the support
+  argument of [ClosedSupports](HodgeBridge/ClosedSupports.lean).
+  I checked the upstream [free sheaf and pair sequence](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Mathlib/CategoryTheory/Sites/SheafCohomology/Pair.lean),
+  [cohomology sheaf definitions](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/Sheaf/Cohomology.lean), Mathlib's
+  [sheaf cohomology](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Sites/SheafCohomology/Basic.lean), [Ext definitions](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean) and
+  [contravariant exact sequence](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.lean).
+- [DerivedOpen](HodgeBridge/DerivedOpen.lean) follows the pinned
+  [filtration and comparison definitions](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean) and
+  [filtration lemmas](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/Filtration.lean). The change of universe and the
+  degree-zero maps use [localized shifted morphisms](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Localization/SmallShiftedHom.lean),
+  [shifted composition](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Shift/ShiftedHom.lean) and the
+  [derived category conventions](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/SmallShiftedHom.lean).
+- [OpenPrimitive](HodgeBridge/OpenPrimitive.lean) applies
+  [AnalyticSequence](HodgeBridge/AnalyticSequence.lean) and
+  [ReducedPeriods](HodgeBridge/ReducedPeriods.lean). I checked
+  [triangle exactness and completion](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Pretriangulated.lean), [rotation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Rotate.lean),
+  [shifts](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/TriangleShift.lean) and [the even-degree sign](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Ring/NegOnePow.lean).
+- [PrimitiveSupport](HodgeBridge/PrimitiveSupport.lean) and
+  [PrimitiveBand](HodgeBridge/PrimitiveBand.lean) use
+  [the open-cover square](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Sheaves/MayerVietoris.lean), [its short exact sequence](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Sites/MayerVietorisSquare.lean)
+  and [naturality of the triangle of a short exact sequence](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/SingleTriangle.lean).
+  I checked the [Mayer–Vietoris signs](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Sites/SheafCohomology/MayerVietoris.lean) against the
+  [triangle morphism definition](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Triangulated/Basic.lean).
+  [AnalyticCarrier](HodgeBridge/AnalyticCarrier.lean) applies these
+  calculations to [AnnularSupport](HodgeBridge/AnnularSupport.lean)
+  and [CarrierCut](HodgeBridge/CarrierCut.lean). General existence of
+  the analytic match and control of the rational remainder remain open.
+
 ## Annular representatives of one observer
 
 - [AnnularLift](HodgeBridge/AnnularLift.lean) uses the finite

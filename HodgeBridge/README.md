@@ -803,6 +803,12 @@ lake -d HodgeBridge build
   read arbitrary selections on the same union.
 - [BandCost](BandCost.lean) and [AnnularSupport](AnnularSupport.lean)
   bound the reconstruction cost and give a support test on that union.
+- [OpenPeriodExt](OpenPeriodExt.lean) and [DerivedOpen](DerivedOpen.lean)
+  compare singular periods with restriction of the analytic input.
+- [OpenPrimitive](OpenPrimitive.lean) and [PrimitiveSupport](PrimitiveSupport.lean)
+  construct lower-form lifts and compare them on the overlap.
+- [PrimitiveBand](PrimitiveBand.lean) and [AnalyticCarrier](AnalyticCarrier.lean)
+  test the rational remainder on each band and give a support criterion.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -846,12 +852,12 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [4b394b7](https://github.com/kimihiro64/hodge-tensor/commit/4b394b7ce47d95f272cd343e022f9c773a2dd190),
-the relative boundary lower bound now holds in one fixed union
-for every size. One reference and $n$ further bands there give $n$
-independent boundaries. Previously $d+n$ patches in a union
-depending on $n$ gave the same lower bound at outside rank $d$.
-The sufficient upper bound can now depend on the entire union.
+Compared with [4b8d14b](https://github.com/kimihiro64/hodge-tensor/commit/4b8d14bb877b55a637d21b9ce3ec5691d729f529),
+we now have lower-form lifts on both opens for the same reduced
+analytic representative. Their rational transition is fixed before
+the tests on the annuli. A correction matching the two lifts can
+still leave a nonsplit rational class on the overlap.
+The relative boundary lower bound and its ATG price are unchanged.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1898,6 +1904,69 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### Analytic lifts on the actual opens
+
+Let $L_p$ be the complex of holomorphic forms in degrees below $p$,
+and let $R_p$ be its quotient by rational constants. For $p>0$
+fix one reduced analytic class $e$ of degree $2p-1$ with rational
+boundary $v$ of degree $2p$. The proof works in the analytic derived
+category of $X$. Restriction to an open uses the free abelian sheaf
+on that open as source.
+
+[OpenPeriodExt](OpenPeriodExt.lean), [DerivedOpen](DerivedOpen.lean)
+and [OpenPrimitive](OpenPrimitive.lean) compare the singular period,
+sheaf restriction and the connecting map of the actual complexes.
+They give, for every analytic open $U$,
+
+$$
+v|_U=0\quad\Longleftrightarrow\quad
+e|_U\text{ lifts to }\mathbb H^{2p-1}(U,L_p).
+$$
+
+Call such a lift a primitive. Fix a quiet open $U$ and a contractible
+chart $V$. Primitives $a,b$ on the two opens exist for this same $e$.
+[PrimitiveSupport](PrimitiveSupport.lean) produces one rational
+transition $q$ of degree $2p-1$ on the intersection, for any such
+choices of $a,b$. It compares to $a|_{U\cap V}-b|_{U\cap V}$ in
+lower forms. Its Mayer–Vietoris boundary gives the boundary of $e$
+on the union, with the shift isomorphism and signs fixed by the
+two triangles in `comparesPrimitives`.
+
+**What must survive shrinking.** For $J\subseteq V$ let $\Delta_J$
+be the signed restriction from the two opens $U,J$ to their
+intersection. Let $\lambda$ be the rational comparison to lower
+forms with the same shift convention. If a correction $r$ on the
+two sides matches the lower-form difference, the remaining class
+
+$$
+u=q|_{U\cap J}-\Delta_J r
+$$
+
+satisfies $\lambda(u)=0$. [PrimitiveBand](PrimitiveBand.lean)
+proves that if $J\cup U$ carries a period-one observer then
+$u$ cannot itself come from the two sides. The proof pulls back
+the connecting map of the cover before testing that observer.
+It allows a different correction on each $J$.
+
+**Cost and support.** [AnalyticCarrier](AnalyticCarrier.lean)
+applies this test on each of the separated bands. In a failure
+of Hodge, the point and observer can be fixed before choosing the
+reduced representative $e$, the two primitives and the transition.
+For any compatible choices the same ATG price below holds.
+An exact lower-form match on a band leaves a nonsplit rational
+remainder there.
+
+For the positive implication, near each point choose a chart $V$
+and an algebraic deletion $D$ missing the generic point of the
+stratum. On $J=V\setminus(A\cup D)$ it suffices to match the
+lower-form difference and prove that every rational overlap class
+killed by $\lambda$ comes from the two sides.
+`support_from_analytic` then constructs an algebraic support of
+depth at least $k+1$, strictly decreases the outside rank and
+gives component detection when $k+1=p$. The two local conditions
+are open in general. No vanishing of all the lower local cohomology
+sheaves of the thin carrier is assumed.
+
 ### One observer on a sequence of annuli
 
 [AnnularSupport](AnnularSupport.lean) takes a class forced by a
@@ -2871,6 +2940,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [FilteredBands](FilteredBands.lean) | `rationalInput`, `inputs_of_pair`, `bandHom`, `bandHigher`, `bandPush`, `bandMask`, `filteredBandRead`, `realizesWords`, `band_words` | `1c6b87a02127272d1067db2348d57ce6eb83e7846c62c2fa30de915b9836162c` |
 | [BandCost](BandCost.lean) | `realizesWords.missed_bit`, `realizesWords.boundaries`, `bandTable`, `bandPrice`, `realizesWords.price` | `90f075d6e1d34065687482085f10c4cc84a57bcbbfa2c8206430d77bbf20c7da` |
 | [AnnularSupport](AnnularSupport.lean) | `puncture_of_full`, `bandObstruction`, `bandChart`, `recurringBands`, `bands_at_full`, `boundedBands`, `support_from_annuli`, `failedBands`, `bands_of_failed_class`, `hodge_annular_obstruction` | `0f1b7b985772c8c42241018be39e206e2ab1bbaa7f15e7c83d464fb88c9acc1e` |
+| [OpenPeriodExt](OpenPeriodExt.lean) | `siteFree`, `openFree`, `ambientGenerator`, `constantRat`, `generatorIso`, `openGenerator`, `onOpenExt`, `openExt_support`, `quiet_open_iff` | `97fe60ccfcba648b467f04f97e4f02f69ee512c4835f0d0f31c96de636ce8f02` |
+| [DerivedOpen](DerivedOpen.lean) | `openSource`, `integralSource`, `analyticTarget`, `integerChange`, `rationalChange`, `openArrow`, `open_comparison`, `open_comparison_zero` | `cc11092f0b5ef1ada22a7697869da6b7f5a81acd7a31f5f07a6f042a318246f0` |
+| [OpenPrimitive](OpenPrimitive.lean) | `ReducedInput`, `primitiveTriangle`, `primitive_distinguished`, `analyticOn`, `LowerInput`, `isPrimitive`, `analytic_boundary`, `quiet_iff_primitive`, `chart_primitive` | `d18007086323cf90f2db596449e1160b91ad8ccf48019d7d918a0b9a654b4dd3` |
+| [PrimitiveSupport](PrimitiveSupport.lean) | `openIn`, `openArrow_natural`, `analyticOn_natural`, `coverTriangle`, `cover_distinguished`, `onBoth`, `both_restrict`, `both_difference`, `OverlapInput`, `comparesPrimitives`, `compare_primitives` | `47d6cfae00960f34d07c39714309a057a7ec8861c0c973d600a16bdbe1a27934` |
+| [PrimitiveBand](PrimitiveBand.lean) | `cover_boundary_natural`, `splitsOver`, `split_kills_boundary`, `split_primitive`, `split_quiet`, `charged_nonsplit`, `matchedLower`, `oddRemainder`, `oddCorrection`, `remainder_of_match` | `0affaaa63f9d508de7f52901534577c6f35b35637e4807d41bd705e98c04d819` |
+| [AnalyticCarrier](AnalyticCarrier.lean) | `analyticCover`, `support_from_analytic`, `bandTransition`, `analyticFailure`, `analytic_of_bands`, `analyticStratum`, `analytic_stratum_of_failure`, `hodge_analytic_obstruction` | `5e26b0bcd5341eef2adca670ac2d29557fc255c9eb872c252590b2ed83d05142` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
