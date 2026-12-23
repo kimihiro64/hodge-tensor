@@ -864,6 +864,12 @@ lake -d HodgeBridge build
 - [NerveRecovery](NerveRecovery.lean) recovers the inclusion in every degree for every subordinate encoder.
 - [NerveTransition](NerveTransition.lean) preserves both signed readings on a nonzero class in the nerve.
 - [NerveDetection](NerveDetection.lean) constructs the finite detector from Hodge failure.
+- [PersistentDirections](PersistentDirections.lean) takes the image of all surviving classes modulo classes from either open.
+- [OverlapProjection](OverlapProjection.lean) chooses one linear measurement before deleting any further sets.
+- [CommonCarrier](CommonCarrier.lean) carries a finite-dimensional family and an earlier witness in one compact closure.
+- [PersistentCarrier](PersistentCarrier.lean) lifts the fixed quotient through genuine matched boundaries after deletion.
+- [SharedNerve](SharedNerve.lean) puts the signed witness inside a split injection of the whole quotient.
+- [SharedDetection](SharedDetection.lean) applies the shared construction at depth $k+1$ under Hodge failure.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -907,22 +913,27 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [47dc950](https://github.com/kimihiro64/hodge-tensor/commit/47dc950fd28f6df76edd3f6baf91e101753c7622),
-the common transition class now survives a map into an explicit
-finite simplicial complex. Its vertices have integer labels with one
-shared binary scale. Both signed readings are exact for every
-continuous choice of subordinate weights.
+Compared with [1622ea9](https://github.com/kimihiro64/hodge-tensor/commit/1622ea92eafa4e35c90d924fc1714e535f362bc3),
+the detector now carries a **fixed nonzero finite-dimensional rational
+space**. One measurement on the original overlap is chosen before all
+proper stratum cuts and before removing any closed set of codimension
+at least $k+1$ from the chart side. Each resulting finite nerve contains
+a split copy of that space. The same injection carries the distinguished
+cycle with both signed values.
 
-The number of labels is minimized at each fixed mesh and cover radius.
-There is no uniform bound on that minimum or on the required scale.
-The weights remain real. The construction still uses $d=\dim X$
-complex chart coordinates, an excess of $d-p$ over the link target.
-A punctured $p$-coordinate detector with algebraic extension data is
-still missing. At depth $k+1$ the guaranteed drop in the **ambient**
-homology image remains **0 of 1**, a raw shortfall of one rank both
-before and after. The full rank gap is unmeasured for $0<p<d$ with
-the upper bound by the rank of the silent periods. It remains zero
-for positive $p\ge d$. The separate plane excess stays $27M$ bits.
+The earlier detector covered one cycle. There was no simultaneous
+cost bound to compare with this one. The injection uses the persistent
+quotient $Q$ as its entire input space, and the marked cycle needs zero
+additional independent inputs. Neither the carrier nor the grid is
+uniform across deletions. The chart still uses $d=\dim X$ complex
+coordinates, $d-p$ more than the punctured target.
+
+At depth $k+1$ the guaranteed drop in the **ambient** homology image
+remains **0 of 1**, a raw shortfall of one rank before and after. A
+closed set shrinking that image is missing. The full rank gap is
+unmeasured for $0<p<d$ with the upper bound by the rank of the silent
+periods. It remains zero for positive $p\ge d$. The separate plane
+excess stays $27M$ bits.
 
 ### One complex value and the rational rank still needed
 
@@ -1965,6 +1976,85 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### Sharing the detector across all persistent directions
+
+Fix the two analytic opens $U,V$ supplied by the primitive chart.
+Write $I(W)$ for the image of degree $2p$ rational homology from
+$W$ in $X$. Let $K$ be the intersection of the images from
+$U\cup V$ after all proper stratum cuts, including the prior omission
+$A$. [PersistentDirections](PersistentDirections.lean) uses
+
+$$
+Q=\mathrm{im}\bigl(K\longrightarrow
+H_{2p}(X;\mathbb Q)/(I(U)+I(V))\bigr).
+$$
+
+The period vanishes on each side and takes the value one on the
+mobile class $b\in K$. In particular its projection $P b$ is nonzero.
+Here $P$ is an extension to ambient homology of the quotient map
+on $K$, with both individual images in its kernel.
+
+[OverlapProjection](OverlapProjection.lean) constructs a single map
+
+$$
+M:H_{2p-1}(U\cap V;\mathbb Q)\longrightarrow Q.
+$$
+
+On a matched boundary it gives $P$ applied to the ambient union class.
+The proof factors first through the relative projection and then through
+the boundary. The two kernels are handled separately. The same map
+works on every smaller pair via inclusion.
+
+The extension is constrained even on classes outside $K$.
+[SharedDetection](SharedDetection.lean) proves **preserve_period**.
+Write $\lambda$ for the original period and $f$ for the induced
+functional on $Q$. For any initial extension $P_0$ annihilating the
+two side images, replace it by
+
+$$
+P(y)=P_0(y)+\bigl(\lambda(y)-f(P_0(y))\bigr)P_0(b).
+$$
+
+The correction vanishes on $K$ and $f(P(y))=\lambda(y)$ for **every**
+ambient class $y$. In particular one scalar functional on the fixed
+space recovers the period of every matched class on every smaller
+pair, whether or not that class survives all subsequent cuts.
+
+Now take any proper cut of the stratum, giving opens $B,C$, and any
+algebraic closed set $Z$ of codimension at least $k+1$. On the chart
+side put $R=C\setminus Z$. The relevant union is $B\cup R$. It can
+still contain points of $Z$ in $B$.
+[PersistentCarrier](PersistentCarrier.lean) obtains a section of the
+measurement from actual matched boundaries, using
+[CommonCarrier](CommonCarrier.lean) to lift a finite basis on one
+relatively compact open $H\subseteq B\cap R$ that also carries the
+original signed witness.
+
+[SharedNerve](SharedNerve.lean) adjusts this section in the kernel.
+If $T$ is the initial section and $w$ is the signed witness on $H$,
+choose a rational linear form $\ell$ with $\ell(P b)=1$ and put
+
+$$
+T'(y)=T(y)+\ell(y)\bigl(w-T(P b)\bigr).
+$$
+
+The correction preserves the measurement, and $T'(P b)=w$. For every
+sufficiently fine grid, one decoder works for all subordinate encoders.
+With $a$ such an encoder and $D$ the homology return to $B\cap C$,
+write $E=a_*T'$ and let $j$ denote inclusion into $U\cap V$. Then
+
+$$
+M j_* D E=\mathrm{id}_Q.
+$$
+
+Thus $E$ is injective and its value at $P b$ recovers both signed
+readings, whose sum is one. [SharedDetection](SharedDetection.lean)
+constructs the data from Hodge failure. It uses the geometric deletion
+lemma with depth $k+1$, independently of the cohomological index $p$.
+The compact carrier may depend on the cut, the deleted set and the
+decomposition. The proof gives no algebraic realization of the
+continuous decoder or height bound on these choices.
 
 ### Integer labels and a single return map
 
@@ -3576,6 +3666,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [NerveRecovery](NerveRecovery.lean) | `nerveEncoder`, `nerveDecoder`, `recover_nerve` | `3d2be94e3fa4e4c14adeda6828b0a2b92bc15d96fe534545141ce17957be0616` |
 | [NerveTransition](NerveTransition.lean) | `nerveTerms`, `encode_terms` | `8c2fb1a89ac9adf4d4de4d189b1504a877e3565c8cd604339ee2bd3240657215` |
 | [NerveDetection](NerveDetection.lean) | `nerveChart`, `nerve_detection`, `nerveStratum`, `nerve_at_failure`, `hodge_nerve_detection` | `b353fb5ef6c5db8ff1125b8ac82d68f59dcb4fb474ee9a35982c54b2ade62532` |
+| [PersistentDirections](PersistentDirections.lean) | `sideDirections`, `persistentDirections`, `persistent_finite`, `ambientProjection`, `projectsDirections`, `project_directions`, `persistent_unit` | `214771ec485ab83d332eed2c57a992cfa38b24950ce89943050cb95a9cb34eba` |
+| [OverlapProjection](OverlapProjection.lean) | `overlapProjection`, `readsDirections`, `overlap_projection`, `read_smaller` | `285ea53fef2573c6bbe6ba09f886983bbf4ec5e1b07a7dec0e5e26d332fbd348` |
+| [CommonCarrier](CommonCarrier.lean) | `directionLift`, `common_carrier` | `61d8ef7dfc2fb65dd40f7573c5bb4a082a699545da17b6af228b0ef2778b57fc` |
+| [PersistentCarrier](PersistentCarrier.lean) | `actualBoundaries`, `actual_iff`, `carriesDirections`, `carries_after_cuts`, `simultaneousLift`, `persistent_carrier` | `0c68f081e9ac1d56ee4d04d03a8472eac0408e15dafe2b09bc268133a416be99` |
+| [SharedNerve](SharedNerve.lean) | `align_section`, `sharedNerve`, `share_nerve` | `a7c77b872153ed3731801d18f914a79a2e72c56de92b617db8939f23bc425a21` |
+| [SharedDetection](SharedDetection.lean) | `preserve_period`, `periodOnMatches`, `sharedChart`, `shared_chart`, `sharedStratum`, `shared_at_failure`, `hodge_shared_detection` | `9841f697b062b530a411d1206af89fad7c40d93cbfe9128e442936a32b793b33` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

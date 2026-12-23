@@ -2359,6 +2359,34 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## One vector measurement through the later cuts
+
+- [PersistentDirections](HodgeBridge/PersistentDirections.lean) uses
+  [CutImage](HodgeBridge/CutImage.lean), the ambient finiteness proof in
+  [OpenChains](HodgeBridge/OpenChains.lean), and the pinned Mathlib
+  [extension of a linear map](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Basis/VectorSpace.lean).
+- [OverlapProjection](HodgeBridge/OverlapProjection.lean) follows the two
+  relative factorizations of [MatchedEvaluation](HodgeBridge/MatchedEvaluation.lean)
+  with a vector codomain. It uses the
+  [kernel quotient isomorphism](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Isomorphisms.lean),
+  [quotient lifts](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Quotient/Basic.lean) and both
+  enlargement formulas in MatchedEvaluation and
+  [PatchLift](HodgeBridge/PatchLift.lean).
+- [CommonCarrier](HodgeBridge/CommonCarrier.lean) uses
+  [CompactBoundary](HodgeBridge/CompactBoundary.lean).
+  [PersistentCarrier](HodgeBridge/PersistentCarrier.lean) uses
+  [OverlapBoundary](HodgeBridge/OverlapBoundary.lean) and the
+  [linear section of a surjection](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/Projective.lean).
+- [SharedNerve](HodgeBridge/SharedNerve.lean) uses the prescribed-value
+  extension theorem in the vector space file above to adjust a section,
+  then applies [NerveRecovery](HodgeBridge/NerveRecovery.lean).
+  [SharedDetection](HodgeBridge/SharedDetection.lean) applies
+  [GeometricReading](HodgeBridge/GeometricReading.lean),
+  [LevelBoundary](HodgeBridge/LevelBoundary.lean) and
+  [LevelObstruction](HodgeBridge/LevelObstruction.lean) at the required
+  deletion depth. This construction keeps the analytic measurement
+  fixed. An algebraic support giving an ambient drop is still missing.
+
 ## A finite nerve for regular coordinate readings
 
 - [DyadicChartNet](HodgeBridge/DyadicChartNet.lean) uses the pinned
