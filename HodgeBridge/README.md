@@ -773,6 +773,12 @@ lake -d HodgeBridge build
   exceptional levels from approximate coordinate multiplication.
 - [LinkSpectrum](LinkSpectrum.lean) uses those levels to construct
   the support and prove the rank drop under the local estimate.
+- [GermPeriods](GermPeriods.lean) and [ConstantDescent](ConstantDescent.lean)
+  identify the rational ambiguity and test coordinate multiplication.
+- [GermRank](GermRank.lean) and [CoupledLinks](CoupledLinks.lean)
+  bound the rank of centered readings and apply the two-error comparison.
+- [ActionCosts](ActionCosts.lean) and [GermSupport](GermSupport.lean)
+  construct a scalar action and a support under that comparison.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -816,11 +822,12 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [e29128a](https://github.com/kimihiro64/hodge-tensor/commit/e29128a0887b6acb7a886f6922c444eacaf59f95),
-an action on $m$ transition readings now gives an algebraic cut
-using at most $m$ coordinate levels per chart. The construction
-uses a relative error estimate and gives a strict rank drop.
-The estimate remains unproved from the filtered representatives.
+Compared with [4ebf2e1](https://github.com/kimihiro64/hodge-tensor/commit/4ebf2e12787618669dff42b3eb26dc0134c4ab2f),
+a separate local construction now charges only the generators of
+the reduced analytic germs in a simultaneous two-error test.
+Passing the test yields one algebraic level on a smaller chart
+and an explicit action on one coordinate. We have no proof that
+the filtered data supply a passing test.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1867,6 +1874,86 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### What survives reduction by rational constants
+
+Fix $p>0$. [GermPeriods](GermPeriods.lean) computes the kernel
+on each degree-zero stalk of the actual projection from lower
+forms to reduced forms. Its elements are precisely the rational
+constant germs. [ConstantDescent](ConstantDescent.lean) shows that
+a section in this kernel at one point is a single rational constant
+on a neighborhood of that point.
+
+This rules out a direct construction of coordinate multiplication.
+Suppose a multiplier preserves zero and respects equality modulo
+rational constants. Its value on the unit must vanish in the quotient.
+If these unit images are the germs of one section, every evaluation
+that reads rational constants correctly gives a locally constant
+rational value. On a connected chart this cannot give a coordinate
+that varies on the stratum. This argument applies to multiplication
+on the whole quotient. A measurement on a selected family of links
+has different requirements.
+
+### Charging a family of analytic sections together
+
+[GermRank](GermRank.lean) starts with $m$ degree-zero sections and
+$r$ generators for their reduced germs at a center $x$. The relations
+are rational, with an explicit positive denominator for each section.
+Subtract the same reference reading from each sample reading.
+The readers are additive on sections and return $q$ whenever the
+germ at their own point equals the rational constant $q$.
+
+There is one neighborhood of $x$ on which the centered matrix $C$
+satisfies $\mathrm{rank}(CD)\le r$ for every number $n$ of sample
+points and every real $m$ by $n$ matrix $D$. The neighborhood
+is chosen before the reference point, samples, readers and $D$.
+The reference need not be $x$. This matters when $x$ lies in the
+old omission.
+
+[CoupledLinks](CoupledLinks.lean) uses the actual transition on the
+overlap. A charged center outside the omission has a unit reading
+on every sufficiently small patch, from a boundary dying in both
+patches. Excision gives this property at every exceptional point.
+For a regular coordinate $f$, test $n$ values $c_j$ at a charged
+reference $y$ and charged points $t_i$. The matrix is
+
+$$
+ T_{ij}=[f(t_i)=c_j]-[f(y)=c_j].
+$$
+
+For each test allow new calibrated readers, a new $D$ and a new
+divisible correction $G$. Write $Z=CD$. With integer base $a\ge 2$,
+integers $b\ge 0$, $q\ge 1$ and $0\le e<1$, require $a^b Z$
+and $a^{-q}G$ integral and
+
+$$
+ \|T-Z-G\|_F^2\le n e^2,
+$$
+
+$$
+ (b+q)r\log a <
+ n\big((q\log a-\log 2)(1-e^2)+\log 2-\log(1+e)\big).
+$$
+
+The required bound for the actual analytic family is open.
+The definition allows readers to depend on the joint test.
+It does not identify a period with point evaluation.
+
+[ActionCosts](ActionCosts.lean) proves that if the tests pass,
+at most $n$ values occur on the exception near $x$. Otherwise
+$n+1$ distinct values realize the identity, contradicting the
+two-error rank bound. Excluding the finitely many levels missing
+$x$ leaves only $f(x)$. The transition period itself now gives
+a one-dimensional measurement and multiplication by $f(x)$
+acts exactly on the tested links.
+
+[GermSupport](GermSupport.lean) takes a coordinate varying on the
+stratum in the original chart. The single remaining algebraic
+level misses its generic point. Given the test on charts covering
+the exception and its limit points, a finite subcover gives a
+closed support with a strict drop in the original ambient image.
+The construction includes $k=0$ and keeps the old omission.
+It bounds neither the number of charts nor the degrees of the cuts.
+
 ### From coordinate multiplication to an algebraic support
 
 On a chart $V$ choose a regular function $f$ varying on the part of
@@ -2488,6 +2575,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [LinkRecovery](LinkRecovery.lean) | `finiteControl`, `recoveryFloor`, `recovery_floor`, `control_of_certificate`, `sectionFloor`, `section_floor`, `hodge_recovery_obstruction` | `6d628cdb5ccec11da07400253ddcffdea1189ccbfbec93d43ec8c34c5dd94c28` |
 | [CoordinateAction](CoordinateAction.lean) | `actsOnLinks`, `transition_eigenvalue`, `transition_levels` | `139365c428fc26ee530b8530c2dacfe41b2d12acbd336bc98c10f436ff8bf0f7` |
 | [LinkSpectrum](LinkSpectrum.lean) | `coordinateChart`, `coordinate_cut`, `coordinateAtlas`, `support_from_coordinates`, `hodge_coordinate_obstruction` | `615fb69420c9aae267d1a3e5e1499e0ed5811dc1c5317ecf8b171a76763f515e` |
+| [GermPeriods](GermPeriods.lean) | `rationalZeroIso`, `rationalRaw`, `rationalGerms`, `rationalGerms_iso`, `lowSections`, `rationalSections`, `reduceGerm`, `rationalGerm`, `rational_as_germ`, `reduce_germ_zero` | `659c3c74c8e95d908d99528211cd74861b32dfe400ca10605efafdc2b5f88bd7` |
+| [ConstantDescent](ConstantDescent.lean) | `lowSample`, `sampleGerm`, `readsRationals`, `locally_rational`, `respectsReduction`, `zero_cost_near`, `descended_unit`, `no_varying_descent` | `c288825340cf107da5bec74b9f0a93ca12822eb5db908cf797a217a8a86bf297` |
+| [GermRank](GermRank.lean) | `germGenerators`, `sampleReader`, `calibratedAt`, `sampleDifferences`, `local_germ_rank` | `68f36927322722b6a0c3ad1b6ef24d5af2ac60df96d38d16a8b5902755288406` |
+| [CoupledLinks](CoupledLinks.lean) | `chargedCenter`, `charge_at_exception`, `linkBudget`, `germ_identity_price`, `levelTests`, `fitsCharges`, `chart_unit_obstruction` | `04e3b448827aa311d952d4b4d92bdf793b7d53061b5b441a352123b60b0f1b32` |
+| [ActionCosts](ActionCosts.lean) | `no_separated_charges`, `charged_levels`, `sole_level`, `transitionLine`, `lineMultiplier`, `line_action` | `0143b6b13c2078ba5bd530d5721515844dbb6014027feaca305616f291d20ef6` |
+| [GermSupport](GermSupport.lean) | `germ_cut`, `germChart`, `germAtlas`, `no_germ_chart`, `support_from_germs`, `hodge_germ_obstruction` | `2492ba9daa6984bfd9fe5053f734ba68afa43ec8936880993b0abd601e42f63e` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

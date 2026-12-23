@@ -2359,6 +2359,33 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Rational germs and simultaneous link tests
+
+[GermPeriods](HodgeBridge/GermPeriods.lean) applies the exact sequence
+in [ReducedPeriods](HodgeBridge/ReducedPeriods.lean) to the degree-zero
+term. We used the pinned HodgeConjecture checkout at
+`2ead713179628a3c738197d5996f51c8a9c886ac`. The definitions in
+Definitions/AlgebraicGeometry/Hodge/Filtration.lean supply the constant
+field complex and its isomorphism with a single term. We inspected
+AnalyticDifferentialForms.lean for the product rule and
+HolomorphicDeRham.lean for the constant sheaf maps. The
+corresponding lemmas for constant scalars give no variable
+coordinate action here.
+
+The stalk proof uses the pinned Mathlib files Topology/Sheaves/Abelian.lean,
+Sheafify.lean and Stalks.lean and Algebra/Homology/ShortComplex/Ab.lean.
+[ConstantDescent](HodgeBridge/ConstantDescent.lean) also uses
+Topology/LocallyConstant/Basic.lean. [GermRank](HodgeBridge/GermRank.lean)
+proves the centered factorization for additive measurements.
+[CoupledLinks](HodgeBridge/CoupledLinks.lean) combines
+[LocalExcision](HodgeBridge/LocalExcision.lean) with the
+[two-error rank theorem](LegendreTensor/Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean)
+used in [PeriodPowers](HodgeBridge/PeriodPowers.lean).
+[ActionCosts](HodgeBridge/ActionCosts.lean) and
+[GermSupport](HodgeBridge/GermSupport.lean) use the coordinate action
+and support construction in the next section. The strict cost bound
+on the filtered representatives remains open.
+
 ## Multiplication on localized transitions
 
 [CoordinateAction](HodgeBridge/CoordinateAction.lean) uses
