@@ -2359,6 +2359,33 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Paired measurements on the whole chart cover
+
+- [AmbientReadout](HodgeBridge/AmbientReadout.lean) uses
+  [OpenChains](HodgeBridge/OpenChains.lean), the pinned Mathlib
+  [extension of linear maps](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Basis/VectorSpace.lean)
+  and exactness of the relative projection.
+  [NaturalReadout](HodgeBridge/NaturalReadout.lean) uses the relative
+  boundary isomorphism of [OverlapBoundary](HodgeBridge/OverlapBoundary.lean)
+  and the projection formula in [SupportRestriction](HodgeBridge/SupportRestriction.lean).
+- [LocalDirections](HodgeBridge/LocalDirections.lean) and
+  [StableCharges](HodgeBridge/StableCharges.lean) use
+  [LocalExcision](HodgeBridge/LocalExcision.lean) and
+  [ThinCarrier](HodgeBridge/ThinCarrier.lean). They extend the
+  single-center stabilization in [SharpSamples](HodgeBridge/SharpSamples.lean)
+  to an ambient representative common to two points.
+- [ScalarMultiplication](HodgeBridge/ScalarMultiplication.lean) adapts
+  the rational relations in [GermRank](HodgeBridge/GermRank.lean) to
+  row-dependent readers at both ends and applies the existing
+  [two-error bound](LegendreTensor/Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean).
+  [ScalarAtlas](HodgeBridge/ScalarAtlas.lean) uses
+  [ActionCosts](HodgeBridge/ActionCosts.lean),
+  [LinkSpectrum](HodgeBridge/LinkSpectrum.lean),
+  [GermCalibration](HodgeBridge/GermCalibration.lean) and
+  [AnnularSupport](HodgeBridge/AnnularSupport.lean). The upper
+  construction concerns calibrated readers on the separated tables.
+  It does not supply an algebraic representative of a Hodge class.
+
 ## One vector measurement through the later cuts
 
 - [PersistentDirections](HodgeBridge/PersistentDirections.lean) uses

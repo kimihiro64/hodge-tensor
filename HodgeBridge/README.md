@@ -870,6 +870,12 @@ lake -d HodgeBridge build
 - [PersistentCarrier](PersistentCarrier.lean) lifts the fixed quotient through genuine matched boundaries after deletion.
 - [SharedNerve](SharedNerve.lean) puts the signed witness inside a split injection of the whole quotient.
 - [SharedDetection](SharedDetection.lean) applies the shared construction at depth $k+1$ under Hodge failure.
+- [AmbientReadout](AmbientReadout.lean) descends the period to a fixed finite-dimensional relative image.
+- [NaturalReadout](NaturalReadout.lean) measures overlap cycles compatibly on all contractible charts.
+- [LocalDirections](LocalDirections.lean) stabilizes the measured subspace under shrinking neighborhoods.
+- [StableCharges](StableCharges.lean) lifts the same ambient class on both sides of a nearby pair of centers.
+- [ScalarMultiplication](ScalarMultiplication.lean) cancels shared data and applies the two-error bound to paired readers.
+- [ScalarAtlas](ScalarAtlas.lean) constructs the scalar action or separated level tests with exact cost.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -913,27 +919,26 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [1622ea9](https://github.com/kimihiro64/hodge-tensor/commit/1622ea92eafa4e35c90d924fc1714e535f362bc3),
-the detector now carries a **fixed nonzero finite-dimensional rational
-space**. One measurement on the original overlap is chosen before all
-proper stratum cuts and before removing any closed set of codimension
-at least $k+1$ from the chart side. Each resulting finite nerve contains
-a split copy of that space. The same injection carries the distinguished
-cycle with both signed values.
+Compared with [e9699aa](https://github.com/kimihiro64/hodge-tensor/commit/e9699aa4d82928e4afd857fb12e54453992ec1a6),
+one vector measurement now works across all contractible charts for
+a fixed maximal quiet open. Near any center, each exceptional point
+can share an **actual ambient class of period one** with the center.
+This lets us cancel even nonlinear functions of that class before
+estimating rank. Each row may use its own reference reader.
 
-The earlier detector covered one cycle. There was no simultaneous
-cost bound to compare with this one. The injection uses the persistent
-quotient $Q$ as its entire input space, and the marked cycle needs zero
-additional independent inputs. Neither the carrier nor the grid is
-uniform across deletions. The chart still uses $d=\dim X$ complex
-coordinates, $d-p$ more than the punctured target.
+For $n$ separated levels forced by Hodge failure, the minimum number
+of reduced analytic germ generators in this exact test is **$n$**.
+The earlier construction had no matching price for these paired tests.
+Closing the exact comparison by this route would require at most $n-1$
+for some positive $n$, a shortfall of one generator. The separate
+two-error comparison below includes the denominator and precision.
 
-At depth $k+1$ the guaranteed drop in the **ambient** homology image
-remains **0 of 1**, a raw shortfall of one rank before and after. A
-closed set shrinking that image is missing. The full rank gap is
-unmeasured for $0<p<d$ with the upper bound by the rank of the silent
-periods. It remains zero for positive $p\ge d$. The separate plane
-excess stays $27M$ bits.
+At depth $k+1$ the guaranteed **ambient** rank saving stays **0 of 1**.
+The cut still requires a cheaper construction on the actual Hodge data.
+The full rank gap is unmeasured for $0<p<d=\dim X$ with the upper
+bound by the rank of the silent periods. It remains zero for positive
+$p\ge d$. The separate chart excess stays $d-p$ in the interior
+and the plane excess stays $27M$ bits.
 
 ### One complex value and the rational rank still needed
 
@@ -1976,6 +1981,78 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### The cost of separating points with the same ambient class
+
+Fix a maximal quiet open $U$. Write $I(U)$ for its image in ambient
+degree $2p$ rational homology. [AmbientReadout](AmbientReadout.lean)
+uses the image of the map to homology relative to $U$. Its kernel is
+exactly $I(U)$. The original period descends to this finite-dimensional
+image. [NaturalReadout](NaturalReadout.lean) measures every cycle of
+degree $2p-1$ on $V\cap U$ for every contractible open $V$. The
+measurements commute with every inclusion of such charts.
+
+At $x$ intersect the measured images from $W\cup U$ over all
+neighborhoods $W$ of $x$. [LocalDirections](LocalDirections.lean)
+proves that the intersection is attained and unchanged by all
+further shrinking around $x$. For nearby $y$, the resulting subspace
+at $y$ lies in the one at $x$. [StableCharges](StableCharges.lean)
+uses this inclusion to realize the **same** period-one ambient
+class at $x$ and at a nearby exceptional $y$, on arbitrarily small
+neighborhoods of both. The class may depend on $y$. The center
+$x$ may lie in the earlier omission.
+
+For a regular coordinate $f$, [ScalarAtlas](ScalarAtlas.lean)
+constructs a local scalar action or gives the following tests.
+In the first case the scalar is $f(x)$ and the one-dimensional
+action enters the algebraic level construction of
+[LinkSpectrum](LinkSpectrum.lean). Under Hodge failure there is a
+point where every neighborhood meets the exception outside every
+proper algebraic cut of the stratum. At that point the proof chooses
+a regular coordinate whose central level misses the generic point.
+The scalar action would cover all nearby exceptions by a proper cut.
+This forces the second case.
+
+Fix a sample family with $r$ reduced germ generators at $x$.
+For every $n$ and every neighborhood of $x$, there are exceptional
+points $y_i$ in that neighborhood with pairwise distinct coordinate
+values different from $f(x)$. The equality tests at $c_j=f(y_j)$,
+centered at $x$, form the identity matrix. For each row choose the
+common ambient class $b_i$ before the readers. Each entry may use
+its own arbitrary function $H_{ij}$ of that class. Its contribution
+to the difference is
+
+$$
+H_{ij}(b_i)-H_{ij}(b_i)=0.
+$$
+
+The two analytic readers in row $i$ can vary independently, subject
+to calibration on rational germs at their own points.
+[ScalarMultiplication](ScalarMultiplication.lean) proves that the
+whole matrix $Z$ after linear postprocessing has rank at most $r$.
+If an integer base $a\ge 2$, integers $h\ge 0$, $q\ge 1$, and
+$0\le e<1$ satisfy
+
+$$
+a^h Z,\ a^{-q}G\text{ integral},\qquad
+\lVert I_n-(Z+G)\rVert_F^2\le n e^2,
+$$
+
+the [two-error bound](../LegendreTensor/Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean)
+gives
+
+$$
+(h+q)r\log a\ \ge\
+n\big((q\log a-\log 2)(1-e^2)+\log 2-\log(1+e)\big).
+$$
+
+For exact tables the rank bound alone requires $r\ge n$. Conversely
+[GermCalibration](GermCalibration.lean) supplies a family with $n$
+generators realizing every such table. The minimum concerns one
+sample family fixed before the points, with the readers allowed
+to vary afterward. It does not measure the cost of an algebraic cycle.
+The missing step is to use the filtered geometric data to beat that
+threshold or give a support by another construction.
 
 ### Sharing the detector across all persistent directions
 
@@ -3672,6 +3749,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [PersistentCarrier](PersistentCarrier.lean) | `actualBoundaries`, `actual_iff`, `carriesDirections`, `carries_after_cuts`, `simultaneousLift`, `persistent_carrier` | `0c68f081e9ac1d56ee4d04d03a8472eac0408e15dafe2b09bc268133a416be99` |
 | [SharedNerve](SharedNerve.lean) | `align_section`, `sharedNerve`, `share_nerve` | `a7c77b872153ed3731801d18f914a79a2e72c56de92b617db8939f23bc425a21` |
 | [SharedDetection](SharedDetection.lean) | `preserve_period`, `periodOnMatches`, `sharedChart`, `shared_chart`, `sharedStratum`, `shared_at_failure`, `hodge_shared_detection` | `9841f697b062b530a411d1206af89fad7c40d93cbfe9128e442936a32b793b33` |
+| [AmbientReadout](AmbientReadout.lean) | `ambientPair`, `intoRelative`, `chargeSpace`, `chargeMap`, `charge_finite`, `charge_kernel`, `chargeReturn`, `retractsCharges`, `charge_return`, `readsCharges`, `charge_period` | `ade04c8d92e2ad24c07c8695c4cdc884206c75991df293073dec45b28c4ce23f` |
+| [NaturalReadout](NaturalReadout.lean) | `chargeRead`, `charge_natural`, `charge_matched`, `charge_transition` | `abe2ea824002d5b611dbca98ec53bfbc297889c79715a3ea67f704a9177a406d` |
+| [LocalDirections](LocalDirections.lean) | `chargeImage`, `charge_mono`, `localDirections`, `local_le`, `local_stable`, `nearby_directions`, `charge_image_iff` | `3711eb3af08289a820147052e73deed83a4f6b9fbdc5be2ec76ebe0d4ce5ad1b` |
+| [StableCharges](StableCharges.lean) | `lift_charge`, `exceptional_unit`, `localizedAt`, `localize_charge`, `pairedCharges`, `pair_near` | `bcc4f0a3bdf17ce10a4704cb4ebfb97663d637e8b9dc4b50c64f387e0641f2fb` |
+| [ScalarMultiplication](ScalarMultiplication.lean) | `pairedRows`, `paired_germ_rank`, `pairedTable`, `paired_cancel`, `representativeAt`, `pairedBudget`, `paired_price` | `c238155d8044d9e584994d450875433bda1b30d09d85c87b5f3df8a295a40631` |
+| [ScalarAtlas](ScalarAtlas.lean) | `scalarWindow`, `pricedLevels`, `scalar_or_price`, `readsSeparated`, `exactLevelCost`, `level_optimum`, `measuredCover`, `measure_cover`, `pricedPoint`, `price_full`, `hodge_paired_tests` | `68a03a31c7b9b11fc76098bba0a5509c0f1439a7f669bdf64c801431a0637e4e` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
