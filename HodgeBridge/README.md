@@ -785,6 +785,12 @@ lake -d HodgeBridge build
   determine how much an unrestricted calibrated reader can encode.
 - [SharpSamples](SharpSamples.lean) and [SharpRecovery](SharpRecovery.lean)
   center the unit lifts and test recovery of one level at a time.
+- [LiftRelations](LiftRelations.lean) and [OddPivot](OddPivot.lean)
+  extract an odd coefficient in a relation among normalized lifts.
+- [MarkedCharge](MarkedCharge.lean) and [FoldCharges](FoldCharges.lean)
+  price a signed measurement and recover all columns from one repeated level.
+- [MarkedSupport](MarkedSupport.lean) and [LevelTransport](LevelTransport.lean)
+  give the support criterion and a geometric consequence of failure.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -828,10 +834,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [516f772](https://github.com/kimihiro64/hodge-tensor/commit/516f77279850c408c28b52ec68a1d8ad0959bd2a),
-we can construct calibrated readings of all centered ambient probes
-using one fewer column than the old outside rank. The outstanding
-comparison is recovery of the coordinate values on those same lifts.
+Compared with [3225130](https://github.com/kimihiro64/hodge-tensor/commit/32251301f2ceafb2b39aad286cad7f9af6668cd3),
+the support construction needs one signed error below one per tuple.
+Previously it asked for parity recovery at every requested level.
+The cost of successful recovery is unchanged. The filtration has
+yet to supply that single comparison.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1878,6 +1885,62 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### One signed test per tuple
+
+Write $d$ for the rational dimension of the old outside image.
+A unit period makes $d$ positive. Fix a charged reference $y$ and
+$d$ charged centers $t_i$ on one patch. Choose fixed lifts $b,u_i$
+of their unit transitions. [OddPivot](OddPivot.lean) constructs
+integers $w_i$ and a marked index $j$ with
+
+$$
+\sum_{i=1}^d w_i(u_i-b)=0,\qquad w_j\ \text{odd}.
+$$
+
+The proof splits the map on integer coefficients onto its image.
+If every residual coefficient were even, the complementary matrix
+would realize the identity modulo two with only $d-1$ calibrated
+columns. The simultaneous rank bound rules this out. The relation
+can be chosen before the coordinate is known.
+
+Let $f$ be a regular coordinate varying on the stratum and set
+$c=f(t_j)$. For this tuple it suffices to find **one** choice of
+fixed lifts, relation, odd mark, rational-linear real probe $L$
+and integer $k$ such that
+
+$$
+\left|\sum_{i=1}^d w_i\left(
+\mathbf{1}_{f(t_i)=c}-\mathbf{1}_{f(y)=c}-L(u_i-b)
+\right)-2k\right|<1.
+$$
+
+The probe contribution cancels exactly. If the marked center is
+alone at its level, the expression is $|w_j-2k|\ge 1$ for every
+probe and correction. Thus a successful test identifies a zero
+or duplicate row. [FoldCharges](FoldCharges.lean) reconstructs
+**all** requested columns with the same copying matrix. The
+reconstruction uses $d-1$ columns, with zero error at both places.
+The cost is $(d-1)\log 2$ against $d\log 2$.
+[MarkedSupport](MarkedSupport.lean) proves that the preceding
+parity probes imply this test on the same lifts. Successful charts
+around the entire exception and its limit points yield a closed
+algebraic support and a strict decrease in the outside rank.
+
+### What a counterexample would force
+
+[LevelTransport](LevelTransport.lean) constructs a stronger failure
+witness. On a stalled stratum, every thin carrier would have
+arbitrarily small patches with a varying regular section. For
+**each** such coordinate there is a tuple of charged centers at
+distinct levels. For every choice of fixed lifts an odd mark exists
+and the signed test fails. One proper algebraic level isolates that
+mark from this tuple. An odd multiple of its unit lift belongs to
+the integer span of the other lifts, including the reference.
+
+The level separates the chosen points. There is no proof that it
+supports the Hodge class. An argument using the filtration must
+still exclude these transfers or force a rank drop independently.
+
 ### What the saved rank measures
 
 The constant complex sections already permit arbitrary calibrated
@@ -2647,6 +2710,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [GermCalibration](GermCalibration.lean) | `readsTables`, `tables_width`, `exact_test_capacity` | `231cccc099a2aeafdb96ac88d20e2798ea501be1f12a73f46e9941cdfef8ec18` |
 | [SharpSamples](SharpSamples.lean) | `fixedLift`, `fixedLift.period`, `fixed_lift_exists`, `liftKernel`, `lift_width`, `liftTable`, `centered_samples` | `f4ffff5c5ef79c63268d8151d5947864d1858e9c2b32751b98ad02f9741d3fdb` |
 | [SharpRecovery](SharpRecovery.lean) | `parityQuery`, `parityTests`, `parity_fit`, `parityChart`, `parityAtlas`, `parity_to_germs`, `support_from_parity`, `missedQuery`, `missedAt`, `missed_of_no_atlas`, `hodge_parity_obstruction` | `8fa58afeaa3fe1efad03d99ab610b287b29f51a52d0823ba7caf968f5dd35403` |
+| [LiftRelations](LiftRelations.lean) | `liftSum`, `liftSum_apply`, `liftResidual`, `lift_residual_exists` | `5f453acafeee0c7eeeaaf801082d7ba08a96e892242f96b0c1ec88943bc416dc` |
+| [OddPivot](OddPivot.lean) | `residual_odd`, `odd_lift_relation` | `4d8bb6dafb591755531d47c9caadc561185fcfdeec24b405f86917d3f1562e38` |
+| [MarkedCharge](MarkedCharge.lean) | `markedError`, `markedAlone`, `isolated_error`, `isolated_floor`, `oneMark`, `repeated_mark` | `5dc48bf97d01059e22d81ac18f33a12b458206c323d59a895714e3e82e900e52` |
+| [FoldCharges](FoldCharges.lean) | `fold_level_rows`, `folded_budget` | `f686cf2eb010a849d810bd7ce59cfa924a76c6a4edd65e57dfcbb11f3f488c1b` |
+| [MarkedSupport](MarkedSupport.lean) | `markTests`, `marks_of_parity`, `mark_fit`, `markChart`, `markAtlas`, `mark_to_germs`, `support_from_mark` | `97aa8f3e6c5df83c63baf5791e475b8a2de41b3f723ab8e32c31f1ac291bd1c6` |
+| [LevelTransport](LevelTransport.lean) | `transfer_row`, `full_levels`, `levelTransfer`, `transfer_at_level`, `recurrentTransfer`, `recurrence_of_full`, `forcedTransfer`, `transfers_of_failed_class`, `hodge_odd_transfer` | `97089ca73a8c976a3a4d1e1ba780e430e012d6a13ea625326a38fdec9cac0bc1` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

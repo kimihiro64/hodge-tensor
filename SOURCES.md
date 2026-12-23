@@ -2359,6 +2359,29 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Signed tests on integral relations
+
+- [LiftRelations](HodgeBridge/LiftRelations.lean) uses the integral
+  splitting argument in the local [LatticeRetraction](LegendreTensor/Mathlib/LinearAlgebra/LatticeRetraction.lean)
+  and the extension method in [RationalProbes](HodgeBridge/RationalProbes.lean).
+  In the pinned Mathlib sources I checked
+  [torsion-free restriction of scalars](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/Torsion/Free.lean),
+  [freeness over a PID](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/FreeModule/PID.lean)
+  and [injective additive groups](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Category/Grp/Injective.lean).
+  I also compared the relation tests in [SignedRelations](LegendreTensor/Mathlib/LinearAlgebra/SignedRelations.lean),
+  [PeriodLattice](HodgeBridge/PeriodLattice.lean)
+  and [ComparisonRelations](HodgeBridge/ComparisonRelations.lean).
+- [OddPivot](HodgeBridge/OddPivot.lean) uses the simultaneous rank
+  obstruction from [CoupledLinks](HodgeBridge/CoupledLinks.lean).
+  [MarkedSupport](HodgeBridge/MarkedSupport.lean) uses
+  [SharpRecovery](HodgeBridge/SharpRecovery.lean) for the old
+  hypothesis and [GermSupport](HodgeBridge/GermSupport.lean) for gluing.
+  The argument in [LevelTransport](HodgeBridge/LevelTransport.lean)
+  uses the stalled stratum from [ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean),
+  the local separation in [CarrierProducts](HodgeBridge/CarrierProducts.lean)
+  and the failure argument from [JointObstruction](HodgeBridge/JointObstruction.lean).
+  The geometric condition excluding the resulting transfers remains open.
+
 ## Calibrated readers and ambient lifts
 
 - The [pinned analytic comparison](https://github.com/Paul-Lez/HodgeConjecture/tree/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry)
