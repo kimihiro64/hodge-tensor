@@ -2359,6 +2359,35 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Rational readings on the analytic overlap
+
+- [OpenReading](HodgeBridge/OpenReading.lean) uses
+  [extensionality and additivity of Ext](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean)
+  with [DerivedOpen](HodgeBridge/DerivedOpen.lean) and
+  [OpenPeriodExt](HodgeBridge/OpenPeriodExt.lean).
+- [CutReading](HodgeBridge/CutReading.lean) and
+  [LowerSeparation](HodgeBridge/LowerSeparation.lean) use
+  [divisibility of the rationals](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/GroupTheory/Divisible.lean),
+  [Jujian Zhang's Baer criterion for divisible groups](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Category/Grp/Injective.lean)
+  and the [additive extension property](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/Injective.lean).
+  These Mathlib files are under Apache 2.0. The extension is algebraic.
+  No estimate for the norm of this extension is imported.
+- The normalization uses the pinned Hodge library's
+  [scalar on filtered forms](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/Filtration.lean)
+  and [additivity of the holomorphic de Rham scalar](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/HolomorphicDeRham.lean).
+  The proof uses the naturality of the truncation inclusion in Mathlib.
+- [OverlapReading](HodgeBridge/OverlapReading.lean),
+  [ReturnedReading](HodgeBridge/ReturnedReading.lean) and
+  [ReadingObstruction](HodgeBridge/ReadingObstruction.lean) combine
+  [OpenPrimitive](HodgeBridge/OpenPrimitive.lean),
+  [LowerTransition](HodgeBridge/LowerTransition.lean) and
+  [CutObstruction](HodgeBridge/CutObstruction.lean).
+  We also inspected the pinned repository's
+  [open comparison](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/Other/AlgebraicTopology/Sheaf/CohomologyOpenComparison.lean)
+  and [singular comparison](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cohomology/SingularComparison.lean).
+  The scalar proof uses the restriction of an ambient class and
+  does not identify the extended reading with a singular cycle.
+
 ## Cutting both opens and fixing the observer
 
 This step uses existing Lean proofs in this repository and the same

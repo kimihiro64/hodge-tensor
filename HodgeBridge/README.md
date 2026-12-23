@@ -834,6 +834,12 @@ lake -d HodgeBridge build
 - [TwoSidedCharge](TwoSidedCharge.lean) allows cuts on both opens and turns exclusion into deeper support.
 - [CutTransition](CutTransition.lean) restricts the same transition and filtered lift through later cuts.
 - [CutObstruction](CutObstruction.lean) tracks one observer through the analytic and arithmetic tests.
+- [OpenReading](OpenReading.lean) identifies equal periods after different cuts.
+- [CutReading](CutReading.lean) extends the prescribed evaluations additively.
+- [OverlapReading](OverlapReading.lean) computes the boundary of the actual transition with its sign.
+- [ReturnedReading](ReturnedReading.lean) evaluates the rational return and kills later splittings.
+- [LowerSeparation](LowerSeparation.lean) separates the lower and filtered contributions at one reading.
+- [ReadingObstruction](ReadingObstruction.lean) applies the exact unit sum to the Hodge failure input.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -877,18 +883,18 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [8e2f334](https://github.com/kimihiro64/hodge-tensor/commit/8e2f334d40ee88aafc25bcb072762d88a16977a8),
-the same proper cut may now be applied to **both** opens of the
-transition while keeping one period-one observer. The old open may
-depend on the chart. The first deletion may be enlarged again
-after the filtered lift is chosen.
+Compared with [2a515d8](https://github.com/kimihiro64/hodge-tensor/commit/2a515d8175907ddd84cbe417b73ceee1b5402867),
+there is an exact rational reading on the analytic overlap itself.
+The signed lower contribution and filtered remainder sum to one,
+including when a correction from the two opens is unavailable.
+In the filtered case one common subtraction makes the first
+reading zero and leaves the full unit in the second.
 
-The guaranteed outside rank saving at depth $k+1$ stays **0 of 1**.
-The raw shortfall stays one rank. The **full gap remains unmeasured**
-for $0<p<\dim X$ and zero for positive $p\ge\dim X$. The bound by
-the rank of the silent periods and the $27M$ bits of plane excess
-are unchanged. The least deletion for a fixed quiet open can still
-consume the entire codimension $k$ stratum.
+The required depth remains $k+1$. The guaranteed saving there is
+still **0 of 1** and the raw shortfall remains one rank. The
+**full gap remains unmeasured** for $0<p<\dim X$ and zero for
+positive $p\ge\dim X$. The bound by the rank of the silent periods
+and the separate $27M$ bits of plane excess are unchanged.
 
 ### One complex value and the rational rank still needed
 
@@ -1931,6 +1937,73 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### An exact reading of the analytic transition
+
+Keep the center and observer $b$ from the two-open construction
+below. Fix a chart $V$, its maximal quiet open $U$, and a proper
+cut $D$. Write $B=U_D$, $C=V_D$ and $S=B\cup C$. The cut may
+affect both opens. [OpenReading](OpenReading.lean) prescribes a
+rational evaluation on a subgroup of degree $2p$ rational arrows
+on $S$. If an arrow agrees with the restriction of an ambient
+class $a$ after some further cut, its value is $\langle a,b\rangle$.
+Two such descriptions can be checked on the union of their cuts.
+The observer has a representative there, so the values agree.
+
+[CutReading](CutReading.lean) extends this evaluation additively
+to all degree $2p$ rational arrows on $S$ using divisibility of
+$\mathbb Q$. Write $L$ for any such extension. No uniqueness away
+from the prescribed subgroup, continuity or height bound is used.
+
+Let $q_D$ be the actual rational transition on $B\cap C$.
+Write $c$ for the rational comparison and $r$ for any additive
+retraction in the derived category. On odd de Rham classes define
+
+$$
+P(h)=L\big(\partial(r(h))\big).
+$$
+
+[OverlapReading](OverlapReading.lean) computes the connecting
+arrow with the shift undone. Its value on $q_D$ is the restriction
+of the original class $v$ with positive sign. [ReturnedReading](ReturnedReading.lean)
+therefore gives $P(c(q_D))=\langle v,b\rangle=1$. If a de Rham class
+splits into contributions from the two opens after a further cut,
+its reading is zero. These values hold for **every** allowed
+extension and retraction.
+
+Write $\pi$ for projection to the lower complex, $i$ for the
+filtered inclusion and $u$ for the restriction of the signed lower
+reading on the old open. [ReadingObstruction](ReadingObstruction.lean)
+proves $\pi c(q_D)=u$. For any de Rham lift $g$ of $u$ there is
+a filtered class $w$ with
+
+$$
+c(q_D)=g+i(w),\qquad P(g)+P(i(w))=1.
+$$
+
+The equality holds for every such $w$. When $P(g)=0$, the
+filtered contribution reads one and cannot split after any
+further proper cut. This conclusion requires no splitting of $g$.
+
+[LowerSeparation](LowerSeparation.lean) gives the following
+alternative **before choosing any unit transition**.
+
+* If $P$ vanishes on the filtered image, it factors through
+  $\pi$. Every lift of the signed lower reading then costs the
+  whole unit.
+* Otherwise, complex scalar multiplication inside the filtered
+  complex supplies one $w_0$ with $P(i(w_0))=1$. For every $h$
+  with $P(h)=1$, the same subtraction $g=h-i(w_0)$ gives
+  $\pi g=\pi h$ and $P(g)=0$.
+
+Thus the second case constructs an actual lift with zero scalar
+reading without first solving the joint lower correction. The lift
+may depend on $P$ and on $h$. A zero reading alone gives neither
+a geometric splitting nor a rank saving. A strict upper bound
+$P(g)+P(i(w))<1$ for even one admissible choice on the forced
+chart would contradict the identity. Achieving that bound from
+the geometric hypotheses remains open, including control of the
+filtered term after normalization.
 
 ### Allow the same cut on both opens
 
@@ -3255,6 +3328,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [TwoSidedCharge](TwoSidedCharge.lean) | `cut_carries`, `mobileUnit.mem_outsideImage`, `mobileUnit.maximal`, `support_of_no_mobile` | `d94d10147e7b53cbad1c86bea6ca865e8157cdee2d65d113888c99cae5b58e08` |
 | [CutTransition](CutTransition.lean) | `first_boundary_natural`, `restrictFirst`, `first_primitive`, `compare_first`, `cutOdd`, `cut_test`, `cut_nonsplit`, `cutOdd_natural`, `pullCutLift`, `persist_after_cut` | `0f7f7250f7d38fe1e39dbb431cd31c18a21cbf96cc1865551d3ebaf49042cb5a` |
 | [CutObstruction](CutObstruction.lean) | `clearsCut`, `lastingLift`, `chargedChart`, `charge_chart`, `cutStratum`, `cut_at_failure`, `hodge_cut_obstruction` | `07cf8676f653e63fdd92de30d87c9ffa5d7a7415ebaedb62d689522d2452ac76` |
+| [OpenReading](OpenReading.lean) | `EvenReading`, `rationalArrow`, `rationalArrow_ext`, `rationalArrow_add`, `rationalArrow_zero`, `rationalArrow_sub`, `rationalArrow_natural`, `rationalArrow_quiet`, `representsAfter`, `representsAfter.ambient`, `representsAfter.zero`, `representsAfter.sub`, `representsAfter.add`, `representsAfter.unique` | `db0aaf09a91e8b141ee97686d5e23b5db6f7d9551d3f09ab82d08773c0650d9b` |
+| [CutReading](CutReading.lean) | `ambientAfter`, `calibrated`, `choose_calibrated`, `calibrated.value`, `calibrated.dies` | `1d762258029943054516309ce9a77a984f5ee0eacdb18279b2e0d964f1bc36c4` |
+| [OverlapReading](OverlapReading.lean) | `derivedOverlapBoundary`, `derivedOverlapBoundary_add`, `derivedOverlapBoundary_sides`, `derivedOverlapBoundary_first`, `derivedOverlapBoundary_second`, `derivedOverlapBoundary_natural`, `transition_boundary` | `27a907491f500f9282ebeaf2cbb4d5d56b939feac11a1bfc53603c065b692ee1` |
+| [ReturnedReading](ReturnedReading.lean) | `FormReading`, `meetCut`, `splitLater`, `returnedValue`, `returned_dies`, `returned_global`, `cut_boundary`, `cut_allCuts` | `487ff37277e9e1185de3ef61d3087e1a9c94f653eaeedef871fe2cfd68b57ec0` |
+| [LowerSeparation](LowerSeparation.lean) | `LowReading`, `lowMap`, `filtered_in_kernel`, `read_lower`, `scaleLift`, `normalize_filtered`, `separatedValue`, `separate_value` | `a791e79882f5a525f704230aa7ee1f546433e53ee76a3342cf5e55c9a59cfbb1` |
+| [ReadingObstruction](ReadingObstruction.lean) | `signedOnCut`, `comparedCut`, `cut_low`, `measuredUnit`, `measure_unit`, `chartValues`, `values_on_chart`, `readingStratum`, `readings_at_failure`, `hodge_reading_obstruction` | `e51c9651f74c8dce25e74f50652dc50a744c0b3d218fc85006f2f3a03e1387bb` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
