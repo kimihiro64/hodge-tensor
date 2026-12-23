@@ -809,6 +809,11 @@ lake -d HodgeBridge build
   construct lower-form lifts and compare them on the overlap.
 - [PrimitiveBand](PrimitiveBand.lean) and [AnalyticCarrier](AnalyticCarrier.lean)
   test the rational remainder on each band and give a support criterion.
+- [FilteredTransition](FilteredTransition.lean) and
+  [FilteredCorrection](FilteredCorrection.lean) recover the rational
+  obstruction after arbitrary complex corrections.
+- [FilteredAnnulus](FilteredAnnulus.lean) and [FilteredCarrier](FilteredCarrier.lean)
+  test the same observer for all sufficiently small inner radii.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -852,13 +857,13 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [4b8d14b](https://github.com/kimihiro64/hodge-tensor/commit/4b8d14bb877b55a637d21b9ce3ec5691d729f529),
-we now have lower-form lifts on both opens for the same reduced
-analytic representative. Their rational transition is fixed before
-the tests on the annuli. A correction matching the two lifts can
-still leave a nonsplit rational class on the overlap.
-The relative boundary lower bound and its ATG price are unchanged.
-The unrestricted guarantee remains zero of one required rank.
+Compared with [a2a428e](https://github.com/kimihiro64/hodge-tensor/commit/a2a428e6e259499e424ffb7a8fa7e8dafb4d2188),
+corrections may now be complex. For every sufficiently small inner
+radius, a match for the charged transition leaves a filtered lift
+that stays nonsplit under every rational retraction. The threshold
+is independent of the chosen representatives and corrections.
+The construction still needs a match with a splitting on the
+relevant fiber. The unrestricted saving remains zero of one rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
 
@@ -1904,6 +1909,64 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### Complex corrections on whole annuli
+
+Fix the class, the stratum, the thin carrier with quiet open $U$
+and the observer from the separated bands. Let $V$ be a neighborhood
+of the center $x$ and $f$ a regular function on a Zariski neighborhood
+whose central level misses the generic point of the stratum. In the
+domain of $f$ set
+
+$$
+J_l=\{y\in V\setminus A:l<|f(y)-f(x)|<R\}.
+$$
+
+[FilteredAnnulus](FilteredAnnulus.lean) and
+[FilteredCarrier](FilteredCarrier.lean) prove a uniform obstruction.
+If Hodge fails then on the resulting stratum, for every thin carrier,
+there is one center and one period-one observer. For each chart $V$, section $f$ and outer radius $R>0$,
+there is $0<d\le R$
+such that **every** $0<l<d$ carries the same observer on $U\cup J_l$.
+This $d$ works before choosing any analytic representative, pair of
+primitives or transition. There is no effective estimate for $d$.
+
+Write $u$ for the transition restricted to $U\cap J_l$, $c$ for the
+rational comparison with holomorphic de Rham cohomology, $P$ for
+projection to forms below degree $p$, and $\Delta$ for the signed
+difference on the overlap. In degree $2p-1$, take **any complex**
+de Rham classes $s$ on the two sides satisfying
+
+$$
+P(c(u))=P(\Delta s).
+$$
+
+[FilteredTransition](FilteredTransition.lean) uses the holomorphic
+Poincaré lemma and a rational linear retraction of the constants.
+[FilteredCorrection](FilteredCorrection.lean) lifts $c(u)-\Delta s$
+to the filtered complex on this intersection. Write $w$ for any
+lift and $i$ for its map into de Rham cohomology. Every additive
+retraction $r$ of $c$ in the derived category satisfies
+
+$$
+r(i(w))+\Delta(r(s))=u.
+$$
+
+Consequently neither $i(w)$ nor any $r(i(w))$ comes from the two
+sides in this obstruction. A rational correction leaving a class
+in the lower comparison kernel also has such a filtered lift.
+No purity assertion is used on the noncompact intersection.
+
+**What would save a rank.** At each center admitting a proper central
+level, choose one such level, chart and outer radius. For arbitrarily
+small positive inner radii, find a complex match as above for which
+every lift in that particular fiber splits after inclusion or after
+at least one retraction. The representative, primitives and match
+may all depend on the inner radius. Under these conditions
+`support_from_filtered` constructs a closed algebraic support of depth
+at least $k+1$ modulo $A$ and strictly decreases the outside rank.
+The proof leaves the existence of those matches and the splitting
+on that fiber open. The retraction gives no height or wire bound.
+
 ### Analytic lifts on the actual opens
 
 Let $L_p$ be the complex of holomorphic forms in degrees below $p$,
@@ -2946,6 +3009,10 @@ arithmetic benchmarks use the same files as the parent revision.
 | [PrimitiveSupport](PrimitiveSupport.lean) | `openIn`, `openArrow_natural`, `analyticOn_natural`, `coverTriangle`, `cover_distinguished`, `onBoth`, `both_restrict`, `both_difference`, `OverlapInput`, `comparesPrimitives`, `compare_primitives` | `47d6cfae00960f34d07c39714309a057a7ec8861c0c973d600a16bdbe1a27934` |
 | [PrimitiveBand](PrimitiveBand.lean) | `cover_boundary_natural`, `splitsOver`, `split_kills_boundary`, `split_primitive`, `split_quiet`, `charged_nonsplit`, `matchedLower`, `oddRemainder`, `oddCorrection`, `remainder_of_match` | `0affaaa63f9d508de7f52901534577c6f35b35637e4807d41bd705e98c04d819` |
 | [AnalyticCarrier](AnalyticCarrier.lean) | `analyticCover`, `support_from_analytic`, `bandTransition`, `analyticFailure`, `analytic_of_bands`, `analyticStratum`, `analytic_stratum_of_failure`, `hodge_analytic_obstruction` | `5e26b0bcd5341eef2adca670ac2d29557fc255c9eb872c252590b2ed83d05142` |
+| [FilteredTransition](FilteredTransition.lean) | `oddFunctor`, `oddComparison`, `odd_retraction`, `odd_killed`, `OddForms`, `OddFiltered`, `lift_odd_forms` | `a2582b3894c9fb1c61170862cb442638e602451b830e3c738bacb79350668ac4` |
+| [FilteredCorrection](FilteredCorrection.lean) | `OddRational`, `OddReturn`, `SideForms`, `OnMeeting`, `fromSides`, `complexMatch`, `filteredImage`, `correctedImage`, `lift_complex_match`, `recover_filtered`, `recover_sides`, `persistentFiltered`, `persistent_of_match`, `filtered_of_remainder` | `7b98524e8e1c8bb04a287efe24340df25be3a99bd4f8278c21bee47042962178` |
+| [FilteredAnnulus](FilteredAnnulus.lean) | `fullAnnulus`, `jointLift.full_annuli`, `restrictOdd`, `filteredTest`, `filtered_on_patch`, `filtered_threshold` | `b65083ba63440f7560f810e3777266479e7527f03a7d154fdbe873e465ad7f08` |
+| [FilteredCarrier](FilteredCarrier.lean) | `recurringBands.joint`, `annularCover`, `support_from_filtered`, `filteredStratum`, `filtered_stratum`, `hodge_filtered_obstruction` | `5e1ff32a3447c7e814546f1f678c627439e6f5c0d5a6c89a08e6d0e1c097695c` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

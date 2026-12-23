@@ -2359,6 +2359,28 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Filtered corrections on full annuli
+
+- [FilteredTransition](HodgeBridge/FilteredTransition.lean) extends the
+  coefficient splitting in [ReducedPeriods](HodgeBridge/ReducedPeriods.lean)
+  through the quasi-isomorphism on the complex of holomorphic forms.
+  The pinned comparison and shift sources are listed below.
+  I also checked [Definitions HolomorphicDeRham](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/HolomorphicDeRham.lean),
+  [Lemmas HolomorphicDeRham](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/HolomorphicDeRham.lean), [Lemmas HolomorphicPoincare](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/HolomorphicPoincare.lean),
+  [Definitions AnalyticDifferentialForms](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry/Hodge/AnalyticDifferentialForms.lean) and [Lemmas AnalyticDifferentialForms](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Hodge/AnalyticDifferentialForms.lean).
+- [FilteredCorrection](HodgeBridge/FilteredCorrection.lean) uses the
+  actual quotient of [LowerForms](HodgeBridge/LowerForms.lean) and
+  the signed transition of [PrimitiveBand](HodgeBridge/PrimitiveBand.lean).
+  The retraction is additive. No size bound for the retraction is claimed.
+- [FilteredAnnulus](HodgeBridge/FilteredAnnulus.lean) uses the placement
+  in [AnnularLift](HodgeBridge/AnnularLift.lean).
+  [FilteredCarrier](HodgeBridge/FilteredCarrier.lean) takes the observer
+  of [SeparatedBands](HodgeBridge/SeparatedBands.lean) back to the
+  simultaneous lifting property of [JointLocalization](HodgeBridge/JointLocalization.lean).
+  The conditional support uses [CarrierCut](HodgeBridge/CarrierCut.lean)
+  on the same failure stratum as [AnalyticCarrier](HodgeBridge/AnalyticCarrier.lean).
+  Constructing matches whose filtered lifts split remains open.
+
 ## Analytic comparison on two opens
 
 - [OpenPeriodExt](HodgeBridge/OpenPeriodExt.lean) uses
