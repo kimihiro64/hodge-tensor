@@ -2359,6 +2359,31 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Singular periods of the two transition terms
+
+- [PatchSingular](HodgeBridge/PatchSingular.lean) and
+  [PatchEvaluation](HodgeBridge/PatchEvaluation.lean) use the Formal
+  Conjectures Authors' [relative sheaf comparison](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/Support/CohomologyInjectiveModel.lean),
+  its [restriction law](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Support/CohomologyInjectiveModel.lean) and the
+  [ambient injective model](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicGeometry/Cohomology/SupportedInjectiveModel.lean). They apply
+  [SupportNaturality](HodgeBridge/SupportNaturality.lean) and
+  [PeriodRecovery](HodgeBridge/PeriodRecovery.lean) to the pair
+  with empty excluded open, allowing the larger open to vary.
+- [ArrowEvaluation](HodgeBridge/ArrowEvaluation.lean) uses the pinned
+  [transport across an isomorphism](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Mathlib/Algebra/Homology/DerivedCategory/KInjectiveHom.lean),
+  Mathlib's [additive Ext comparison](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.lean) and
+  [composition with a map in degree zero](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.lean).
+  [JointRepresentative](HodgeBridge/JointRepresentative.lean) uses
+  [rational linearity](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/LinearMap/Rat.lean), the [evaluation map](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dual/Defs.lean)
+  and [annihilators and duality](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dual/Lemmas.lean).
+  [CutRepresentative](HodgeBridge/CutRepresentative.lean) uses
+  [finite rank](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dimension/Finrank.lean) and [the rank of a span](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/LinearAlgebra/Dimension/Constructions.lean).
+  The cited Lean sources are under Apache 2.0.
+- [GeometricReading](HodgeBridge/GeometricReading.lean) applies the
+  construction to [ReadingObstruction](HodgeBridge/ReadingObstruction.lean).
+  The adjustment bound concerns the changes of a lift of the same
+  observer. The rank of the ambient homology image is a separate cost.
+
 ## Rational readings on the analytic overlap
 
 - [OpenReading](HodgeBridge/OpenReading.lean) uses

@@ -840,6 +840,12 @@ lake -d HodgeBridge build
 - [ReturnedReading](ReturnedReading.lean) evaluates the rational return and kills later splittings.
 - [LowerSeparation](LowerSeparation.lean) separates the lower and filtered contributions at one reading.
 - [ReadingObstruction](ReadingObstruction.lean) applies the exact unit sum to the Hodge failure input.
+- [PatchSingular](PatchSingular.lean) compares the empty pair on each analytic open with relative singular cohomology.
+- [PatchEvaluation](PatchEvaluation.lean) computes how integration changes under restriction.
+- [ArrowEvaluation](ArrowEvaluation.lean) integrates a degree $2p$ arrow on an actual rational homology class.
+- [JointRepresentative](JointRepresentative.lean) realizes a finite space of readings on one lift of the observer.
+- [CutRepresentative](CutRepresentative.lean) bounds the dimension of changes at fixed ambient image.
+- [GeometricReading](GeometricReading.lean) uses one lift for both terms of the Hodge transition.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -883,17 +889,16 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [2a515d8](https://github.com/kimihiro64/hodge-tensor/commit/2a515d8175907ddd84cbe417b73ceee1b5402867),
-there is an exact rational reading on the analytic overlap itself.
-The signed lower contribution and filtered remainder sum to one,
-including when a correction from the two opens is unavailable.
-In the filtered case one common subtraction makes the first
-reading zero and leaves the full unit in the second.
+Compared with [60e09af](https://github.com/kimihiro64/hodge-tensor/commit/60e09af02add170773f0b4c98b4e37eda1fccdd8),
+one rational singular homology class on the cut open now realizes
+the two transition readings simultaneously. The changes of these
+readings at fixed ambient class span at most one direction.
+The two values still sum to one.
 
-The required depth remains $k+1$. The guaranteed saving there is
-still **0 of 1** and the raw shortfall remains one rank. The
-**full gap remains unmeasured** for $0<p<\dim X$ and zero for
-positive $p\ge\dim X$. The bound by the rank of the silent periods
+At depth $k+1$ the guaranteed drop in the **ambient** homology image
+remains **0 of 1**. The raw shortfall is one rank before and after.
+The full gap is unmeasured for $0<p<\dim X$ and zero for positive
+$p\ge\dim X$. The upper bound by the rank of the silent periods
 and the separate $27M$ bits of plane excess are unchanged.
 
 ### One complex value and the rational rank still needed
@@ -1937,6 +1942,55 @@ integral periods. In particular, localization of $b$ does not identify
 its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
+
+### A common singular representative for finite readings
+
+Fix the observer $b$ with period one. Write $S$ for the union after
+the first cut and $T$ for the part of $S$ left after a further
+allowed algebraic deletion. A calibrated reading $L$ agrees with
+the period on $b$ whenever the arrow agrees with an ambient class
+after a cut.
+
+[ArrowEvaluation](ArrowEvaluation.lean) identifies the rational
+degree $2p$ arrows on $S$ with the dual of its rational singular
+homology. Pullback of arrows transposes pushforward of cycles.
+[JointRepresentative](JointRepresentative.lean) starts with any
+lift of $b$ on $T$ and changes it by an element of the kernel of
+the pushforward to $X$. For every prescribed finite dimensional
+space of tests on $S$, one lift $d$ then satisfies
+
+$$
+d\mapsto b,\qquad
+\langle f|_T,d\rangle=L(f)
+$$
+
+for all arrows in that space simultaneously. An equation unchanged
+by every possible adjustment factors through ambient homology after
+restriction to $T$. Calibration already enforces that equation.
+Finite dimensional duality then gives the common lift. The open
+itself can have infinite dimensional homology.
+
+[CutRepresentative](CutRepresentative.lean) bounds the cost for a
+list of $m$ tests whose span $H$ contains the ambient unit class.
+If $J$ sends a change of lift to the induced change in the readings,
+then
+
+$$
+\dim_{\mathbb Q}\mathrm{im}(J)<\dim_{\mathbb Q} H\le m.
+$$
+
+[GeometricReading](GeometricReading.lean) takes the actual lower
+lift and filtered remainder on the overlap. Their returned
+boundaries add to the unit class, so $m=2$ and the adjustment rank
+is at most one. The class $d$ may depend on the two terms and on the
+later cut. There is no bound on its coefficients or denominators.
+
+The same theorem selects a closed subset of codimension at least
+$k+1$ attaining the intersection of the cut images on $S$.
+The observer still belongs to that intersection. To save the required
+ambient rank, a deletion must exclude a surviving direction in the
+image from the complement of the old support. The adjustment estimate
+alone leaves this step open.
 
 ### An exact reading of the analytic transition
 
@@ -3334,6 +3388,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [ReturnedReading](ReturnedReading.lean) | `FormReading`, `meetCut`, `splitLater`, `returnedValue`, `returned_dies`, `returned_global`, `cut_boundary`, `cut_allCuts` | `487ff37277e9e1185de3ef61d3087e1a9c94f653eaeedef871fe2cfd68b57ec0` |
 | [LowerSeparation](LowerSeparation.lean) | `LowReading`, `lowMap`, `filtered_in_kernel`, `read_lower`, `scaleLift`, `normalize_filtered`, `separatedValue`, `separate_value` | `a791e79882f5a525f704230aa7ee1f546433e53ee76a3342cf5e55c9a59cfbb1` |
 | [ReadingObstruction](ReadingObstruction.lean) | `signedOnCut`, `comparedCut`, `cut_low`, `measuredUnit`, `measure_unit`, `chartValues`, `values_on_chart`, `readingStratum`, `readings_at_failure`, `hodge_reading_obstruction` | `e51c9651f74c8dce25e74f50652dc50a744c0b3d218fc85006f2f3a03e1387bb` |
+| [PatchSingular](PatchSingular.lean) | `voidOpen`, `voidOpen_bot`, `void_le`, `voidIn`, `voidPair`, `voidClass`, `voidForget`, `voidMap`, `voidSingular`, `voidSingular_natural` | `9a338833b4b4a918eb121e90a9f4f446929f97de0a6bd93fd6ce92e85a6159bf` |
+| [PatchEvaluation](PatchEvaluation.lean) | `patchPull`, `voidForget_natural`, `voidPair_empty`, `patchPeriods`, `patchPeriods_apply`, `patchPeriods_natural`, `patchPeriods_ambient` | `ee2318a2dd5cdd8fd15cece90de104dace7898bbca11f669a69a11905236c053` |
+| [ArrowEvaluation](ArrowEvaluation.lean) | `readingExt`, `readingExt_hom`, `readingExt_pull`, `integrateArrow`, `integrateArrow_pull`, `integrateArrow_global` | `0fdb33d36f16744b18368103839e51748e900c252c596d2d8c3123a1ce9aed9d` |
+| [JointRepresentative](JointRepresentative.lean) | `cutInclusion`, `cutPush`, `cutInside`, `patchTests`, `requested`, `fixed_test`, `testAdjustment`, `solve_adjustment`, `joint_representative` | `eba171208fc6c5c61a66db04aa0367ea9503cb2e4c58f597e75339e88f91ffc8` |
+| [CutRepresentative](CutRepresentative.lean) | `adjustmentRank`, `adjustment_saving`, `testSpace`, `finite_readings` | `af9a55e038474bb97cc33cc9bd7889d6f0ed9e3a72efffc4592ffda3d3301506` |
+| [GeometricReading](GeometricReading.lean) | `termBoundary`, `twoTerms`, `realizedPair`, `realize_two`, `geometricChart`, `realize_chart`, `geometricStratum`, `geometric_at_failure`, `hodge_geometric_reading_obstruction` | `e1433b20fc5416f7a757c7bed93353eaac3b05b64c0e18d8e0c07516b8f29dd6` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
