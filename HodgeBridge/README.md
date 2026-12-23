@@ -779,6 +779,12 @@ lake -d HodgeBridge build
   bound the rank of centered readings and apply the two-error comparison.
 - [ActionCosts](ActionCosts.lean) and [GermSupport](GermSupport.lean)
   construct a scalar action and a support under that comparison.
+- [ConstantAxis](ConstantAxis.lean) and [RationalProbes](RationalProbes.lean)
+  compare complex constants with the actual rational germ map.
+- [FreeReaders](FreeReaders.lean) and [GermCalibration](GermCalibration.lean)
+  determine how much an unrestricted calibrated reader can encode.
+- [SharpSamples](SharpSamples.lean) and [SharpRecovery](SharpRecovery.lean)
+  center the unit lifts and test recovery of one level at a time.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -822,12 +828,10 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [4ebf2e1](https://github.com/kimihiro64/hodge-tensor/commit/4ebf2e12787618669dff42b3eb26dc0134c4ab2f),
-a separate local construction now charges only the generators of
-the reduced analytic germs in a simultaneous two-error test.
-Passing the test yields one algebraic level on a smaller chart
-and an explicit action on one coordinate. We have no proof that
-the filtered data supply a passing test.
+Compared with [516f772](https://github.com/kimihiro64/hodge-tensor/commit/516f77279850c408c28b52ec68a1d8ad0959bd2a),
+we can construct calibrated readings of all centered ambient probes
+using one fewer column than the old outside rank. The outstanding
+comparison is recovery of the coordinate values on those same lifts.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1874,6 +1878,62 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### What the saved rank measures
+
+The constant complex sections already permit arbitrary calibrated
+readings when $p>0$. [RationalProbes](RationalProbes.lean) extends
+a rational-linear functional fixing the unit to a reader on the actual
+stalk. [GermCalibration](GermCalibration.lean) realizes every real
+table with $m$ columns using the same $m$ sections, even at coincident
+points. Those sections require exactly $m$ reduced generators. Taking
+the identity as the target leaves no strict saving.
+
+Now keep the old omission $A$ and write $d$ for the rational rank of
+the image of homology from its complement. The specified unit makes
+$d$ positive. At each charged center [SharpSamples](SharpSamples.lean)
+constructs one ambient class that lifts a unit transition on every
+smaller admissible patch. Let $b$ be the reference lift and $u_i$ the
+other lifts. Since they all have period one, $u_i-b$ belongs to a
+kernel of dimension $d-1$. All the tables
+
+$$
+Z_{ij}=L_j(u_i-b)
+$$
+
+for rational-linear real probes factor through the same $d-1$ columns
+of calibrated readings. This bound applies to the probe outputs.
+A separate comparison with the required labels remains open.
+
+### Which bit must survive
+
+For a regular coordinate $f$ varying on the stratum, use one reference
+point $y$ and $d$ charged points $t_i$. Choose their fixed lifts
+together. For each requested complex value $c$, seek one probe $L_c$
+such that, for every $i$,
+
+$$
+\mathbf{1}_{f(t_i)=c}-\mathbf{1}_{f(y)=c}
+= L_c(u_i-b) + 2k_i,\qquad k_i\in\mathbb Z.
+$$
+
+The lifts must stay fixed across requests. The probe and integers
+can depend on $c$. [SharpRecovery](SharpRecovery.lean) combines
+these individual queries. At base two, with no denominator,
+one divisibility digit and zero real error, the price comparison is
+
+$$
+(d-1)\log 2 < d\log 2.
+$$
+
+If this works on a chart around every point meeting the exception,
+including accumulation points in $A$, the constructed support has
+codimension at least $k+1$ on the current stratum of codimension $k$.
+Adding it to $A$ strictly decreases the outside rank. A failure of
+Hodge forces a point where, in every neighborhood, each admissible
+coordinate and transition has a tuple defeating the queries.
+Fixed lifts exist there. For every choice of them, some single value
+cannot be recovered even with the even-integer allowance.
+
 ### What survives reduction by rational constants
 
 Fix $p>0$. [GermPeriods](GermPeriods.lean) computes the kernel
@@ -2581,6 +2641,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [CoupledLinks](CoupledLinks.lean) | `chargedCenter`, `charge_at_exception`, `linkBudget`, `germ_identity_price`, `levelTests`, `fitsCharges`, `chart_unit_obstruction` | `04e3b448827aa311d952d4b4d92bdf793b7d53061b5b441a352123b60b0f1b32` |
 | [ActionCosts](ActionCosts.lean) | `no_separated_charges`, `charged_levels`, `sole_level`, `transitionLine`, `lineMultiplier`, `line_action` | `0143b6b13c2078ba5bd530d5721515844dbb6014027feaca305616f291d20ef6` |
 | [GermSupport](GermSupport.lean) | `germ_cut`, `germChart`, `germAtlas`, `no_germ_chart`, `support_from_germs`, `hodge_germ_obstruction` | `2492ba9daa6984bfd9fe5053f734ba68afa43ec8936880993b0abd601e42f63e` |
+| [ConstantAxis](ConstantAxis.lean) | `complexRaw`, `complexZeroIso`, `complexGerms`, `complexGerms_iso`, `complexSections`, `complexAxis`, `complexAxis_mono`, `complexSample`, `sample_complex` | `449eedc4cd5f86604fc31b97f244950a2957de47022af11022370cdf18aa2b9a` |
+| [RationalProbes](RationalProbes.lean) | `rawRatCast`, `section_cast`, `axis_rat`, `extend_reader` | `d919d5c1d9136a4b305cf3326bc632b0bc6549d99ff0acce13c9d4a167ade931` |
+| [FreeReaders](FreeReaders.lean) | `free_samples`, `own_generators` | `223f744bc17a051215c428de32d72f54847142bbb544da0dd1aade0f4a012b79` |
+| [GermCalibration](GermCalibration.lean) | `readsTables`, `tables_width`, `exact_test_capacity` | `231cccc099a2aeafdb96ac88d20e2798ea501be1f12a73f46e9941cdfef8ec18` |
+| [SharpSamples](SharpSamples.lean) | `fixedLift`, `fixedLift.period`, `fixed_lift_exists`, `liftKernel`, `lift_width`, `liftTable`, `centered_samples` | `f4ffff5c5ef79c63268d8151d5947864d1858e9c2b32751b98ad02f9741d3fdb` |
+| [SharpRecovery](SharpRecovery.lean) | `parityQuery`, `parityTests`, `parity_fit`, `parityChart`, `parityAtlas`, `parity_to_germs`, `support_from_parity`, `missedQuery`, `missedAt`, `missed_of_no_atlas`, `hodge_parity_obstruction` | `8fa58afeaa3fe1efad03d99ab610b287b29f51a52d0823ba7caf968f5dd35403` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

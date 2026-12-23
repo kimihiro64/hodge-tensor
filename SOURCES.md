@@ -2359,6 +2359,30 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Calibrated readers and ambient lifts
+
+- The [pinned analytic comparison](https://github.com/Paul-Lez/HodgeConjecture/tree/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicGeometry)
+  supplies the holomorphic complex, filtration and constant maps.
+  I checked the definitions and lemmas for analytic sheaves,
+  analytic differential forms, the filtration and holomorphic de Rham
+  comparison at this revision.
+- In [Mathlib at the project pin](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib),
+  I used the constant sheaf, stalk and sheafification maps, the single
+  complex and extension isomorphisms, and the injectivity of divisible
+  additive groups. The complex cardinality result and basis API supply
+  independent coordinates away from the support of the unit.
+  The relevant files include
+  [Stalks](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Sheaves/Stalks.lean),
+  [Injective](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Category/Grp/Injective.lean)
+  and [Cardinality](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Cardinality.lean).
+- The local argument uses [LocalExcision](HodgeBridge/LocalExcision.lean)
+  and the image minimization in [JointLocalization](HodgeBridge/JointLocalization.lean).
+  [SharpSamples](HodgeBridge/SharpSamples.lean) applies them to the same
+  normalized transition at each scale.
+  [SharpRecovery](HodgeBridge/SharpRecovery.lean) sends single value
+  queries to the support construction in [GermSupport](HodgeBridge/GermSupport.lean).
+  Recovery of those queries from the filtration remains open.
+
 ## Rational germs and simultaneous link tests
 
 [GermPeriods](HodgeBridge/GermPeriods.lean) applies the exact sequence
