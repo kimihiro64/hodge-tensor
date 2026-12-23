@@ -797,6 +797,12 @@ lake -d HodgeBridge build
   give relative cohomology readings on separated patches.
 - [LocalTransfer](LocalTransfer.lean) and [TransferBoundary](TransferBoundary.lean)
   measure the relative boundaries forced by a failed support step.
+- [AnnularLift](AnnularLift.lean) and [SeparatedBands](SeparatedBands.lean)
+  keep one ambient observer on arbitrarily many disjoint annuli.
+- [BandBoundary](BandBoundary.lean) and [FilteredBands](FilteredBands.lean)
+  read arbitrary selections on the same union.
+- [BandCost](BandCost.lean) and [AnnularSupport](AnnularSupport.lean)
+  bound the reconstruction cost and give a support test on that union.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -840,11 +846,12 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [6240db5](https://github.com/kimihiro64/hodge-tensor/commit/6240db52798d77c420087c674fc8ba4203055140),
-the odd transfer now produces a nonzero relative boundary.
-At old outside rank $d$, failure forces at least $m+1$ independent
-boundaries modulo the old open on $d+m+1$ new patches for every $m$.
-A local upper bound on the same image would save a rank.
+Compared with [4b394b7](https://github.com/kimihiro64/hodge-tensor/commit/4b394b7ce47d95f272cd343e022f9c773a2dd190),
+the relative boundary lower bound now holds in one fixed union
+for every size. One reference and $n$ further bands there give $n$
+independent boundaries. Previously $d+n$ patches in a union
+depending on $n$ gave the same lower bound at outside rank $d$.
+The sufficient upper bound can now depend on the entire union.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1891,6 +1898,87 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### One observer on a sequence of annuli
+
+[AnnularSupport](AnnularSupport.lean) takes a class forced by a
+failure of Hodge. On a stalled stratum with generic point $z$,
+each thin carrier gives a common point $x$ and one ambient
+homology class $b$ with period $1$. They are fixed before the
+following choices.
+
+Choose a regular function $f$ near $x$ whose level through $x$
+extends to an algebraic closed set missing $z$. Such a function
+exists. Choose any neighborhood $N$ of $x$, another algebraic
+closed set $E$ missing $z$, and any $R>0$.
+[AnnularLift](AnnularLift.lean) first deletes the central level
+from the new part. A finite carrier for the singular homology
+class gives a positive inner radius.
+[SeparatedBands](SeparatedBands.lean) iterates this with one $b$.
+It gives opens $P_i$ in $N$ outside $A\cup E$ and positive radii with
+
+$$
+r_0=R,\qquad 2r_{i+1}<r_i,\qquad
+2r_{i+1}< |f(y)-f(x)|<r_i\quad(y\in P_i).
+$$
+
+Here $A$ is the original omission. Each $P_i\cup U$ represents $b$.
+The common open $U$ is kept intact. The representative may use
+points of $U$ on the deleted level.
+
+**One fixed union.** Put $Z=U\cup\bigcup_{i\ge0}P_i$.
+[FilteredBands](FilteredBands.lean) recovers the same rational
+class from both filtered inputs using injectivity of comparison.
+There are classes $d_i$ on $Z$ pushing to $b$ and classes $a_i$
+on the ambient pair $(X,Z)$ with
+
+$$
+\partial a_i=d_{i+1}-d_0.
+$$
+
+For each sequence of bits $w$, [BandBoundary](BandBoundary.lean)
+and [FilteredBands](FilteredBands.lean) give a local reading $L_w$.
+It uses the period on the selected side and vanishes on the other,
+including $U$ and the reference band. For every such reading,
+
+$$
+L_w(d_0)=0,\qquad L_w(\partial a_i)=w_i.
+$$
+
+The selection supplies the bits. The construction does not recover
+them from the ambient class. For any function $F$ from ambient
+homology to the rationals, even a nonlinear one, a selected bit gives
+
+$$
+L_w(d_{i+1})-L_w(d_0)-
+\bigl(F(b)-F(b)\bigr)=1.
+$$
+
+**Cost.** [BandCost](BandCost.lean) keeps $Z$ fixed.
+One reference and $n$ further bands give $n$ independent
+boundaries modulo $U$. Single-bit columns give an identity table.
+For a real reconstruction $T$ with $B^kT$ integral and a correction
+$G$ with entries in $B^q\mathbb Z$, the proved ATG bound for
+integers $B\ge2$, $k\ge0$, $q\ge1$ and $e\ge0$ with
+$\|I-T-G\|_F^2\le e^2 n$ is
+
+$$
+n\big((q\log B-\log 2)(1-e^2)+\log 2-\log(1+e)\big)
+\le (k+q)\,\mathrm{rank}(T)\log B.
+$$
+
+The proof applies [Matrix.two_error_rank_log](../LegendreTensor/Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean)
+at SHA-256 `528a85e4fc66ad03382f983b9b446970207441420bb8698cdb26d28c784ea6c9`.
+
+**Support test.** For each center and unit observer where a
+function as above exists, choose one such function, neighborhood,
+deletion and radius. It suffices that on every resulting sequence
+carrying this observer the relative boundary image has some finite
+rank bound. The bound can depend on the entire sequence.
+`support_from_annuli` then gives a deeper algebraic support,
+a strict decrease in the outside rank and detection at final depth.
+The required geometric control for even one suitable thin carrier
+of a general filtered class remains open.
+
 ### Where the cancelled dimensions go
 
 Fix the old algebraic set $A$, a maximal open $U$ on which the
@@ -2777,6 +2865,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [WindowCut](WindowCut.lean) | `disjoint_windows`, `allWindows`, `otherWindows`, `window_cover`, `window_overlap`, `window_selector` | `357ab28fb2e5f30d1394ba4d8f896401f2562a12a33cab75b2934bbe55c65d4d` |
 | [LocalTransfer](LocalTransfer.lean) | `windowBoundaryImage`, `boundaryRoom`, `visible_rank`, `windows_rank`, `detectedPair`, `odd_window_pair` | `5eaeff23760cef9b69e3583e3a69170c56bef9082d20624a5d47410a826c2f44` |
 | [TransferBoundary](TransferBoundary.lean) | `full_after_cut`, `largeBoundary`, `localBoundaryBound`, `boundaryGrowth`, `growth_at_full`, `support_from_boundary`, `forcedBoundary`, `boundaries_of_failed_class`, `hodge_boundary_growth` | `bcded82392b28a3751b4f41f6322e45acaaa96f930fe5efefa0598f6dce9c41e` |
+| [AnnularLift](AnnularLift.lean) | `punctureAt`, `sectionRadius`, `carriesUnit`, `jointLift.annulus` | `c83f3432308a45bf39dd3389485f9b810938afb92be700474ddbbef4afb47d51` |
+| [SeparatedBands](SeparatedBands.lean) | `bandFamily`, `bandFamily.separation`, `bandFamily.disjoint`, `jointLift.bands` | `5f9a9782d2695464621993102b3ca899c508ea94f0138c010a45f7539a707251` |
+| [BandBoundary](BandBoundary.lean) | `bandUnion`, `bandSide`, `bandSide_le`, `in_bandSide`, `band_partition`, `band_partition_overlap`, `readsBands`, `select_bands`, `bandMap`, `readsBands.selected`, `readsBands.omitted`, `readsBands.base` | `bd1f6dc4c603c250a2a2a7708fefbca54b464fee2e6b0d507040843f4a69ac8c` |
+| [FilteredBands](FilteredBands.lean) | `rationalInput`, `inputs_of_pair`, `bandHom`, `bandHigher`, `bandPush`, `bandMask`, `filteredBandRead`, `realizesWords`, `band_words` | `1c6b87a02127272d1067db2348d57ce6eb83e7846c62c2fa30de915b9836162c` |
+| [BandCost](BandCost.lean) | `realizesWords.missed_bit`, `realizesWords.boundaries`, `bandTable`, `bandPrice`, `realizesWords.price` | `90f075d6e1d34065687482085f10c4cc84a57bcbbfa2c8206430d77bbf20c7da` |
+| [AnnularSupport](AnnularSupport.lean) | `puncture_of_full`, `bandObstruction`, `bandChart`, `recurringBands`, `bands_at_full`, `boundedBands`, `support_from_annuli`, `failedBands`, `bands_of_failed_class`, `hodge_annular_obstruction` | `0f1b7b985772c8c42241018be39e206e2ab1bbaa7f15e7c83d464fb88c9acc1e` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |

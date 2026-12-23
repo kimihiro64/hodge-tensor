@@ -2359,6 +2359,31 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Annular representatives of one observer
+
+- [AnnularLift](HodgeBridge/AnnularLift.lean) uses the finite
+  singular carrier in [FiniteCarrier](HodgeBridge/FiniteCarrier.lean),
+  the simultaneous choice in [JointLocalization](HodgeBridge/JointLocalization.lean)
+  and the regular evaluation construction in
+  [CoordinateProbe](HodgeBridge/CoordinateProbe.lean). I also checked
+  [QuietCarrier](HodgeBridge/QuietCarrier.lean),
+  [CarrierObserver](HodgeBridge/CarrierObserver.lean) and
+  [CarrierProducts](HodgeBridge/CarrierProducts.lean).
+- [BandBoundary](HodgeBridge/BandBoundary.lean) uses the relative
+  class in [LocalDifference](HodgeBridge/LocalDifference.lean)
+  for a partition of the sequence. [FilteredBands](HodgeBridge/FilteredBands.lean)
+  uses the injectivity proof in [FilteredSlots](HodgeBridge/FilteredSlots.lean)
+  and conjugation in [RationalFiltration](HodgeBridge/RationalFiltration.lean).
+  The local choices are separate from the global filtered representatives.
+- [BandCost](HodgeBridge/BandCost.lean) uses the rank computation
+  in [LocalTransfer](HodgeBridge/LocalTransfer.lean) and the local
+  ATG inequality in [TwoErrorRank](LegendreTensor/Mathlib/LinearAlgebra/Matrix/TwoErrorRank.lean).
+  I compared the budget in [CoupledLinks](HodgeBridge/CoupledLinks.lean).
+  [AnnularSupport](HodgeBridge/AnnularSupport.lean) applies
+  [CarrierCut](HodgeBridge/CarrierCut.lean) and the failure argument
+  in [TransferBoundary](HodgeBridge/TransferBoundary.lean).
+  The geometric upper estimate on a suitable carrier is open.
+
 ## Local representatives and relative boundaries
 
 - [OpenIntersection](HodgeBridge/OpenIntersection.lean) uses the
