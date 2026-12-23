@@ -2359,6 +2359,35 @@ and [composition of shifts](https://github.com/leanprover-community/mathlib4/blo
 The proof of the image equality and the application to the same unit
 observer use the previous local exactness and frame results.
 
+## Local representatives and relative boundaries
+
+- [OpenIntersection](HodgeBridge/OpenIntersection.lean) uses the
+  small-chain sequence in [OpenChains](HodgeBridge/OpenChains.lean).
+  [PatchLift](HodgeBridge/PatchLift.lean) follows
+  [OverlapBoundary](HodgeBridge/OverlapBoundary.lean),
+  [RelativeCut](HodgeBridge/RelativeCut.lean),
+  [LocalExcision](HodgeBridge/LocalExcision.lean) and
+  [SharpSamples](HodgeBridge/SharpSamples.lean) to keep the same
+  ambient lift when shrinking a neighborhood.
+- For the duality and connecting maps in
+  [LocalDifference](HodgeBridge/LocalDifference.lean) and
+  [LocalTransfer](HodgeBridge/LocalTransfer.lean), I consulted the
+  pinned HodgeConjecture
+  [singular definitions](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Definitions/AlgebraicTopology/Singular/Cohomology.lean)
+  and [singular cohomology lemmas](https://github.com/Paul-Lez/HodgeConjecture/blob/2ead713179628a3c738197d5996f51c8a9c886ac/HodgeConjecture/Lemmas/AlgebraicTopology/Singular/Cohomology.lean).
+  [WindowCut](HodgeBridge/WindowCut.lean) uses
+  [Set.Finite.t2_separation](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Topology/Separation/Hausdorff.lean)
+  in the pinned Mathlib checkout.
+- [TransferBoundary](HodgeBridge/TransferBoundary.lean) combines
+  the marked relation in [LevelTransport](HodgeBridge/LevelTransport.lean)
+  with [CarrierProducts](HodgeBridge/CarrierProducts.lean),
+  [CarrierCut](HodgeBridge/CarrierCut.lean) and the failure argument in
+  [ConiveauPeriods](HodgeBridge/ConiveauPeriods.lean). The input is
+  the same class as in [ReducedPeriods](HodgeBridge/ReducedPeriods.lean)
+  and [FilteredReadings](HodgeBridge/FilteredReadings.lean).
+  A bound from the filtered lifts on the indicated relative image
+  remains open.
+
 ## Signed tests on integral relations
 
 - [LiftRelations](HodgeBridge/LiftRelations.lean) uses the integral

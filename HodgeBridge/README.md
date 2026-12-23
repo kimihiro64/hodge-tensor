@@ -791,6 +791,12 @@ lake -d HodgeBridge build
   price a signed measurement and recover all columns from one repeated level.
 - [MarkedSupport](MarkedSupport.lean) and [LevelTransport](LevelTransport.lean)
   give the support criterion and a geometric consequence of failure.
+- [OpenIntersection](OpenIntersection.lean) and [PatchLift](PatchLift.lean)
+  realize the fixed transition lifts on smaller open sets.
+- [LocalDifference](LocalDifference.lean) and [WindowCut](WindowCut.lean)
+  give relative cohomology readings on separated patches.
+- [LocalTransfer](LocalTransfer.lean) and [TransferBoundary](TransferBoundary.lean)
+  measure the relative boundaries forced by a failed support step.
 - [SupportTransfer](SupportTransfer.lean) transports such an observer
   between varieties that can have different dimensions and codimensions.
   A rational linear map on the 2-adic cohomology spaces must take
@@ -834,11 +840,11 @@ These equivalences leave the rational Hodge conjecture open.
 
 ## Distance to the Hodge implication
 
-Compared with [3225130](https://github.com/kimihiro64/hodge-tensor/commit/32251301f2ceafb2b39aad286cad7f9af6668cd3),
-the support construction needs one signed error below one per tuple.
-Previously it asked for parity recovery at every requested level.
-The cost of successful recovery is unchanged. The filtration has
-yet to supply that single comparison.
+Compared with [6240db5](https://github.com/kimihiro64/hodge-tensor/commit/6240db52798d77c420087c674fc8ba4203055140),
+the odd transfer now produces a nonzero relative boundary.
+At old outside rank $d$, failure forces at least $m+1$ independent
+boundaries modulo the old open on $d+m+1$ new patches for every $m$.
+A local upper bound on the same image would save a rank.
 The unrestricted guarantee remains zero of one required rank.
 The **full gap remains unmeasured** in intermediate codimension.
 The gap is still zero for positive $p\ge\dim X$.
@@ -1885,6 +1891,55 @@ its period with a bounded sum of these point evaluations. Deriving such
 a comparison or producing a local algebraic cut at every point remains
 open.
 
+### Where the cancelled dimensions go
+
+Fix the old algebraic set $A$, a maximal open $U$ on which the
+period vanishes, and the old outside image rank $d$. Given $n$
+disjoint new patches inside the complement of $A$, let $Z$ be
+their union with $U$. Use rational homology and consider
+
+$$
+H_{2p+1}(X,Z)\xrightarrow{\partial} H_{2p}(Z)
+\xrightarrow{\pi} H_{2p}(Z,U).
+$$
+
+[PatchLift](PatchLift.lean) represents each fixed unit lift on
+its own patch joined to $U$. [WindowCut](WindowCut.lean) constructs
+a linear functional for each patch that reads that unit, kills the
+other units and kills the image of $U$. The units therefore stay
+independent modulo $U$. Their images in $X$ span at most $d$
+dimensions. [LocalTransfer](LocalTransfer.lean) exhibits a finite
+subspace of the image of $\pi\partial$ of dimension at least
+$n-d$. This argument allows the full image to be infinite dimensional.
+
+[TransferBoundary](TransferBoundary.lean) applies this to the
+filtered class forced by failure of Hodge. On a stalled stratum
+with generic point $z$, every thin carrier has a point where,
+in every neighborhood and after excluding any closed algebraic
+set missing $z$ from the **new patches**, one can take
+
+$$
+n=d+m+1,\qquad \dim_{\mathbb Q}\mathrm{im}(\pi\partial)\ge m+1
+\qquad (m\ge 0).
+$$
+
+One algebraic level misses $z$, meets a marked center and avoids
+all other new patches. An odd relation puts one ambient unit on
+both sides. In the union the two representatives differ by a
+boundary. A relative class reading the marked side and killing
+the other side evaluates to exactly $1$ on that boundary.
+The common open $U$ can still meet the marked level.
+
+An upper bound $m$ for these images on all sufficiently small
+open additions after one such deletion at each point would
+contradict the displayed lower bound. The bound and deletion
+may vary with the point. Under that hypothesis,
+`support_from_boundary` constructs a deeper algebraic
+support, strictly decreases the outside rank and supplies a
+detecting component at final depth. The filtered lifts have yet
+to provide this bound or otherwise exclude the detected pairs.
+The marked level alone does not establish support.
+
 ### One signed test per tuple
 
 Write $d$ for the rational dimension of the old outside image.
@@ -2716,6 +2771,12 @@ arithmetic benchmarks use the same files as the parent revision.
 | [FoldCharges](FoldCharges.lean) | `fold_level_rows`, `folded_budget` | `f686cf2eb010a849d810bd7ce59cfa924a76c6a4edd65e57dfcbb11f3f488c1b` |
 | [MarkedSupport](MarkedSupport.lean) | `markTests`, `marks_of_parity`, `mark_fit`, `markChart`, `markAtlas`, `mark_to_germs`, `support_from_mark` | `97aa8f3e6c5df83c63baf5791e475b8a2de41b3f723ab8e32c31f1ac291bd1c6` |
 | [LevelTransport](LevelTransport.lean) | `transfer_row`, `full_levels`, `levelTransfer`, `transfer_at_level`, `recurrentTransfer`, `recurrence_of_full`, `forcedTransfer`, `transfers_of_failed_class`, `hodge_odd_transfer` | `97089ca73a8c976a3a4d1e1ba780e430e012d6a13ea625326a38fdec9cac0bc1` |
+| [OpenIntersection](OpenIntersection.lean) | `shared_open_class` | `cd4878e4fb4a6bdef721635210b49c49d39b5eecd0f49eec6afdd4a90e54d4d4` |
+| [PatchLift](PatchLift.lean) | `matched_enlarge`, `matched_difference`, `fixedLift.on_union` | `41281837f3f77523a2e09ce80b40da6af03fcbdb5e4931d31bebbabd047c913c` |
+| [LocalDifference](LocalDifference.lean) | `windowPair`, `windowClass`, `windowValue`, `readsLeft`, `window_right`, `window_class`, `ambientWindow`, `windowBoundary`, `window_boundary_iff`, `window_difference` | `5e7029377a2be9add1372ae14383eb7358463ee7a5515cdfb8d30aa05d2656fa` |
+| [WindowCut](WindowCut.lean) | `disjoint_windows`, `allWindows`, `otherWindows`, `window_cover`, `window_overlap`, `window_selector` | `357ab28fb2e5f30d1394ba4d8f896401f2562a12a33cab75b2934bbe55c65d4d` |
+| [LocalTransfer](LocalTransfer.lean) | `windowBoundaryImage`, `boundaryRoom`, `visible_rank`, `windows_rank`, `detectedPair`, `odd_window_pair` | `5eaeff23760cef9b69e3583e3a69170c56bef9082d20624a5d47410a826c2f44` |
+| [TransferBoundary](TransferBoundary.lean) | `full_after_cut`, `largeBoundary`, `localBoundaryBound`, `boundaryGrowth`, `growth_at_full`, `support_from_boundary`, `forcedBoundary`, `boundaries_of_failed_class`, `hodge_boundary_growth` | `bcded82392b28a3751b4f41f6322e45acaaa96f930fe5efefa0598f6dce9c41e` |
 | [CoherentPeriods](CoherentPeriods.lean) | `patch_equality`, `patchSaving_iff` | `323053e846d3b8e9f7f46fddff63e927589655a0e9d06b02e70a9925b8636d97` |
 | [ConiveauPeriods](ConiveauPeriods.lean) | `hodge_iff_deeper_drop`, `price_stratum` | `c460d9d0af802b15139d6b110420516b45885c7e1696d79ed5d16eb18cc1c404` |
 | [BoundaryPeriods](BoundaryPeriods.lean) | `boundary_of_exchange` | `4b48598244ff7ff974545541234b7c96a38a70326eba3db6954982f6b986c971` |
